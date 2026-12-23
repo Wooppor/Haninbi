@@ -26,6 +26,8 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
 body{
   min-height:100dvh;
   background-color:var(--cream);
@@ -170,7 +172,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .svc-body{padding:0 13px 13px;border-top:2px dashed var(--line)}
 .svc-body[hidden]{display:none}
 .svc-note{margin:9px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);font-weight:600}
-.plan-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.svc-date{margin:9px 0 0;font-size:11px;line-height:1.4;color:var(--muted);font-weight:700}
+.plan-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:11px}
+.plan-head span{font-size:12px;font-weight:900;color:var(--muted)}
+.svc-picked{font-size:12px;font-weight:900;color:var(--ink);text-align:right}
+.plan-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
 .plan{
   min-height:44px;
   padding:8px 11px;
@@ -240,12 +246,32 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .price-chip small{font-size:10px;font-weight:700;color:var(--muted)}
 .price-chip.is-on{background:var(--yellow)}
 .price-chip.is-on small{color:var(--ink)}
-.custom-row{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:13px;font-weight:800}
-.custom-row[hidden]{display:none}
-.custom-input{
-  width:120px;min-height:46px;padding:8px 10px;border:2.5px solid var(--ink);border-radius:12px;
-  background:var(--white);color:var(--ink);font-family:inherit;font-size:16px;font-weight:900;text-align:right;
+.mode-row{display:flex;gap:8px;padding-bottom:14px;margin-bottom:14px;border-bottom:2px dashed var(--line)}
+.mode-btn{
+  flex:1 1 0;min-height:46px;padding:8px 10px;
+  border:2.5px solid var(--ink);border-radius:14px;background:var(--white);color:var(--muted);
+  font-family:inherit;font-size:12.5px;font-weight:900;line-height:1.25;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
 }
+.mode-btn.is-on{background:var(--yellow);color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.mode-btn:active{transform:translate(2px,2px)}
+.mode-btn.is-on:active{box-shadow:none}
+#coffee-auto[hidden],#direct-ctrl[hidden]{display:none}
+.price-input-row{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.price-input{
+  flex:1 1 auto;width:100%;min-width:0;min-height:52px;padding:10px 12px;
+  border:2.5px solid var(--ink);border-radius:14px;background:var(--white);color:var(--ink);
+  font-family:inherit;font-size:20px;font-weight:900;letter-spacing:-.3px;text-align:right;
+}
+.price-input-row .unit{flex:0 0 auto;font-size:14px;font-weight:900}
+.ctrl-hint{margin:9px 0 0;font-size:11.5px;line-height:1.5;font-weight:600;color:var(--muted)}
+.reset-btn{
+  width:100%;min-height:46px;margin-top:11px;padding:9px 12px;
+  border:2.5px solid var(--ink);border-radius:14px;background:var(--white);color:var(--ink);
+  font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;box-shadow:2px 2px 0 var(--ink);
+  -webkit-tap-highlight-color:transparent;
+}
+.reset-btn:active{transform:translate(2px,2px);box-shadow:none}
 .coffee-result{margin-top:13px;padding:15px 15px 13px;border:3px solid var(--ink);border-radius:20px;background:var(--yellow);box-shadow:var(--shadow)}
 .result-big small{display:block;font-size:12.5px;font-weight:800}
 .result-big strong{display:block;font-size:30px;line-height:1.2;font-weight:900;letter-spacing:-1px}
@@ -330,7 +356,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     <section class="hero" aria-label="소개">
       <p class="eyebrow">OTT·구독 + 커피 수혈러</p>
       <h1>나… 한 달에<br><span class="hl">얼마나</span> 쓰고 있지?</h1>
-      <p class="sub">OTT·구독 카드를 톡톡 눌러 고르고, 커피 수혈러 탭에서 하루 커피값까지 계산해 보세요. 둘을 더한 전체 합산 월 지출이 위에 바로 나와요.</p>
+      <p class="sub">OTT·구독 카드를 톡톡 눌러 요금제까지 고르고, 커피 수혈러 탭에서는 한 잔 가격이나 월 커피 총액을 바로 넣어 보세요. 둘을 더한 전체 합산 월 지출이 위에 바로 나와요.</p>
     </section>
 
     <div class="tabs" role="tablist" aria-label="계산기 선택">
@@ -363,49 +389,68 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="svc-list" id="svc-list"></div>
 
       <p class="note">
-        요금은 2026년 12월 기준 국내 월간 결제 대표 예시예요. 할인·인앱 결제·결합 요금에 따라 달라질 수 있으니 카드 명세서 금액으로 고쳐 보세요.
-        티빙·웨이브 일부 요금제는 공개 비교 자료 기준 예시예요. 환산은 치킨 25,000원, 커피 4,500원 기준이에요.
+        요금은 2026년 12월 23일 국내 공식 요금 안내와 비교 자료를 대조해 확인한 월간 결제 정가예요. 앱 인앱 결제·통신사 결합·카드 할인에 따라 실제 결제액이 다를 수 있으니 카드 명세서 금액으로 고쳐 보세요.
+        환산은 치킨 25,000원, 커피 4,500원 기준이에요.
       </p>
     </section>
 
     <section class="panel" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee" hidden>
       <h2 class="list-title">☕ 커피 수혈러 계산기</h2>
       <div class="coffee-card">
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label for="coffee-cups">하루 잔 수</label>
-            <strong id="cups-val">2잔</strong>
-          </div>
-          <input class="range" type="range" id="coffee-cups" min="0" max="5" step="1" value="2" aria-label="하루 커피 잔 수">
-          <div class="range-scale"><span>0잔</span><span>5잔</span></div>
+        <div class="mode-row" role="group" aria-label="커피 비용 계산 방식">
+          <button type="button" class="mode-btn is-on" id="coffee-mode-auto" aria-pressed="true">잔 수로 자동 계산</button>
+          <button type="button" class="mode-btn" id="coffee-mode-direct" aria-pressed="false">월 총액 직접 입력</button>
         </div>
 
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label for="coffee-days">일주일에 마시는 날</label>
-            <strong id="days-val">5일</strong>
+        <div id="coffee-auto">
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="coffee-cups">하루 잔 수</label>
+              <strong id="cups-val">2잔</strong>
+            </div>
+            <input class="range" type="range" id="coffee-cups" min="0" max="5" step="1" value="2" aria-label="하루 커피 잔 수">
+            <div class="range-scale"><span>0잔</span><span>5잔</span></div>
           </div>
-          <input class="range" type="range" id="coffee-days" min="1" max="7" step="1" value="5" aria-label="일주일에 커피 마시는 날 수">
-          <div class="range-scale"><span>1일</span><span>7일</span></div>
+
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="coffee-days">일주일에 마시는 날</label>
+              <strong id="days-val">5일</strong>
+            </div>
+            <input class="range" type="range" id="coffee-days" min="1" max="7" step="1" value="5" aria-label="일주일에 커피 마시는 날 수">
+            <div class="range-scale"><span>1일</span><span>7일</span></div>
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-head">
+              <label for="coffee-price">한 잔 가격(원)</label>
+              <strong id="price-val">4,700원</strong>
+            </div>
+            <div class="price-input-row">
+              <input class="price-input" type="number" id="coffee-price" inputmode="numeric" min="0" max="50000" step="100" value="4700" aria-label="한 잔 커피 가격">
+              <span class="unit">원</span>
+            </div>
+            <div class="price-chips" id="price-chips">
+              <button type="button" class="price-chip" data-price="2000"><span>2,000원</span><small>저가</small></button>
+              <button type="button" class="price-chip" data-price="3500"><span>3,500원</span><small>중저가</small></button>
+              <button type="button" class="price-chip is-on" data-price="4700"><span>4,700원</span><small>프랜차이즈</small></button>
+              <button type="button" class="price-chip" data-price="6000"><span>6,000원</span><small>스페셜티</small></button>
+            </div>
+            <p class="ctrl-hint">위 칸에 한 잔 가격을 바로 써 넣어도 되고, 빠른 선택을 누르면 칸 값이 곧바로 채워져요.</p>
+          </div>
         </div>
 
-        <div class="ctrl">
+        <div class="ctrl" id="direct-ctrl" hidden>
           <div class="ctrl-head">
-            <span>주력 가격대</span>
-            <strong id="price-val">4,700원</strong>
+            <label for="coffee-direct">월 커피 총액(원)</label>
+            <strong id="direct-val">0원</strong>
           </div>
-          <div class="price-chips" id="price-chips">
-            <button type="button" class="price-chip" data-price="2000"><span>2,000원</span><small>저가</small></button>
-            <button type="button" class="price-chip" data-price="3500"><span>3,500원</span><small>중저가</small></button>
-            <button type="button" class="price-chip is-on" data-price="4700"><span>4,700원</span><small>프랜차이즈</small></button>
-            <button type="button" class="price-chip" data-price="6000"><span>6,000원</span><small>스페셜티</small></button>
-            <button type="button" class="price-chip" data-price="custom"><span>직접 입력</span><small>내 결제액</small></button>
+          <div class="price-input-row">
+            <input class="price-input" type="number" id="coffee-direct" inputmode="numeric" min="0" max="5000000" step="1000" value="0" aria-label="월 커피 총액">
+            <span class="unit">원</span>
           </div>
-          <div class="custom-row" id="custom-row" hidden>
-            <label for="coffee-custom">한 잔 가격</label>
-            <input class="custom-input" type="number" id="coffee-custom" min="0" max="50000" step="100" inputmode="numeric" value="4700">
-            <span>원</span>
-          </div>
+          <p class="ctrl-hint">카드 명세서에 찍힌 이번 달 커피 결제액을 그대로 넣어 보세요. 월 지출은 이 금액을 쓰고, 연 비용은 ×12로 계산해요.</p>
+          <button type="button" class="reset-btn" id="direct-reset">자동 계산으로 되돌리기</button>
         </div>
       </div>
 
@@ -537,19 +582,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   var CHICKEN = 25000;
   var COFFEE = 4500;
 
+  var RATE_DATE = "2026년 12월 확인";
+
   var SERVICES = [
-    { id: "netflix", name: "넷플릭스", emoji: "🍿", plans: [{ label: "광고형", price: 7000 }, { label: "스탠다드", price: 13500 }, { label: "프리미엄", price: 17000 }] },
-    { id: "youtube", name: "유튜브 프리미엄", emoji: "▶️", plans: [{ label: "라이트", price: 8500 }, { label: "프리미엄", price: 14900 }, { label: "뮤직", price: 11990 }] },
-    { id: "disney", name: "디즈니+", emoji: "🏰", plans: [{ label: "광고형", price: 7000 }, { label: "스탠다드", price: 11500 }, { label: "프리미엄", price: 16500 }] },
-    { id: "tving", name: "티빙", emoji: "🎬", plans: [{ label: "광고형", price: 5500 }, { label: "베이직", price: 9500 }, { label: "스탠다드", price: 13500 }, { label: "프리미엄", price: 17000 }] },
-    { id: "wavve", name: "웨이브", emoji: "🌊", plans: [{ label: "광고형", price: 5500 }, { label: "베이직", price: 7900 }, { label: "스탠다드", price: 10900 }, { label: "프리미엄", price: 13900 }] },
-    { id: "coupang", name: "쿠팡와우", emoji: "📦", plans: [{ label: "월 구독", price: 7890 }] },
-    { id: "naver", name: "네이버 멤버십", emoji: "🟢", plans: [{ label: "월 4,900원", price: 4900 }, { label: "연 46,800원 (월 환산 3,900원)", price: 3900 }] },
-    { id: "spotify", name: "스포티파이", emoji: "🎧", plans: [{ label: "학생", price: 6600 }, { label: "베이직", price: 8690 }, { label: "개인", price: 11990 }, { label: "듀오", price: 17985 }] },
-    { id: "melon", name: "멜론", emoji: "🍈", plans: [{ label: "모바일", price: 7590 }, { label: "스트리밍", price: 8690 }, { label: "플러스", price: 11990 }] },
-    { id: "icloud", name: "iCloud+", emoji: "☁️", plans: [{ label: "50GB", price: 1100 }, { label: "200GB", price: 4400 }, { label: "2TB", price: 14000 }] },
-    { id: "chatgpt", name: "ChatGPT Plus", emoji: "🤖", plans: [{ label: "월 $20 기준 · 원화 결제액 입력", price: 29000 }], note: "원화 결제액은 카드 명세서에 맞게 고쳐 주세요." },
-    { id: "watcha", name: "왓챠", emoji: "🎥", plans: [{ label: "베이직", price: 7900 }, { label: "프리미엄", price: 12900 }] }
+    { id: "netflix", name: "넷플릭스", emoji: "🍿", plans: [{ label: "광고형 스탠다드", price: 7000 }, { label: "스탠다드", price: 13500 }, { label: "프리미엄", price: 17000 }], note: "베이직은 신규 가입이 닫혀 있어 지금 고를 수 있는 세 가지예요." },
+    { id: "youtube", name: "유튜브 프리미엄", emoji: "▶️", plans: [{ label: "프리미엄 라이트", price: 8500 }, { label: "프리미엄", price: 14900 }, { label: "뮤직 프리미엄", price: 11990 }], note: "웹·안드로이드 결제 기준이에요. 아이폰 앱 결제는 프리미엄 19,500원, 라이트 10,900원이에요." },
+    { id: "disney", name: "디즈니+", emoji: "🏰", plans: [{ label: "광고형 스탠다드", price: 7000 }, { label: "스탠다드", price: 11500 }, { label: "프리미엄", price: 16500 }], note: "2026년 11월 10일 이후 신규 가입 요금이에요. 그 전부터 쓰던 구독자는 예전 요금이 유지돼요." },
+    { id: "tving", name: "티빙", emoji: "🎬", plans: [{ label: "광고형 스탠다드", price: 5500 }, { label: "베이직", price: 9500 }, { label: "스탠다드", price: 13500 }, { label: "프리미엄", price: 17000 }], note: "웹 결제 기준이에요. 앱 인앱결제는 월 6,300원부터 19,500원이에요." },
+    { id: "wavve", name: "웨이브", emoji: "🌊", plans: [{ label: "광고형 스탠다드", price: 5500 }, { label: "베이직", price: 7900 }, { label: "스탠다드", price: 10900 }, { label: "프리미엄", price: 13900 }], note: "1개월 결제 기준이에요. 12개월 이용권은 요금제별로 따로 팔아요." },
+    { id: "coupang", name: "쿠팡와우", emoji: "📦", plans: [{ label: "월 회비", price: 7890 }] },
+    { id: "naver", name: "네이버 멤버십", emoji: "🟢", plans: [{ label: "월간", price: 4900 }, { label: "연간 결제(월 환산)", price: 3900 }], note: "연간 이용권은 46,800원을 한 번에 내고 월 3,900원에 해당해요." },
+    { id: "spotify", name: "스포티파이", emoji: "🎧", plans: [{ label: "학생", price: 6600 }, { label: "베이직", price: 8690 }, { label: "개인", price: 11990 }, { label: "듀오", price: 17985 }], note: "듀오는 같은 주소지에 사는 2명용이에요. 한국에는 패밀리 요금제가 없어요." },
+    { id: "melon", name: "멜론", emoji: "🍈", plans: [{ label: "모바일 스트리밍", price: 7590 }, { label: "스트리밍", price: 8690 }, { label: "스트리밍 플러스", price: 11990 }, { label: "Hi-Fi 스트리밍", price: 13200 }], note: "스트리밍 플러스는 무제한 듣기와 오프라인 재생이 들어가요." },
+    { id: "icloud", name: "iCloud+", emoji: "☁️", plans: [{ label: "50GB", price: 1100 }, { label: "200GB", price: 4400 }, { label: "2TB", price: 14000 }], note: "어느 요금제든 최대 5명 가족과 무료로 나눠 쓸 수 있어요." },
+    { id: "chatgpt", name: "ChatGPT Plus", emoji: "🤖", plans: [{ label: "Plus", price: 29000 }], note: "한국 웹·앱스토어 모두 월 29,000원(부가세 포함)이에요. Pro는 월 159,000원부터예요." },
+    { id: "watcha", name: "왓챠", emoji: "🎥", plans: [{ label: "베이직", price: 7900 }, { label: "프리미엄", price: 12900 }], note: "웹 결제 기준이에요. 앱스토어 인앱결제는 금액이 다를 수 있어요." }
   ];
 
   var listEl = document.getElementById("svc-list");
@@ -574,8 +621,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   var daysVal = document.getElementById("days-val");
   var priceVal = document.getElementById("price-val");
   var priceChips = document.getElementById("price-chips");
-  var customRow = document.getElementById("custom-row");
-  var customInput = document.getElementById("coffee-custom");
+  var priceInput = document.getElementById("coffee-price");
+  var autoBox = document.getElementById("coffee-auto");
+  var directCtrl = document.getElementById("direct-ctrl");
+  var directInput = document.getElementById("coffee-direct");
+  var directVal = document.getElementById("direct-val");
+  var modeAutoBtn = document.getElementById("coffee-mode-auto");
+  var modeDirectBtn = document.getElementById("coffee-mode-direct");
+  var directResetBtn = document.getElementById("direct-reset");
   var coffeeMonthCost = document.getElementById("coffee-month-cost");
   var coffeeMonthCups = document.getElementById("coffee-month-cups");
   var coffeeYearCost = document.getElementById("coffee-year-cost");
@@ -583,7 +636,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   var tasteCards = document.querySelectorAll(".taste-card");
 
   var state = {};
-  var coffee = { perDay: 2, days: 5, price: 4700, tier: 4700 };
+  var coffee = { perDay: 2, days: 5, price: 4700, mode: "auto", direct: 0, directTouched: false };
   var toastTimer = null;
 
   function formatWon(n){
@@ -632,6 +685,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       body.className = "svc-body";
       body.hidden = true;
 
+      var planHead = document.createElement("div");
+      planHead.className = "plan-head";
+      var planHeadLabel = document.createElement("span");
+      planHeadLabel.textContent = s.plans.length > 1 ? "요금제 선택" : "요금제";
+      var picked = document.createElement("strong");
+      picked.className = "svc-picked";
+      picked.textContent = "";
+      planHead.appendChild(planHeadLabel);
+      planHead.appendChild(picked);
+      body.appendChild(planHead);
+
       var planRow = document.createElement("div");
       planRow.className = "plan-row";
       for (var p = 0; p < s.plans.length; p++) {
@@ -640,6 +704,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
           pb.type = "button";
           pb.className = "plan";
           pb.textContent = plan.label + " " + formatWon(plan.price);
+          pb.setAttribute("aria-pressed", "false");
           pb.addEventListener("click", function(){
             state[s.id].planIndex = pi;
             state[s.id].amount = plan.price;
@@ -681,6 +746,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       label.appendChild(sm);
       body.appendChild(label);
 
+      var dateLine = document.createElement("p");
+      dateLine.className = "svc-date";
+      dateLine.textContent = "요금 기준일 " + RATE_DATE;
+      body.appendChild(dateLine);
+
       if (s.note) {
         var note = document.createElement("p");
         note.className = "svc-note";
@@ -694,13 +764,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       head.addEventListener("click", function(){
         var st = state[s.id];
         st.on = !st.on;
-        if (st.on && st.planIndex < 0) {
-          st.planIndex = 0;
-          st.amount = s.plans[0].price;
-        }
         syncServices();
         updateAll();
-        this.setAttribute("aria-expanded", st.on ? "true" : "false");
       });
 
       state[s.id].el = card;
@@ -710,6 +775,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       state[s.id].body = body;
       state[s.id].input = input;
       state[s.id].planRow = planRow;
+      state[s.id].picked = picked;
     }
     syncServices();
     updateAll();
@@ -734,21 +800,49 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       st.head.setAttribute("aria-expanded", st.on ? "true" : "false");
       st.check.textContent = st.on ? "✓" : "+";
       st.price.textContent = st.on ? formatWon(st.amount) : "선택 안 함";
-      st.input.value = String(st.amount);
+      if (document.activeElement !== st.input) st.input.value = String(st.amount);
+      if (st.planIndex >= 0 && s.plans[st.planIndex]) {
+        st.picked.textContent = "고른 요금제: " + s.plans[st.planIndex].label;
+      } else {
+        st.picked.textContent = "직접 입력 금액 적용 중";
+      }
       var plans = st.planRow.querySelectorAll(".plan");
       for (var p = 0; p < plans.length; p++) {
         plans[p].classList.toggle("is-on", p === st.planIndex);
+        plans[p].setAttribute("aria-pressed", p === st.planIndex ? "true" : "false");
       }
     }
   }
 
   /* ---------- 커피 수혈러 ---------- */
 
-  function coffeeCalc(){
+  function autoCoffeeCalc(){
     var raw = coffee.perDay * coffee.days * 52 / 12;
     var monthCost = Math.round(raw * coffee.price);
     var yearCost = Math.round(coffee.perDay * coffee.days * 52 * coffee.price);
     return { cups: raw, monthCost: monthCost, yearCost: yearCost };
+  }
+
+  function coffeeCalc(){
+    if (coffee.mode === "direct") {
+      var m = Math.max(0, Math.round(coffee.direct || 0));
+      return { cups: coffee.price > 0 ? m / coffee.price : 0, monthCost: m, yearCost: m * 12 };
+    }
+    return autoCoffeeCalc();
+  }
+
+  function coffeeCountText(c){
+    if (coffee.mode === "direct" && coffee.price <= 0) return "직접 입력";
+    return cupsText(c.cups);
+  }
+
+  function markPriceChip(){
+    var chips = priceChips.querySelectorAll(".price-chip");
+    for (var i = 0; i < chips.length; i++) {
+      var on = parseInt(chips[i].getAttribute("data-price"), 10) === coffee.price;
+      chips[i].classList.toggle("is-on", on);
+      chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
   }
 
   function syncCoffeeUI(){
@@ -756,14 +850,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     cupsVal.textContent = coffee.perDay + "잔";
     daysVal.textContent = coffee.days + "일";
     priceVal.textContent = formatWon(coffee.price);
+    directVal.textContent = formatWon(coffee.direct);
     coffeeMonthCost.textContent = formatWon(c.monthCost);
     coffeeMonthCups.textContent = cupsText(c.cups);
     coffeeYearCost.textContent = formatWon(c.yearCost);
 
-    if (coffee.perDay === 0) {
+    if (coffee.mode === "direct") {
+      coffeeNote.textContent = "월 커피 총액 " + formatWon(c.monthCost) + "을 직접 넣었어요. 한 잔 " + formatWon(coffee.price) + " 기준이면 한 달 " + cupsText(c.cups) + "이에요. 자동 계산으로 되돌리면 잔 수와 날짜로 다시 계산해요.";
+    } else if (coffee.perDay === 0) {
       coffeeNote.textContent = "하루 잔 수가 0잔이라 커피 지출이 0원이에요. 잔 수를 올리면 월·연 비용이 바로 계산돼요.";
     } else {
-      coffeeNote.textContent = "하루 " + coffee.perDay + "잔 × 주 " + coffee.days + "일이면 한 달 " + cupsText(c.cups) + ", 1년이면 " + (coffee.perDay * coffee.days * 52) + "잔이에요. 한 잔 값을 바꾸면 비용이 바로 따라 바뀌어요.";
+      coffeeNote.textContent = "하루 " + coffee.perDay + "잔 × 주 " + coffee.days + "일 × " + formatWon(coffee.price) + "이면 한 달 " + cupsText(c.cups) + ", 1년이면 " + (coffee.perDay * coffee.days * 52) + "잔이에요. 한 잔 값을 바꾸면 비용이 바로 따라 바뀌어요.";
     }
 
     var taste = coffee.price <= 2500 ? "value" : (coffee.price <= 5200 ? "balance" : "specialty");
@@ -774,6 +871,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       var badge = card.querySelector(".taste-badge");
       if (badge) badge.hidden = !match;
     }
+    markPriceChip();
   }
 
   function updateAll(){
@@ -788,25 +886,39 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     sumCoffeeEl.textContent = "커피 " + formatWon(c.monthCost);
     convChickenEl.textContent = "🍗 치킨 " + (total / CHICKEN).toFixed(1) + "마리";
     convCoffeeEl.textContent = "☕ 커피 " + Math.round(total / COFFEE) + "잔";
-    sumCountEl.textContent = "고른 구독 " + ott.count + "개 · 커피 월 " + cupsText(c.cups);
+    sumCountEl.textContent = "고른 구독 " + ott.count + "개 · 커피 월 " + coffeeCountText(c);
   }
 
-  function selectPriceTier(price){
-    coffee.tier = price;
-    var chips = priceChips.querySelectorAll(".price-chip");
-    for (var i = 0; i < chips.length; i++) {
-      chips[i].classList.toggle("is-on", chips[i].getAttribute("data-price") === String(price));
-    }
-    if (price === "custom") {
-      customRow.hidden = false;
-      var v = parseInt(customInput.value, 10);
-      coffee.price = (!isNaN(v) && v >= 0) ? v : 0;
-    } else {
-      customRow.hidden = true;
-      coffee.price = parseInt(price, 10) || 0;
-    }
+  function setPriceFromChip(price){
+    coffee.price = price;
+    priceInput.value = String(price);
     syncCoffeeUI();
     updateAll();
+  }
+
+  function setCoffeeMode(mode){
+    coffee.mode = mode === "direct" ? "direct" : "auto";
+    var isDirect = coffee.mode === "direct";
+    if (isDirect && !coffee.directTouched) {
+      coffee.direct = autoCoffeeCalc().monthCost;
+      directInput.value = String(coffee.direct);
+      coffee.directTouched = true;
+    }
+    autoBox.hidden = isDirect;
+    directCtrl.hidden = !isDirect;
+    modeAutoBtn.classList.toggle("is-on", !isDirect);
+    modeDirectBtn.classList.toggle("is-on", isDirect);
+    modeAutoBtn.setAttribute("aria-pressed", !isDirect ? "true" : "false");
+    modeDirectBtn.setAttribute("aria-pressed", isDirect ? "true" : "false");
+    syncCoffeeUI();
+    updateAll();
+  }
+
+  function resetDirect(){
+    coffee.direct = 0;
+    coffee.directTouched = false;
+    directInput.value = "0";
+    setCoffeeMode("auto");
   }
 
   /* ---------- 탭 전환 ---------- */
@@ -828,9 +940,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     var c = coffeeCalc();
     var total = ott.month + c.monthCost;
     var totalYear = ott.month * 12 + c.yearCost;
+    var coffeeLine = coffee.mode === "direct"
+      ? "커피는 한 달 " + formatWon(c.monthCost) + " 직접 입력."
+      : "커피는 하루 " + coffee.perDay + "잔, 주 " + coffee.days + "일, 한 잔 " + formatWon(coffee.price) + ".";
     return "내 구독·커피 지출은 한 달 " + formatWon(total) + "! (OTT " + formatWon(ott.month) + " + 커피 " + formatWon(c.monthCost) + ")\n" +
       "1년이면 " + formatWon(totalYear) + "이래.\n" +
-      "커피는 하루 " + coffee.perDay + "잔, 주 " + coffee.days + "일 마셔요.\n" +
+      coffeeLine + "\n" +
       "너는 얼마 나와?\n" + OTT_URL;
   }
 
@@ -895,15 +1010,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   priceChips.addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest(".price-chip") : null;
     if (!btn) return;
-    selectPriceTier(btn.getAttribute("data-price"));
+    setPriceFromChip(parseInt(btn.getAttribute("data-price"), 10) || 0);
   });
-  customInput.addEventListener("input", function(){
-    if (coffee.tier !== "custom") return;
-    var v = parseInt(customInput.value, 10);
-    coffee.price = (!isNaN(v) && v >= 0) ? v : 0;
+  priceInput.addEventListener("input", function(){
+    var v = parseInt(priceInput.value, 10);
+    coffee.price = (!isNaN(v) && v >= 0) ? Math.min(v, 100000) : 0;
     syncCoffeeUI();
     updateAll();
   });
+  modeAutoBtn.addEventListener("click", function(){ setCoffeeMode("auto"); });
+  modeDirectBtn.addEventListener("click", function(){ setCoffeeMode("direct"); });
+  directInput.addEventListener("input", function(){
+    var v = parseInt(directInput.value, 10);
+    coffee.direct = (!isNaN(v) && v >= 0) ? Math.min(v, 10000000) : 0;
+    coffee.directTouched = true;
+    syncCoffeeUI();
+    updateAll();
+  });
+  directResetBtn.addEventListener("click", resetDirect);
   copyBtn.addEventListener("click", copyResult);
 
   build();
