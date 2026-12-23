@@ -9,6 +9,13 @@
 <meta property="og:title" content="동네 붕어빵 1분 타이쿤">
 <meta property="og:description" content="앗, 슈크림 말고 팥이요! 60초 붕어빵 장사로 최고점에 도전해 보세요.">
 <meta property="og:type" content="website">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FN8F9675YV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FN8F9675YV');
+</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
 :root{
@@ -351,6 +358,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       </div>
       <button type="button" class="btn btn-primary" id="start-btn">장사 시작하기</button>
       <a class="btn btn-home" href="../">허브로 돌아가기</a>
+      <p class="tiny">방문·클릭 통계는 Google 애널리틱스로 익명 집계해요. 이름·이메일 같은 개인식별 정보는 수집하지 않아요.</p>
     </section>
 
     <section class="screen" id="screen-game" aria-label="게임">
@@ -436,6 +444,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <button type="button" class="btn btn-primary" id="share-btn">내 점수 도전장 복사</button>
       <button type="button" class="btn btn-ghost" id="retry-btn">한 판 더!</button>
       <a class="btn btn-home" href="../">허브로 돌아가기</a>
+      <p class="tiny">방문·클릭 통계는 Google 애널리틱스로 익명 집계해요. 이름·이메일 같은 개인식별 정보는 수집하지 않아요.</p>
     </section>
   </main>
 </div>
@@ -1091,6 +1100,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   }
 
   function startGame(){
+    if (typeof gtag === "function") gtag("event", "game_start");
     if (rafId) window.cancelAnimationFrame(rafId);
     if (queueTrack) queueTrack.innerHTML = "";
     var now = performance.now();
@@ -1248,6 +1258,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     verdict.textContent = line + " 최고 콤보 " + state.maxCombo + " · 판매 " + state.sold + "개";
     shareBtn.textContent = "내 점수 도전장 복사";
     registerPending();
+    if (typeof gtag === "function") gtag("event", "game_finish", { score: state.score, sold: state.sold });
     refreshStartLabels();
     showScreen("result");
   }
@@ -1297,6 +1308,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   }
 
   function shareScore(){
+    if (typeof gtag === "function") gtag("event", "game_share", { score: state ? state.score : 0 });
     var text = buildShareText();
     var done = function(ok){
       if (ok) {

@@ -9,6 +9,13 @@
 <meta property="og:title" content="OTT·구독료 + 커피 수혈러 계산기">
 <meta property="og:description" content="구독 카드를 톡톡 누르고 커피 잔 수를 맞춰 보세요. 월 지출이 바로 나와요.">
 <meta property="og:type" content="website">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FN8F9675YV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FN8F9675YV');
+</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
 :root{
@@ -314,6 +321,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   border:3px solid var(--ink);border-radius:18px;background:var(--white);color:var(--ink);
   font-size:15.5px;font-weight:800;text-decoration:none;box-shadow:var(--shadow);
 }
+.tiny{margin:14px 0 0;font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
 .blog-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:14px 15px;border:2.5px solid var(--ink);border-radius:18px;background:var(--white);color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 .blog-text{display:flex;flex-direction:column;gap:2px}
 .blog-text small{font-size:11.5px;font-weight:700;color:var(--muted)}
@@ -571,6 +579,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <span class="blog-go">보러 가기</span>
     </a>
     <a class="btn-home" href="../">허브로 돌아가기</a>
+    <p class="tiny">방문·클릭 통계는 Google 애널리틱스로 익명 집계해요. 이름·이메일 같은 개인식별 정보는 수집하지 않아요.</p>
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -708,6 +717,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
           pb.addEventListener("click", function(){
             state[s.id].planIndex = pi;
             state[s.id].amount = plan.price;
+            if (typeof gtag === "function") gtag("event", "ott_toggle", { service: s.id, action: "plan", plan: plan.label, price: plan.price });
             syncServices();
             updateAll();
           });
@@ -764,6 +774,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       head.addEventListener("click", function(){
         var st = state[s.id];
         st.on = !st.on;
+        if (typeof gtag === "function") gtag("event", "ott_toggle", { service: s.id, action: st.on ? "on" : "off" });
         syncServices();
         updateAll();
       });
@@ -898,6 +909,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
   function setCoffeeMode(mode){
     coffee.mode = mode === "direct" ? "direct" : "auto";
+    if (typeof gtag === "function") gtag("event", "coffee_mode", { mode: coffee.mode });
     var isDirect = coffee.mode === "direct";
     if (isDirect && !coffee.directTouched) {
       coffee.direct = autoCoffeeCalc().monthCost;
@@ -976,6 +988,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   }
 
   function copyResult(){
+    if (typeof gtag === "function") gtag("event", "calc_share");
     var text = buildShareText();
     var done = function(ok){
       if (ok) {

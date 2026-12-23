@@ -9,6 +9,13 @@
 <meta property="og:title" content="주말의 나는 어떤 인간일까?">
 <meta property="og:description" content="18가지 선택으로 보는 에겐·테토 지수와 예민함 점수. 2분이면 끝나요.">
 <meta property="og:type" content="website">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FN8F9675YV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FN8F9675YV');
+</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
 :root{
@@ -280,6 +287,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
         <span class="blog-go">보러 가기</span>
       </a>
       <a class="btn btn-home" href="../">세상사 한입 · 한니비 허브로 돌아가기</a>
+      <p class="tiny">방문·클릭 통계는 Google 애널리틱스로 익명 집계해요. 이름·이메일 같은 개인식별 정보는 수집하지 않아요.</p>
     </section>
 
     <section class="screen" id="screen-quiz" aria-label="질문">
@@ -405,6 +413,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
       </a>
 
       <p class="tiny">재미로 보는 성향 테스트예요. 정식 MBTI 검사가 아니에요.</p>
+      <p class="tiny">방문·클릭 통계는 Google 애널리틱스로 익명 집계해요. 이름·이메일 같은 개인식별 정보는 수집하지 않아요.</p>
     </section>
   </main>
 </div>
@@ -728,6 +737,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     resetAnswers();
     qIndex = 0;
     locked = false;
+    if (typeof gtag === "function") gtag("event", "quiz_start");
     renderQuestion(true);
     showScreen("quiz");
   }
@@ -853,6 +863,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
   function finishQuiz(){
     currentResult = computeResult();
     currentType = currentResult.best;
+    if (typeof gtag === "function") gtag("event", "quiz_complete", { result_type: currentResult.best });
     renderResult(currentResult);
     showScreen("result");
   }
@@ -958,6 +969,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
   }
 
   function copyShareText(){
+    if (typeof gtag === "function") gtag("event", "quiz_share", { result_type: currentType });
     var text = buildShareText();
     var done = function(ok){
       if (ok) {
