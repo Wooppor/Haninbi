@@ -189,6 +189,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 .compat-label--bad{background:var(--soft-red)}
 .compat-label--caution{background:var(--soft-yellow)}
 .share-row{display:flex;gap:10px;margin-top:14px}
+.share-img-btn{margin-top:14px;font-size:16px;padding:15px 12px;min-height:54px}
+.share-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(31,29,26,.74);z-index:60}
+.share-modal.show{display:flex}
+.share-modal-box{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.share-modal-img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.32);-webkit-touch-callout:default}
+.share-modal-note{margin:0;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-size:12.5px;font-weight:800;line-height:1.4;text-align:center}
+.share-modal-actions{display:flex;gap:8px;width:100%}
+.share-modal-actions .btn{min-height:46px;padding:11px 10px;font-size:14.5px;box-shadow:none}
 .btn-copy{flex:1.7;font-size:15px;padding:15px 10px;min-height:52px}
 .btn-light{flex:1;font-size:15px;padding:15px 10px;min-height:52px}
 .series{margin-top:20px}
@@ -373,6 +381,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
         </div>
       </div>
 
+      <button type="button" class="btn btn-primary share-img-btn" id="share-img-btn">결과 카드 이미지로 공유하기</button>
       <div class="share-row">
         <button type="button" class="btn btn-copy" id="copy-btn">결과 공유 텍스트 복사</button>
         <button type="button" class="btn btn-light" id="retry-btn">다시 하기</button>
@@ -416,6 +425,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
       <p class="tiny">방문·클릭 통계는 Google 애널리틱스로 익명 집계해요. 이름·이메일 같은 개인식별 정보는 수집하지 않아요.</p>
     </section>
   </main>
+</div>
+<div class="share-modal" id="share-modal" role="dialog" aria-modal="true" aria-label="결과 카드 이미지 저장" aria-hidden="true">
+  <div class="share-modal-box">
+    <img class="share-modal-img" id="share-modal-img" alt="주말 취향 테스트 결과 카드 이미지">
+    <p class="share-modal-note">이미지를 길게 눌러 저장하거나 아래 버튼을 눌러요!</p>
+    <div class="share-modal-actions">
+      <a class="btn btn-primary" id="share-modal-save" href="#" download="hanibi-quiz-result.png">이미지 저장</a>
+      <button type="button" class="btn btn-light" id="share-modal-close">닫기</button>
+    </div>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -677,6 +696,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
   var backBtn = document.getElementById("back-btn");
   var retryBtn = document.getElementById("retry-btn");
   var copyBtn = document.getElementById("copy-btn");
+  var shareImgBtn = document.getElementById("share-img-btn");
+  var shareModal = document.getElementById("share-modal");
+  var shareModalImg = document.getElementById("share-modal-img");
+  var shareModalSave = document.getElementById("share-modal-save");
+  var shareModalClose = document.getElementById("share-modal-close");
   var optionsEl = document.getElementById("options");
   var qNow = document.getElementById("q-now");
   var qTag = document.getElementById("q-tag");
@@ -969,7 +993,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
   }
 
   function copyShareText(){
-    if (typeof gtag === "function") gtag("event", "quiz_share", { result_type: currentType });
+    if (typeof gtag === "function") gtag("event", "quiz_share", { result_type: currentType, share_mode: "text_copy" });
     var text = buildShareText();
     var done = function(ok){
       if (ok) {
@@ -995,10 +1019,307 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     }
   }
 
+  /* ---------- 결과 카드 이미지(Canvas 2D · 1080×1350) ---------- */
+
+  var CARD_W = 1080;
+  var CARD_H = 1350;
+  var CARD_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif';
+
+  function roundRectPath(ctx, x, y, w, h, r){
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth){
+    var lines = [];
+    var src = String(text || "");
+    var cur = "";
+    for (var i = 0; i < src.length; i++){
+      var ch = src.charAt(i);
+      if (ch === "\n"){ lines.push(cur); cur = ""; continue; }
+      var test = cur + ch;
+      if (ctx.measureText(test).width > maxWidth && cur){
+        var lastSpace = cur.lastIndexOf(" ");
+        if (ch !== " " && lastSpace > -1 && lastSpace > cur.length - 12){
+          lines.push(cur.slice(0, lastSpace));
+          cur = cur.slice(lastSpace + 1) + ch;
+        } else {
+          lines.push(cur);
+          cur = ch === " " ? "" : ch;
+        }
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function fitCanvasText(ctx, text, maxWidth){
+    var t = String(text || "");
+    if (ctx.measureText(t).width <= maxWidth) return t;
+    while (t.length > 1 && ctx.measureText(t + "…").width > maxWidth) t = t.slice(0, -1);
+    return t + "…";
+  }
+
+  function drawCompatRow(ctx, label, fill, value, x, y, maxW, font, ink){
+    var padX = 20, h = 52;
+    ctx.font = "900 30px " + font;
+    var lw = ctx.measureText(label).width + padX * 2;
+    ctx.fillStyle = fill; roundRectPath(ctx, x, y, lw, h, 26); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = ink; roundRectPath(ctx, x, y, lw, h, 26); ctx.stroke();
+    ctx.fillStyle = ink; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(label, x + padX, y + h / 2 + 2);
+    ctx.font = "800 34px " + font;
+    var vx = x + lw + 18;
+    ctx.fillText(fitCanvasText(ctx, value, maxW - lw - 18), vx, y + h / 2 + 2);
+  }
+
+  function drawResultCard(){
+    var res = currentResult;
+    var r = TYPES[currentType];
+    if (!res || !r) return null;
+    var W = CARD_W, H = CARD_H;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var INK = "#1F1D1A", CREAM = "#FDFAF2", PAPER = "#FFFDF7", WHITE = "#FFFFFF";
+    var YELLOW = "#FFDD5C", SOFT = "#FFF4C7", MUTED = "#6E6558", REDSOFT = "#FFD9D2";
+    var F = CARD_FONT;
+
+    // 크림 배경 + 도트
+    ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(31,29,26,.07)";
+    for (var gy = 22; gy < H; gy += 44){
+      for (var gx = 22; gx < W; gx += 44){
+        ctx.beginPath(); ctx.arc(gx, gy, 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // 흰 카드 + 굵은 잉크 테두리 + 오프셋 그림자
+    var cx = 54, cy = 54, cw = W - 108, ch = H - 108;
+    ctx.fillStyle = INK; roundRectPath(ctx, cx + 16, cy + 16, cw, ch, 56); ctx.fill();
+    ctx.fillStyle = WHITE; roundRectPath(ctx, cx, cy, cw, ch, 56); ctx.fill();
+    ctx.lineWidth = 12; ctx.strokeStyle = INK; roundRectPath(ctx, cx, cy, cw, ch, 56); ctx.stroke();
+
+    var X = 120, RIGHT = W - 120, CW = RIGHT - X;
+
+    // 상단 노란 띠
+    ctx.save();
+    roundRectPath(ctx, cx + 12, cy + 12, cw - 24, 120, 44); ctx.clip();
+    ctx.fillStyle = YELLOW; ctx.fillRect(cx + 12, cy + 12, cw - 24, 120);
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(cx + 14, cy + 132); ctx.lineTo(cx + cw - 14, cy + 132);
+    ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+
+    // 미니 로고 + 라벨 + 18문항
+    ctx.beginPath(); ctx.arc(X + 26, 126, 24, 0, Math.PI * 2);
+    ctx.fillStyle = WHITE; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.beginPath(); ctx.arc(X + 18, 122, 3.5, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill();
+    ctx.beginPath(); ctx.arc(X + 34, 122, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "900 36px " + F; ctx.fillStyle = INK; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("한니비 · 주말 취향 테스트", X + 66, 128);
+    ctx.font = "900 28px " + F;
+    var tagW = ctx.measureText("18문항").width + 44;
+    var tagX = RIGHT - tagW;
+    ctx.fillStyle = WHITE; roundRectPath(ctx, tagX, 100, tagW, 52, 26); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = INK; roundRectPath(ctx, tagX, 100, tagW, 52, 26); ctx.stroke();
+    ctx.fillStyle = INK; ctx.textAlign = "center";
+    ctx.fillText("18문항", tagX + tagW / 2, 128);
+
+    // 유형 아이콘 + 이름
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.font = "84px " + F; ctx.fillStyle = INK;
+    ctx.fillText(r.emoji, X, 292);
+    var emojiW = Math.max(ctx.measureText(r.emoji).width, 84);
+    var nameX = X + emojiW + 18;
+    ctx.font = "900 84px " + F;
+    ctx.fillText(fitCanvasText(ctx, r.name, RIGHT - nameX), nameX, 292);
+
+    // 코드 · 별명 라인
+    var nick = sensLabel(res.sensScore) + " " + eggenLabel(res.eggenPct);
+    ctx.font = "800 32px " + F; ctx.fillStyle = MUTED;
+    ctx.fillText(r.code + " · " + nick, X, 344);
+
+    // 핵심 한 줄 + 설명
+    ctx.font = "800 44px " + F; ctx.fillStyle = INK;
+    var hLines = wrapCanvasText(ctx, r.headline, CW);
+    var hBase = 408;
+    for (var hi = 0; hi < hLines.length; hi++) ctx.fillText(hLines[hi], X, hBase + hi * 60);
+    var headEnd = hBase + (hLines.length - 1) * 60;
+
+    ctx.font = "600 34px " + F; ctx.fillStyle = MUTED;
+    var sLines = wrapCanvasText(ctx, r.summary, CW);
+    var sBase = headEnd + 54;
+    for (var si = 0; si < sLines.length; si++) ctx.fillText(sLines[si], X, sBase + si * 50);
+    var sumEnd = sBase + (sLines.length - 1) * 50;
+
+    // 지수 박스 (에겐·테토 % 막대 + 예민함 점수)
+    var boxX = X, boxW = CW, boxY = sumEnd + 40, boxH = 286;
+    ctx.fillStyle = PAPER; roundRectPath(ctx, boxX, boxY, boxW, boxH, 34); ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = INK; roundRectPath(ctx, boxX, boxY, boxW, boxH, 34); ctx.stroke();
+    var ix = boxX + 40, iw = boxW - 80, iRight = boxX + boxW - 40;
+
+    ctx.font = "900 34px " + F; ctx.fillStyle = INK;
+    ctx.textAlign = "left"; ctx.fillText("에겐 · 테토 지수", ix, boxY + 64);
+    ctx.textAlign = "right"; ctx.fillText("에겐 " + res.eggenPct + "% · 테토 " + (100 - res.eggenPct) + "%", iRight, boxY + 64);
+    var tY = boxY + 86, tH = 46;
+    ctx.fillStyle = WHITE; roundRectPath(ctx, ix, tY, iw, tH, tH / 2); ctx.fill();
+    if (res.eggenPct > 0){
+      var fillW = Math.max(tH, iw * res.eggenPct / 100);
+      if (fillW > iw) fillW = iw;
+      ctx.save(); roundRectPath(ctx, ix, tY, iw, tH, tH / 2); ctx.clip();
+      ctx.fillStyle = YELLOW; roundRectPath(ctx, ix, tY, fillW, tH, tH / 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.lineWidth = 5; ctx.strokeStyle = INK; roundRectPath(ctx, ix, tY, iw, tH, tH / 2); ctx.stroke();
+
+    var sLabel = sensLabel(res.sensScore);
+    ctx.font = "900 34px " + F; ctx.fillStyle = INK;
+    ctx.textAlign = "left"; ctx.fillText("예민함 지수", ix, boxY + 196);
+    ctx.textAlign = "right"; ctx.fillText(res.sensScore + "점 · " + sLabel, iRight, boxY + 196);
+    var sY = boxY + 218;
+    ctx.fillStyle = WHITE; roundRectPath(ctx, ix, sY, iw, tH, tH / 2); ctx.fill();
+    if (res.sensScore > 0){
+      var sFillW = Math.max(tH, iw * res.sensScore / 100);
+      ctx.save(); roundRectPath(ctx, ix, sY, iw, tH, tH / 2); ctx.clip();
+      ctx.fillStyle = "#FFE9A3"; roundRectPath(ctx, ix, sY, sFillW, tH, tH / 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.lineWidth = 5; ctx.strokeStyle = INK; roundRectPath(ctx, ix, sY, iw, tH, tH / 2); ctx.stroke();
+
+    // 궁합 · 상극
+    var cY = boxY + boxH + 24, cH = 200;
+    ctx.fillStyle = WHITE; roundRectPath(ctx, boxX, cY, boxW, cH, 34); ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = INK; roundRectPath(ctx, boxX, cY, boxW, cH, 34); ctx.stroke();
+    drawCompatRow(ctx, "환상의 궁합", YELLOW, r.match, ix, cY + 34, iw, F, INK);
+    drawCompatRow(ctx, "상극", REDSOFT, r.rival, ix, cY + 114, iw, F, INK);
+
+    // 하단 워터마크
+    var webY = cY + cH + 34;
+    ctx.font = "900 34px " + F;
+    var wm = "wooppor.github.io/Hanibi/quiz/";
+    var wmW = ctx.measureText(wm).width + 64;
+    var wmX = (W - wmW) / 2;
+    ctx.fillStyle = SOFT; roundRectPath(ctx, wmX, webY, wmW, 64, 32); ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = INK; roundRectPath(ctx, wmX, webY, wmW, 64, 32); ctx.stroke();
+    ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(wm, W / 2, webY + 34);
+    ctx.textBaseline = "alphabetic";
+    ctx.font = "800 28px " + F; ctx.fillStyle = INK;
+    ctx.fillText("나도 해보기 → " + HUB_URL.replace("https://", ""), W / 2, webY + 104);
+
+    return canvas;
+  }
+
+  function buildResultCardBlob(callback){
+    var canvas = drawResultCard();
+    if (!canvas){ callback(null); return; }
+    if (canvas.toBlob){
+      canvas.toBlob(function(blob){ callback(blob); }, "image/png");
+    } else {
+      try {
+        var data = canvas.toDataURL("image/png");
+        var bin = atob(data.split(",")[1]);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        callback(new Blob([arr], { type: "image/png" }));
+      } catch (e) { callback(null); }
+    }
+  }
+
+  function openShareModal(url, filename){
+    shareModalImg.src = url;
+    shareModalSave.href = url;
+    shareModalSave.setAttribute("download", filename);
+    shareModal.classList.add("show");
+    shareModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeShareModal(){
+    shareModal.classList.remove("show");
+    shareModal.setAttribute("aria-hidden", "true");
+  }
+
+  function copyHubLink(){
+    try {
+      if (navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(HUB_URL).catch(function(){});
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(HUB_URL);
+  }
+
+  function downloadResultImage(blob){
+    var r = TYPES[currentType];
+    var filename = "hanibi-quiz-result-" + r.code + ".png";
+    if (typeof gtag === "function") gtag("event", "quiz_share", { result_type: currentType, share_mode: "image_download" });
+    var url = null;
+    try { url = URL.createObjectURL(blob); } catch (e) { url = null; }
+    if (url){
+      try {
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch (e) {}
+      openShareModal(url, filename);
+      window.setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    }
+    copyHubLink();
+    showToast("이미지를 저장하고 허브 링크를 복사했어요!");
+  }
+
+  var shareImgBusy = false;
+  function shareResultImage(){
+    if (shareImgBusy || !currentResult) return;
+    shareImgBusy = true;
+    shareImgBtn.disabled = true;
+    buildResultCardBlob(function(blob){
+      shareImgBusy = false;
+      shareImgBtn.disabled = false;
+      if (!blob){
+        showToast("이미지를 만들지 못했어요. 한 번 더 눌러 주세요.");
+        return;
+      }
+      var r = TYPES[currentType];
+      var file = null;
+      try { file = new File([blob], "hanibi-quiz-result-" + r.code + ".png", { type: "image/png" }); } catch (e) { file = null; }
+      var shareText = "나도 해보기 👇\n" + HUB_URL + "\n\n나 주말엔 " + r.name + "(" + r.code + ")래. " + r.summary;
+      var canShareFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+      if (canShareFiles){
+        if (typeof gtag === "function") gtag("event", "quiz_share", { result_type: currentType, share_mode: "image_share" });
+        try {
+          navigator.share({ files: [file], title: "주말 취향 테스트 결과 · 한니비", text: shareText, url: HUB_URL }).catch(function(err){
+            if (err && err.name === "AbortError") return;
+            downloadResultImage(blob);
+          });
+        } catch (e) {
+          downloadResultImage(blob);
+        }
+        return;
+      }
+      downloadResultImage(blob);
+    });
+  }
+
   startBtn.addEventListener("click", startQuiz);
   backBtn.addEventListener("click", goBack);
   retryBtn.addEventListener("click", startQuiz);
   copyBtn.addEventListener("click", copyShareText);
+  shareImgBtn.addEventListener("click", shareResultImage);
+  shareModalClose.addEventListener("click", closeShareModal);
+  shareModal.addEventListener("click", function(ev){ if (ev.target === shareModal) closeShareModal(); });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeShareModal(); });
 })();
 </script>
 </body>
