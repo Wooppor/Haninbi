@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDFAF2">
+<title>OTT·구독료 계산기 | 나… 몇 개 구독하고 있지?</title>
+<meta name="description" content="넷플릭스·유튜브 프리미엄·디즈니+·티빙·웨이브·쿠팡와우·네이버 멤버십·스포티파이·멜론·iCloud·ChatGPT Plus·왓챠 카드를 눌러 고르면 월 구독료와 연 구독료, 치킨·커피 환산까지 바로 계산돼요.">
+<meta property="og:title" content="OTT·구독료 계산기">
+<meta property="og:description" content="구독 중인 카드를 톡톡 눌러 보세요. 월 구독료가 바로 계산돼요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --cream:#FDFAF2;
+  --paper:#FFFDF7;
+  --white:#FFFFFF;
+  --ink:#1F1D1A;
+  --yellow:#FFDD5C;
+  --soft-yellow:#FFF4C7;
+  --red:#E84A3A;
+  --muted:#6E6558;
+  --line:#E7DFCC;
+  --shadow:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh;
+  background-color:var(--cream);
+  background-image:radial-gradient(rgba(31,29,26,.07) 1.2px, transparent 1.2px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+.wrap{
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+  padding:14px 18px calc(30px + env(safe-area-inset-bottom));
+}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 14px;gap:8px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
+.brand svg{display:block;width:30px;height:30px;flex:0 0 auto}
+.top-note{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.hl{background:linear-gradient(transparent 58%, var(--yellow) 58%);padding:0 2px}
+.hero{padding:4px 2px 0}
+.eyebrow{
+  display:inline-block;margin:0 0 10px;padding:6px 11px;border:2.5px solid var(--ink);border-radius:999px;
+  background:var(--yellow);font-size:12.5px;font-weight:800;box-shadow:2px 2px 0 var(--ink);
+}
+.hero h1{margin:0 0 10px;font-size:31px;line-height:1.26;letter-spacing:-1px;font-weight:900}
+.hero .sub{margin:0 0 14px;font-size:15px;line-height:1.55;font-weight:600;color:var(--muted)}
+.summary{
+  position:sticky;
+  top:8px;
+  z-index:20;
+  margin:0 0 14px;
+  padding:14px 15px 13px;
+  border:3px solid var(--ink);
+  border-radius:20px;
+  background:var(--yellow);
+  box-shadow:var(--shadow);
+}
+.sum-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sum-label{font-size:12.5px;font-weight:800}
+.sum-total{font-size:30px;line-height:1.15;font-weight:900;letter-spacing:-1px}
+.sum-year{margin:2px 0 0;font-size:13px;font-weight:800}
+.sum-conv{
+  margin-top:8px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  font-size:12.5px;
+  font-weight:800;
+}
+.sum-conv span{
+  padding:4px 9px;
+  border:2px solid var(--ink);
+  border-radius:999px;
+  background:var(--white);
+}
+.sum-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.sum-count{font-size:12px;font-weight:800;color:var(--ink)}
+.copy-btn{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:8px 13px;
+  border:2.5px solid var(--ink);
+  border-radius:12px;
+  background:var(--white);
+  font-family:inherit;
+  font-size:13px;
+  font-weight:900;
+  color:var(--ink);
+  box-shadow:2px 2px 0 var(--ink);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.copy-btn:active{transform:translate(2px,2px);box-shadow:none}
+.list-title{margin:16px 2px 9px;font-size:15px;font-weight:900;letter-spacing:-.2px}
+.svc-list{display:flex;flex-direction:column;gap:10px}
+.svc{
+  border:2.5px solid var(--ink);
+  border-radius:18px;
+  background:var(--white);
+  box-shadow:3px 3px 0 var(--ink);
+  overflow:hidden;
+}
+.svc.is-on{background:var(--soft-yellow);box-shadow:3px 3px 0 var(--ink)}
+.svc-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  min-height:56px;
+  padding:11px 13px;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  font-family:inherit;
+  text-align:left;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.svc-emoji{flex:0 0 auto;font-size:21px;line-height:1}
+.svc-name{flex:1 1 auto;font-size:15.5px;font-weight:900;letter-spacing:-.2px}
+.svc-price{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
+.svc.is-on .svc-price{color:var(--ink)}
+.svc-check{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:26px;
+  border:2.5px solid var(--ink);
+  border-radius:50%;
+  background:var(--white);
+  font-size:15px;
+  font-weight:900;
+  line-height:1;
+}
+.svc.is-on .svc-check{background:var(--yellow)}
+.svc-body{padding:0 13px 13px;border-top:2px dashed var(--line)}
+.svc-body[hidden]{display:none}
+.svc-note{margin:9px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);font-weight:600}
+.plan-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.plan{
+  min-height:44px;
+  padding:8px 11px;
+  border:2px solid var(--ink);
+  border-radius:999px;
+  background:var(--white);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:800;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.plan.is-on{background:var(--yellow)}
+.amount-row{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:12.5px;font-weight:800}
+.amount-input{
+  width:110px;
+  min-height:44px;
+  padding:8px 10px;
+  border:2.5px solid var(--ink);
+  border-radius:12px;
+  background:var(--white);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:15px;
+  font-weight:900;
+  text-align:right;
+}
+.amount-row small{font-size:11px;font-weight:600;color:var(--muted)}
+.note{
+  margin:14px 2px 0;
+  padding:12px 13px;
+  border:2px dashed var(--ink);
+  border-radius:14px;
+  background:var(--paper);
+  font-size:12px;
+  line-height:1.55;
+  font-weight:600;
+  color:var(--muted);
+}
+.link-row{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.big-link{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:2.5px solid var(--ink);border-radius:16px;
+  background:var(--white);text-decoration:none;box-shadow:3px 3px 0 var(--ink);font-size:14.5px;font-weight:800;
+}
+.big-link small{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.big-link-go{flex:0 0 auto;padding:6px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);font-size:12px;font-weight:900}
+.btn-home{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;padding:14px 16px;
+  border:3px solid var(--ink);border-radius:18px;background:var(--white);color:var(--ink);
+  font-size:15.5px;font-weight:800;text-decoration:none;box-shadow:var(--shadow);
+}
+.blog-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:14px 15px;border:2.5px solid var(--ink);border-radius:18px;background:var(--white);color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.blog-text{display:flex;flex-direction:column;gap:2px}
+.blog-text small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.blog-text strong{font-size:15px;font-weight:800}
+.blog-go{flex:0 0 auto;padding:7px 11px;border:2.5px solid var(--ink);border-radius:999px;background:var(--yellow);font-size:12.5px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%, 16px);max-width:calc(100% - 36px);padding:11px 17px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13.5px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%, 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media (max-width:359px){
+  .hero h1{font-size:27px}
+  .sum-total{font-size:26px}
+  .amount-input{width:96px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="세상사 한입 · 한니비 허브로">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <mask id="bite">
+            <rect width="24" height="24" fill="#fff"/>
+            <circle cx="18.2" cy="5.2" r="3.6" fill="#000"/>
+          </mask>
+        </defs>
+        <circle cx="11" cy="11" r="9" fill="#FFDD5C" stroke="#1F1D1A" stroke-width="1.8" mask="url(#bite)"/>
+        <path d="M6.1 17.3 L4 21.6 L10.9 18.5 Z" fill="#FFDD5C"/>
+        <path d="M4 21.6 L6.1 17.3 M4 21.6 L10.9 18.5" fill="none" stroke="#1F1D1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="8.7" cy="10.3" r="1.15" fill="#1F1D1A"/>
+        <circle cx="12.6" cy="10.3" r="1.15" fill="#1F1D1A"/>
+      </svg>
+      <span>세상사 한입 · 한니비</span>
+    </a>
+    <span class="top-note">OTT·구독 계산기</span>
+  </header>
+  <main>
+    <section class="hero" aria-label="소개">
+      <p class="eyebrow">OTT·구독 카드 계산기</p>
+      <h1>나… OTT<br><span class="hl">몇 개</span> 구독하고 있지?</h1>
+      <p class="sub">아래 카드를 톡톡 눌러 구독 중인 서비스를 골라 보세요.<br>요금제를 고르거나 실제 결제액으로 고치면 더 정확해요.</p>
+    </section>
+
+    <section class="summary" id="summary" aria-live="polite" aria-label="구독료 합계">
+      <div class="sum-top">
+        <span class="sum-label">한 달 구독료</span>
+        <span class="sum-total" id="total-month">0원</span>
+      </div>
+      <p class="sum-year" id="total-year">1년이면 0원</p>
+      <div class="sum-conv">
+        <span id="conv-chicken">🍗 치킨 0.0마리</span>
+        <span id="conv-coffee">☕ 커피 0잔</span>
+      </div>
+      <div class="sum-bottom">
+        <span class="sum-count" id="sum-count">고른 구독 0개</span>
+        <button type="button" class="copy-btn" id="copy-btn">결과 복사</button>
+      </div>
+    </section>
+
+    <h2 class="list-title">구독 중인 카드를 골라 보세요</h2>
+    <div class="svc-list" id="svc-list"></div>
+
+    <p class="note">
+      요금은 2026년 12월 기준 국내 월간 결제 대표 예시예요. 할인·인앱 결제·결합 요금에 따라 달라질 수 있으니 카드 명세서 금액으로 고쳐 보세요.
+      티빙·웨이브 일부 요금제는 공개 비교 자료 기준 예시예요. 환산은 치킨 25,000원, 커피 4,500원 기준이에요.
+    </p>
+
+    <div class="link-row">
+      <a class="big-link" href="../quiz/">
+        <span>내 주말 취향도 궁금하면?<small>에겐·테토 지수 + 예민함 점수 1분 테스트</small></span>
+        <span class="big-link-go">테스트 →</span>
+      </a>
+      <a class="big-link" href="../game/">
+        <span>동네 붕어빵 1분 타이쿤<small>60초 안에 몇 개 팔 수 있나 도전</small></span>
+        <span class="big-link-go">플레이 →</span>
+      </a>
+    </div>
+
+    <a class="blog-banner" href="https://sesangsa-hanip.tistory.com" target="_blank" rel="noopener">
+      <span class="blog-text"><small>돈과 생활 정보, 4인방 이야기</small><strong>세상사 한입 블로그</strong></span>
+      <span class="blog-go">보러 가기</span>
+    </a>
+    <a class="btn-home" href="../">허브로 돌아가기</a>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  "use strict";
+
+  var OTT_URL = "https://wooppor.github.io/Haninbi/ott/";
+  var CHICKEN = 25000;
+  var COFFEE = 4500;
+
+  var SERVICES = [
+    { id: "netflix", name: "넷플릭스", emoji: "🍿", plans: [{ label: "광고형", price: 7000 }, { label: "스탠다드", price: 13500 }, { label: "프리미엄", price: 17000 }] },
+    { id: "youtube", name: "유튜브 프리미엄", emoji: "▶️", plans: [{ label: "라이트", price: 8500 }, { label: "프리미엄", price: 14900 }, { label: "뮤직", price: 11990 }] },
+    { id: "disney", name: "디즈니+", emoji: "🏰", plans: [{ label: "광고형", price: 7000 }, { label: "스탠다드", price: 11500 }, { label: "프리미엄", price: 16500 }] },
+    { id: "tving", name: "티빙", emoji: "🎬", plans: [{ label: "광고형", price: 5500 }, { label: "베이직", price: 9500 }, { label: "스탠다드", price: 13500 }, { label: "프리미엄", price: 17000 }] },
+    { id: "wavve", name: "웨이브", emoji: "🌊", plans: [{ label: "광고형", price: 5500 }, { label: "베이직", price: 7900 }, { label: "스탠다드", price: 10900 }, { label: "프리미엄", price: 13900 }] },
+    { id: "coupang", name: "쿠팡와우", emoji: "📦", plans: [{ label: "월 구독", price: 7890 }] },
+    { id: "naver", name: "네이버 멤버십", emoji: "🟢", plans: [{ label: "월 4,900원", price: 4900 }, { label: "연 46,800원 (월 환산 3,900원)", price: 3900 }] },
+    { id: "spotify", name: "스포티파이", emoji: "🎧", plans: [{ label: "학생", price: 6600 }, { label: "베이직", price: 8690 }, { label: "개인", price: 11990 }, { label: "듀오", price: 17985 }] },
+    { id: "melon", name: "멜론", emoji: "🍈", plans: [{ label: "모바일", price: 7590 }, { label: "스트리밍", price: 8690 }, { label: "플러스", price: 11990 }] },
+    { id: "icloud", name: "iCloud+", emoji: "☁️", plans: [{ label: "50GB", price: 1100 }, { label: "200GB", price: 4400 }, { label: "2TB", price: 14000 }] },
+    { id: "chatgpt", name: "ChatGPT Plus", emoji: "🤖", plans: [{ label: "월 $20 기준 · 원화 결제액 입력", price: 29000 }], note: "원화 결제액은 카드 명세서에 맞게 고쳐 주세요." },
+    { id: "watcha", name: "왓챠", emoji: "🎥", plans: [{ label: "베이직", price: 7900 }, { label: "프리미엄", price: 12900 }] }
+  ];
+
+  var listEl = document.getElementById("svc-list");
+  var totalMonthEl = document.getElementById("total-month");
+  var totalYearEl = document.getElementById("total-year");
+  var convChickenEl = document.getElementById("conv-chicken");
+  var convCoffeeEl = document.getElementById("conv-coffee");
+  var sumCountEl = document.getElementById("sum-count");
+  var copyBtn = document.getElementById("copy-btn");
+  var toast = document.getElementById("toast");
+
+  var state = {};
+  var toastTimer = null;
+
+  function formatWon(n){
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+  }
+
+  function build(){
+    for (let i = 0; i < SERVICES.length; i++) {
+      const s = SERVICES[i];
+      state[s.id] = { on: false, planIndex: 0, amount: s.plans[0].price };
+
+      var card = document.createElement("div");
+      card.className = "svc";
+      card.setAttribute("data-id", s.id);
+
+      var head = document.createElement("button");
+      head.type = "button";
+      head.className = "svc-head";
+      head.setAttribute("aria-expanded", "false");
+      head.innerHTML = "";
+      var emoji = document.createElement("span");
+      emoji.className = "svc-emoji";
+      emoji.textContent = s.emoji;
+      var name = document.createElement("span");
+      name.className = "svc-name";
+      name.textContent = s.name;
+      var price = document.createElement("span");
+      price.className = "svc-price";
+      price.textContent = "선택 안 함";
+      var check = document.createElement("span");
+      check.className = "svc-check";
+      check.textContent = "+";
+      head.appendChild(emoji);
+      head.appendChild(name);
+      head.appendChild(price);
+      head.appendChild(check);
+      card.appendChild(head);
+
+      var body = document.createElement("div");
+      body.className = "svc-body";
+      body.hidden = true;
+
+      var planRow = document.createElement("div");
+      planRow.className = "plan-row";
+      for (var p = 0; p < s.plans.length; p++) {
+        (function(pi, plan){
+          var pb = document.createElement("button");
+          pb.type = "button";
+          pb.className = "plan";
+          pb.textContent = plan.label + " " + formatWon(plan.price);
+          pb.addEventListener("click", function(){
+            state[s.id].planIndex = pi;
+            state[s.id].amount = plan.price;
+            sync();
+          });
+          planRow.appendChild(pb);
+        })(p, s.plans[p]);
+      }
+      body.appendChild(planRow);
+
+      var label = document.createElement("label");
+      label.className = "amount-row";
+      var span = document.createElement("span");
+      span.textContent = "월 결제액";
+      var input = document.createElement("input");
+      input.type = "number";
+      input.className = "amount-input";
+      input.setAttribute("inputmode", "numeric");
+      input.min = "0";
+      input.step = "100";
+      input.value = String(s.plans[0].price);
+      input.setAttribute("aria-label", s.name + " 월 결제액");
+      input.addEventListener("input", function(ev){
+        var v = parseInt(ev.target.value, 10);
+        if (isNaN(v) || v < 0) v = 0;
+        state[s.id].amount = v;
+        state[s.id].planIndex = -1;
+        sync();
+      });
+      var unit = document.createElement("span");
+      unit.textContent = "원";
+      var sm = document.createElement("small");
+      sm.textContent = "직접 수정";
+      label.appendChild(span);
+      label.appendChild(input);
+      label.appendChild(unit);
+      label.appendChild(sm);
+      body.appendChild(label);
+
+      if (s.note) {
+        var note = document.createElement("p");
+        note.className = "svc-note";
+        note.textContent = s.note;
+        body.appendChild(note);
+      }
+
+      card.appendChild(body);
+      listEl.appendChild(card);
+
+      head.addEventListener("click", function(){
+        var st = state[s.id];
+        st.on = !st.on;
+        if (st.on && st.planIndex < 0) {
+          st.planIndex = 0;
+          st.amount = s.plans[0].price;
+        }
+        sync();
+        if (st.on) this.setAttribute("aria-expanded", "true");
+        else this.setAttribute("aria-expanded", "false");
+      });
+
+      state[s.id].el = card;
+      state[s.id].head = head;
+      state[s.id].price = price;
+      state[s.id].check = check;
+      state[s.id].body = body;
+      state[s.id].input = input;
+      state[s.id].planRow = planRow;
+    }
+    sync();
+  }
+
+  function sync(){
+    var month = 0;
+    var count = 0;
+    for (var i = 0; i < SERVICES.length; i++) {
+      var s = SERVICES[i];
+      var st = state[s.id];
+      if (st.on) {
+        month += st.amount;
+        count += 1;
+      }
+      st.el.classList.toggle("is-on", st.on);
+      st.body.hidden = !st.on;
+      st.head.setAttribute("aria-expanded", st.on ? "true" : "false");
+      st.check.textContent = st.on ? "✓" : "+";
+      st.price.textContent = st.on ? formatWon(st.amount) : "선택 안 함";
+      st.input.value = String(st.amount);
+      var plans = st.planRow.querySelectorAll(".plan");
+      for (var p = 0; p < plans.length; p++) {
+        plans[p].classList.toggle("is-on", p === st.planIndex);
+      }
+    }
+    totalMonthEl.textContent = formatWon(month);
+    totalYearEl.textContent = "1년이면 " + formatWon(month * 12);
+    convChickenEl.textContent = "🍗 치킨 " + (month / CHICKEN).toFixed(1) + "마리";
+    convCoffeeEl.textContent = "☕ 커피 " + Math.round(month / COFFEE) + "잔";
+    sumCountEl.textContent = "고른 구독 " + count + "개";
+  }
+
+  function buildShareText(){
+    var month = 0;
+    var count = 0;
+    for (var i = 0; i < SERVICES.length; i++) {
+      var st = state[SERVICES[i].id];
+      if (st.on) { month += st.amount; count += 1; }
+    }
+    return "내 구독료는 한 달 " + formatWon(month) + "! (" + count + "개 구독 중)\n1년이면 " + formatWon(month * 12) + "\n너는 몇 개 구독 중이야?\n" + OTT_URL;
+  }
+
+  function showToast(message){
+    toast.textContent = message;
+    toast.classList.add("show");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){
+      toast.classList.remove("show");
+    }, 2200);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyResult(){
+    var text = buildShareText();
+    var done = function(ok){
+      if (ok) {
+        copyBtn.textContent = "복사됐어요!";
+        showToast("구독료 결과를 복사했어요. 친구한테 붙여 넣어 보세요.");
+        window.setTimeout(function(){
+          copyBtn.textContent = "결과 복사";
+        }, 1900);
+      } else {
+        showToast("복사가 안 됐어요. 한 번 더 눌러 주세요.");
+      }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  copyBtn.addEventListener("click", copyResult);
+  build();
+})();
+</script>
+</body>
+</html>

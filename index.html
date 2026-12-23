@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FDFAF2">
-<title>소비·결혼 성향 테스트 | 세상사 한입</title>
-<meta name="description" content="7문항으로 알아보는 내 돈 쓰는 버릇. 영수증 추적러부터 13월의 월급 사냥꾼까지 네 가지 성향으로 정리했어요.">
-<meta property="og:title" content="소비·결혼 성향 테스트">
-<meta property="og:description" content="7문항, 1분이면 내 돈 쓰는 버릇이 보여요.">
+<title>세상사 한입 · 한니비 | 돈과 생활 정보 한 입</title>
+<meta name="description" content="신혼 직장인이 직접 챙겨보는 돈 이야기와 생활 꿀팁. 주말 취향 심리테스트, OTT·구독료 계산기, 동네 붕어빵 타이쿤 미니게임과 채널별 인기 글, 한니비 엑셀 시트를 한곳에 모았어요.">
+<meta property="og:title" content="세상사 한입 · 한니비">
+<meta property="og:description" content="월급은 소중하고, 세상사는 궁금하니까.">
 <meta property="og:type" content="website">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <style>
 :root{
   --cream:#FDFAF2;
   --paper:#FFFDF7;
   --white:#FFFFFF;
-  --ink:#1F1B16;
+  --ink:#1F1D1A;
   --yellow:#FFDD5C;
   --soft-yellow:#FFF4C7;
   --red:#E84A3A;
@@ -28,7 +29,7 @@ html{-webkit-text-size-adjust:100%}
 body{
   min-height:100dvh;
   background-color:var(--cream);
-  background-image:radial-gradient(rgba(31,27,22,.07) 1.2px, transparent 1.2px);
+  background-image:radial-gradient(rgba(31,29,26,.07) 1.2px, transparent 1.2px);
   background-size:22px 22px;
   color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif;
@@ -40,8 +41,10 @@ body{
   width:100%;
   max-width:430px;
   margin:0 auto;
-  padding:16px 18px calc(28px + env(safe-area-inset-bottom));
+  padding:14px 18px calc(30px + env(safe-area-inset-bottom));
 }
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .topbar{
   display:flex;
   align-items:center;
@@ -51,846 +54,451 @@ body{
 .brand{
   display:inline-flex;
   align-items:center;
-  gap:8px;
-  font-size:12.5px;
-  font-weight:800;
-  letter-spacing:.2px;
-  color:var(--muted);
+  gap:9px;
+  text-decoration:none;
 }
-.brand::before{
-  content:"";
-  width:13px;
-  height:13px;
-  border-radius:50%;
-  background:var(--yellow);
-  border:2.5px solid var(--ink);
-}
-.top-note{font-size:12px;font-weight:700;color:var(--muted)}
-.screen{display:none}
-.screen.is-active{display:block;animation:rise .22s ease both}
-@keyframes rise{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:none}
-}
-.hl{
-  background:linear-gradient(transparent 58%, var(--yellow) 58%);
-  padding:0 2px;
-}
-.hero{padding:4px 2px 0}
-.hero-art{display:block;width:164px;height:115px;margin:0 0 12px 2px}
-.eyebrow{
-  display:inline-block;
-  margin:0 0 10px;
-  padding:6px 11px;
-  border:2.5px solid var(--ink);
-  border-radius:999px;
-  background:var(--yellow);
-  font-size:12.5px;
-  font-weight:800;
-  box-shadow:2px 2px 0 var(--ink);
-}
+.brand svg{display:block;width:40px;height:40px;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;gap:1px;line-height:1.2}
+.brand-text strong{font-size:15.5px;font-weight:900;letter-spacing:-.2px}
+.brand-text small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.hero{padding:14px 2px 6px}
 .hero h1{
-  margin:0 0 10px;
-  font-size:34px;
-  line-height:1.25;
+  margin:0 0 12px;
+  font-size:33px;
+  line-height:1.28;
   letter-spacing:-1px;
   font-weight:900;
 }
+.hl{background:linear-gradient(transparent 56%, var(--yellow) 56%);padding:0 2px}
 .hero .sub{
-  margin:0 0 16px;
-  font-size:15.5px;
+  margin:0 0 6px;
+  font-size:15px;
   line-height:1.55;
   font-weight:600;
   color:var(--muted);
 }
-.type-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.type-chips span{
-  padding:7px 11px;
-  border:2px solid var(--ink);
-  border-radius:999px;
-  background:var(--white);
-  font-size:12.5px;
-  font-weight:700;
-}
-.type-chips span:first-child{background:var(--soft-yellow)}
-.tiny{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
-.btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  padding:16px 16px;
-  border:3px solid var(--ink);
-  border-radius:18px;
-  background:var(--white);
-  color:var(--ink);
-  font-family:inherit;
-  font-size:17px;
-  font-weight:800;
-  line-height:1.25;
-  text-align:center;
-  text-decoration:none;
-  cursor:pointer;
-  box-shadow:var(--shadow);
-  transition:transform .08s ease, box-shadow .08s ease;
-  -webkit-tap-highlight-color:transparent;
-}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-.btn:focus-visible,.opt:focus-visible,.back-btn:focus-visible,.blog-banner:focus-visible,.store-link:focus-visible{
-  outline:3px solid var(--red);
-  outline-offset:2px;
-}
-.btn-primary{background:var(--yellow)}
-.btn-kmong{background:var(--yellow);margin-top:14px;font-size:16.5px}
-.btn-light{background:var(--paper);box-shadow:none}
-.quiz-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:12px;
-}
-.back-btn{
-  border:2.5px solid var(--ink);
-  border-radius:999px;
-  background:var(--white);
-  color:var(--ink);
-  font-family:inherit;
-  font-size:13px;
-  font-weight:800;
-  padding:6px 13px;
-  box-shadow:2px 2px 0 var(--ink);
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-.counter{font-size:13.5px;font-weight:800;color:var(--muted);letter-spacing:.3px}
-.progress{
-  height:14px;
-  border:3px solid var(--ink);
-  border-radius:999px;
-  background:var(--white);
-  overflow:hidden;
-}
-.progress-fill{
-  height:100%;
-  width:0%;
-  border-radius:999px;
-  background:var(--yellow);
-  transition:width .25s ease;
-}
-#quiz-body{padding-top:20px}
-#quiz-body.pop{animation:rise .2s ease both}
-.q-tag{
-  display:inline-block;
-  margin:0 0 10px;
-  padding:5px 10px;
-  border:2.5px solid var(--ink);
-  border-radius:10px;
-  background:var(--white);
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.5px;
-}
-.q-text{
-  margin:0 0 18px;
-  font-size:23px;
-  line-height:1.36;
-  letter-spacing:-.5px;
+section{margin-top:26px}
+.sec-head{margin:0 0 11px;padding:0 2px}
+.sec-head h2{
+  margin:0 0 4px;
+  font-size:20px;
+  line-height:1.3;
+  letter-spacing:-.4px;
   font-weight:900;
 }
-.options{display:flex;flex-direction:column;gap:11px}
-.opt{
+.sec-head p{margin:0;font-size:12.5px;line-height:1.45;font-weight:600;color:var(--muted)}
+.quiz-list{display:flex;flex-direction:column;gap:12px}
+.quiz-card{
   display:flex;
-  align-items:center;
-  gap:12px;
-  width:100%;
-  padding:14px 14px;
-  border:2.5px solid var(--ink);
-  border-radius:18px;
-  background:var(--white);
-  color:var(--ink);
-  font-family:inherit;
-  font-size:15.5px;
-  font-weight:700;
-  line-height:1.42;
-  text-align:left;
-  box-shadow:3px 3px 0 var(--ink);
-  cursor:pointer;
-  transition:transform .08s ease, box-shadow .08s ease, background .12s ease;
-  -webkit-tap-highlight-color:transparent;
-}
-.opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.opt.is-picked{
-  background:var(--soft-yellow);
-  box-shadow:3px 3px 0 var(--ink);
-}
-.opt-letter{
-  flex:0 0 auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:28px;
-  height:28px;
-  border:2.5px solid var(--ink);
-  border-radius:50%;
-  background:var(--soft-yellow);
-  font-size:12.5px;
-  font-weight:900;
-}
-.opt.is-picked .opt-letter{background:var(--yellow)}
-.opt-text{flex:1 1 auto}
-.result-head{padding:6px 2px 0}
-.pill{
-  display:inline-block;
-  margin:0 0 10px;
-  padding:5px 11px;
-  border:2.5px solid var(--ink);
-  border-radius:999px;
-  background:var(--white);
-  font-size:12px;
-  font-weight:800;
-  color:var(--muted);
-}
-.type-name{
-  margin:0 0 8px;
-  font-size:29px;
-  line-height:1.25;
-  letter-spacing:-1px;
-  font-weight:900;
-}
-.type-headline{
-  margin:0;
-  font-size:16.5px;
-  line-height:1.5;
-  font-weight:700;
-  color:var(--ink);
-}
-.card{
-  margin-top:14px;
-  padding:15px 16px 16px;
+  flex-direction:column;
+  gap:6px;
+  padding:16px 16px 15px;
   border:3px solid var(--ink);
   border-radius:20px;
   background:var(--white);
+  color:var(--ink);
+  text-decoration:none;
   box-shadow:var(--shadow);
+  transition:transform .08s ease, box-shadow .08s ease;
 }
-.card-label{
-  margin:0 0 10px;
-  font-size:12.5px;
+a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.quiz-card--main{background:var(--yellow)}
+.quiz-card--soon{background:var(--paper);border-style:dashed;box-shadow:none;border-color:#B9AF9C}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.pill{
+  display:inline-block;
+  padding:4px 9px;
+  border:2px solid var(--ink);
+  border-radius:999px;
+  background:var(--white);
+  font-size:11.5px;
   font-weight:800;
-  letter-spacing:.1px;
-  color:var(--muted);
+  line-height:1.3;
 }
-.trait-list{
-  list-style:none;
-  margin:0;
-  padding:0;
+.pill-light{background:var(--soft-yellow)}
+.quiz-title{font-size:21px;line-height:1.3;letter-spacing:-.4px;font-weight:900}
+.quiz-desc{font-size:13.5px;line-height:1.5;font-weight:600}
+.quiz-go{
+  margin-top:4px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:10px 14px;
+  border:2.5px solid var(--ink);
+  border-radius:14px;
+  background:var(--white);
+  font-size:14.5px;
+  font-weight:800;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.quiz-card--soon .quiz-go{display:none}
+.quiz-card--soon .quiz-title{color:var(--muted)}
+.pop-list{display:flex;flex-direction:column;gap:11px}
+.pop-card{
   display:flex;
   flex-direction:column;
-  gap:9px;
-}
-.trait-list li{
-  position:relative;
-  padding-left:23px;
-  font-size:15px;
-  line-height:1.48;
-  font-weight:600;
-}
-.trait-list li::before{
-  content:"";
-  position:absolute;
-  left:1px;
-  top:5px;
-  width:13px;
-  height:13px;
-  border:2.5px solid var(--ink);
-  border-radius:50%;
-  background:var(--yellow);
-}
-.tip-card{background:var(--soft-yellow)}
-.tip-card p{
-  margin:0;
-  font-size:15px;
-  line-height:1.55;
-  font-weight:700;
-}
-.product-card{background:var(--paper)}
-.product-card h3{
-  margin:0 0 5px;
-  font-size:18.5px;
-  line-height:1.35;
-  font-weight:900;
-  letter-spacing:-.3px;
-}
-.product-meta{
-  margin:0 0 6px;
-  font-size:13px;
-  font-weight:700;
-  color:var(--muted);
-}
-.product-note{
-  margin:0;
-  font-size:13.5px;
-  line-height:1.5;
-  font-weight:600;
-}
-.store-link{
-  display:block;
-  margin-top:12px;
-  font-size:13.5px;
-  font-weight:700;
-  color:var(--muted);
-  text-align:center;
-  text-decoration:underline;
-  text-underline-offset:3px;
-}
-.share-row{
-  display:flex;
-  gap:10px;
-  margin-top:14px;
-}
-.btn-copy{flex:1.75;font-size:15.5px;padding:15px 10px}
-.btn-light{flex:1;font-size:15.5px;padding:15px 10px}
-.blog-banner{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-top:14px;
-  padding:14px 15px;
+  gap:5px;
+  padding:14px 15px 13px;
   border:2.5px solid var(--ink);
   border-radius:18px;
   background:var(--white);
   color:var(--ink);
   text-decoration:none;
   box-shadow:3px 3px 0 var(--ink);
+  transition:transform .08s ease;
 }
-.blog-text{display:flex;flex-direction:column;gap:2px}
-.blog-text small{font-size:11.5px;font-weight:700;color:var(--muted)}
-.blog-text strong{font-size:15px;font-weight:800}
-.blog-go{
-  flex:0 0 auto;
-  padding:7px 11px;
-  border:2.5px solid var(--ink);
+.pop-card:active{transform:translate(2px,2px)}
+.pop-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ch{
+  display:inline-block;
+  padding:3px 8px;
+  border:2px solid var(--ink);
+  border-radius:8px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.2px;
+  background:var(--white);
+}
+.ch-ig{background:#FFE3DE}
+.ch-yt{background:#FFE0E0}
+.ch-th{background:#EDEAFF}
+.ch-tt{background:#E4F1FF}
+.star{
+  display:inline-block;
+  padding:3px 9px;
+  border:2px solid var(--ink);
   border-radius:999px;
   background:var(--yellow);
+  font-size:11.5px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.pop-card strong{font-size:16.5px;line-height:1.35;letter-spacing:-.3px;font-weight:900}
+.pop-desc{font-size:12.5px;line-height:1.45;font-weight:600;color:var(--muted)}
+.pop-meta{font-size:12px;line-height:1.4;font-weight:700;color:var(--ink)}
+.pop-go{margin-top:2px;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.tiny{margin:10px 2px 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.follow-list{display:flex;flex-direction:column;gap:10px}
+.follow-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 13px;
+  border:2.5px solid var(--ink);
+  border-radius:18px;
+  background:var(--white);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.follow-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.follow-info strong{font-size:15px;font-weight:900;letter-spacing:-.2px}
+.follow-info small{font-size:11.5px;font-weight:600;color:var(--muted)}
+.follow-actions{display:flex;gap:6px;flex:0 0 auto}
+.follow-btn{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:8px 12px;
+  border:2.5px solid var(--ink);
+  border-radius:12px;
+  background:var(--yellow);
   font-size:12.5px;
-  font-weight:800;
+  font-weight:900;
+  text-decoration:none;
+  white-space:nowrap;
+  box-shadow:2px 2px 0 var(--ink);
 }
-.toast{
-  position:fixed;
-  left:50%;
-  bottom:calc(22px + env(safe-area-inset-bottom));
-  transform:translate(-50%, 16px);
-  max-width:calc(100% - 36px);
-  padding:11px 17px;
+.follow-btn--ghost{background:var(--white);box-shadow:none}
+.follow-btn:active{transform:translate(2px,2px);box-shadow:none}
+.store-main{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px 15px;
+  border:3px solid var(--ink);
+  border-radius:18px;
+  background:var(--soft-yellow);
+  color:var(--ink);
+  text-decoration:none;
+  box-shadow:var(--shadow);
+  margin-bottom:11px;
+}
+.store-main-text{display:flex;flex-direction:column;gap:2px}
+.store-main-text small{font-size:11.5px;font-weight:800;color:var(--muted)}
+.store-main-text strong{font-size:16px;font-weight:900}
+.store-main-go{
+  flex:0 0 auto;
+  padding:8px 11px;
+  border:2.5px solid var(--ink);
   border-radius:999px;
-  background:var(--ink);
-  color:var(--paper);
-  font-size:13.5px;
-  font-weight:700;
-  line-height:1.4;
+  background:var(--white);
+  font-size:12.5px;
+  font-weight:900;
+}
+.sheet-list{display:flex;flex-direction:column;gap:10px}
+.sheet-card{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:12px 13px;
+  border:2.5px solid var(--ink);
+  border-radius:16px;
+  background:var(--white);
+  color:var(--ink);
+  text-decoration:none;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.sheet-card--soon{background:var(--paper);border-style:dashed;border-color:#B9AF9C;box-shadow:none}
+.sheet-no{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  height:42px;
+  border:2.5px solid var(--ink);
+  border-radius:12px;
+  background:var(--yellow);
+  font-size:13px;
+  font-weight:900;
+}
+.sheet-card--soon .sheet-no{background:var(--soft-yellow);color:var(--muted)}
+.sheet-info{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.sheet-info strong{font-size:13.5px;line-height:1.35;font-weight:800;letter-spacing:-.2px}
+.sheet-info small{font-size:11px;font-weight:600;color:var(--muted)}
+.sheet-state{
+  flex:0 0 auto;
+  padding:3px 7px;
+  border:2px solid var(--ink);
+  border-radius:999px;
+  background:var(--white);
+  font-size:10.5px;
+  font-weight:900;
+  white-space:nowrap;
+  color:var(--muted);
+}
+.sheet-state--on{background:var(--yellow);color:var(--ink)}
+.foot{
+  margin-top:30px;
+  padding:18px 2px 4px;
+  border-top:2px dashed var(--line);
   text-align:center;
-  box-shadow:0 6px 18px rgba(0,0,0,.18);
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .18s ease, transform .18s ease;
-  z-index:50;
 }
-.toast.show{opacity:1;transform:translate(-50%, 0)}
-@media (prefers-reduced-motion:reduce){
-  .screen.is-active,#quiz-body.pop{animation:none}
-  .progress-fill,.opt,.btn,.toast{transition:none}
-}
+.foot-brand{font-size:13px;font-weight:900;text-decoration:none}
+.foot p{margin:5px 0 0;font-size:11.5px;font-weight:600;color:var(--muted)}
 @media (max-width:359px){
-  .hero h1{font-size:30px}
-  .type-name{font-size:25px}
-  .q-text{font-size:21px}
-  .btn-copy{flex:1.6}
-  .share-row{flex-direction:column}
+  .hero h1{font-size:29px}
+  .follow-row{flex-wrap:wrap}
+  .follow-actions{width:100%}
+  .follow-btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="topbar">
-    <span class="brand">세상사 한입 · 한니비</span>
-    <span class="top-note">7문항 테스트</span>
+    <a class="brand" href="./" aria-label="세상사 한입 · 한니비 홈">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <mask id="bite">
+            <rect width="24" height="24" fill="#fff"/>
+            <circle cx="18.2" cy="5.2" r="3.6" fill="#000"/>
+          </mask>
+        </defs>
+        <circle cx="11" cy="11" r="9" fill="#FFDD5C" stroke="#1F1D1A" stroke-width="1.8" mask="url(#bite)"/>
+        <path d="M6.1 17.3 L4 21.6 L10.9 18.5 Z" fill="#FFDD5C"/>
+        <path d="M4 21.6 L6.1 17.3 M4 21.6 L10.9 18.5" fill="none" stroke="#1F1D1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="8.7" cy="10.3" r="1.15" fill="#1F1D1A"/>
+        <circle cx="12.6" cy="10.3" r="1.15" fill="#1F1D1A"/>
+      </svg>
+      <span class="brand-text"><strong>세상사 한입 · 한니비</strong><small>돈과 생활 정보, 한 입씩</small></span>
+    </a>
   </header>
+
   <main>
-    <section class="screen is-active" id="screen-start" aria-label="시작">
-      <div class="hero">
-        <svg class="hero-art" viewBox="0 0 200 140" width="164" height="115" role="img" aria-label="영수증과 동전 그림">
-          <g fill="none" stroke="#1F1B16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M38 16h96v96l-11-8-11 8-11-8-11 8-11-8-11 8-11-8-11 8-8-8z" fill="#FFFFFF"/>
-            <rect x="54" y="36" width="64" height="12" rx="6" fill="#FFDD5C" stroke-width="3.5"/>
-            <path d="M54 64h46M54 78h58M54 92h38" stroke-width="3.5"/>
-            <circle cx="158" cy="96" r="24" fill="#FFDD5C"/>
-            <path d="M148 96c1-7 9-12 17-10-1 9-7 16-15 17-1-2-2-4-2-7z" fill="#FFFFFF" stroke-width="3.5"/>
-          </g>
-        </svg>
-        <p class="eyebrow">소비·결혼 성향 테스트</p>
-        <h1>당신의 <span class="hl">소비·결혼</span><br>성향은?</h1>
-        <p class="sub">돈 쓰는 버릇엔 이유가 있어요.<br>끌리는 대로 골라 보면 내 유형이 나와요.</p>
-      </div>
-      <div class="type-chips" aria-hidden="true">
-        <span>영수증 1원 추적러</span>
-        <span>축의금 엑셀 장인</span>
-        <span>자동결제 프로구독러</span>
-        <span>13월 월급 사냥꾼</span>
-      </div>
-      <button type="button" class="btn btn-primary" id="start-btn">테스트 시작하기</button>
-      <p class="tiny">정답은 없어요. 7문항, 1분이면 끝나요.</p>
-      <a class="blog-banner" href="https://sesangsa-hanip.tistory.com" target="_blank" rel="noopener">
-        <span class="blog-text"><small>돈과 생활 정보, 4인방 이야기</small><strong>세상사 한입 블로그</strong></span>
-        <span class="blog-go">보러 가기</span>
-      </a>
+    <section class="hero" aria-label="소개">
+      <h1>월급은 소중하고,<br><span class="hl">세상사는</span> 궁금하니까.</h1>
+      <p class="sub">신혼 직장인이 직접 챙겨보는 돈 이야기와 생활 꿀팁.</p>
     </section>
 
-    <section class="screen" id="screen-quiz" aria-label="질문">
-      <div class="quiz-top">
-        <button type="button" class="back-btn" id="back-btn">이전</button>
-        <span class="counter"><span id="q-now">1</span> / <span id="q-total">7</span></span>
+    <section aria-labelledby="sec-play">
+      <div class="sec-head">
+        <h2 id="sec-play">오늘 뭐 하고 놀까?</h2>
+        <p>1분 심리테스트, 구독료 계산기, 60초 타이쿤</p>
       </div>
-      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
-      <div id="quiz-body">
-        <p class="q-tag" id="q-tag">Q1</p>
-        <h2 class="q-text" id="q-text"></h2>
-        <div class="options" id="options" role="group" aria-label="선택지"></div>
+      <div class="quiz-list">
+        <a class="quiz-card quiz-card--main" href="./quiz/">
+          <span class="tag-row"><span class="pill">1분 테스트 · 10문항</span><span class="pill pill-light">에겐·테토 + 예민함</span></span>
+          <strong class="quiz-title">주말의 나는 어떤 인간일까?</strong>
+          <span class="quiz-desc">에겐·테토 지수와 예민함 점수로 보는 내 주말 취향</span>
+          <span class="quiz-go">내 주말 취향 알아보기 →</span>
+        </a>
+        <a class="quiz-card" href="./ott/">
+          <span class="tag-row"><span class="pill">구독 카드 체크</span><span class="pill pill-light">OTT·구독 계산기</span></span>
+          <strong class="quiz-title">나… OTT 몇 개 구독하고 있지?</strong>
+          <span class="quiz-desc">카드를 눌러 고르면 월·연 구독료와 치킨·커피 환산이 바로 나와요</span>
+          <span class="quiz-go">구독료 계산하러 가기 →</span>
+        </a>
+        <a class="quiz-card" href="./game/">
+          <span class="tag-row"><span class="pill">60초</span><span class="pill pill-light">타이쿤 미니게임</span></span>
+          <strong class="quiz-title">동네 붕어빵 1분 타이쿤</strong>
+          <span class="quiz-desc">팥·슈크림 구워 서빙하고, 콤보와 업그레이드로 최고점에 도전</span>
+          <span class="quiz-go">붕어빵 장사 시작하기 →</span>
+        </a>
+        <div class="quiz-card quiz-card--soon">
+          <span class="tag-row"><span class="pill pill-light">다음 테스트 예고</span></span>
+          <strong class="quiz-title">카톡 답장 공감 지수 · 너 T야?</strong>
+          <span class="quiz-desc">일상 톡 10개에 답장 고르고 감정 vs 사실 점수 보기. 곧 공개돼요.</span>
+        </div>
       </div>
     </section>
 
-    <section class="screen" id="screen-result" aria-label="결과">
-      <div class="result-head">
-        <span class="pill">내 성향은</span>
-        <h1 class="type-name" id="r-name"></h1>
-        <p class="type-headline" id="r-headline"></p>
+    <section aria-labelledby="sec-pop">
+      <div class="sec-head">
+        <h2 id="sec-pop">채널별 인기 1위 모아보기</h2>
+        <p>각 채널에서 실제 지표 1위였던 글만 골랐어요</p>
       </div>
-
-      <div class="card">
-        <h2 class="card-label">이런 점이 딱 맞아요</h2>
-        <ul class="trait-list" id="r-traits"></ul>
+      <div class="pop-list">
+        <a class="pop-card" href="https://www.instagram.com/p/Dg6N3N0GFCA/" target="_blank" rel="noopener">
+          <span class="pop-top"><span class="ch ch-ig">인스타그램</span><span class="star">★ 인기 1위</span></span>
+          <strong>집주인 눈치 보다가 날린 돈</strong>
+          <span class="pop-desc">월세 세액공제·전입신고, 12월 31일 전에 확인할 것</span>
+          <span class="pop-meta">인스타 카드 조회 68회 · 2026-12-19 기준</span>
+          <span class="pop-go">만화로 보기 →</span>
+        </a>
+        <a class="pop-card" href="https://youtube.com/shorts/JOuHkVrEsFo" target="_blank" rel="noopener">
+          <span class="pop-top"><span class="ch ch-yt">유튜브 쇼츠</span><span class="star">★ 인기 1위</span></span>
+          <strong>연차 5일, 수당으로 받으면 0원?</strong>
+          <span class="pop-desc">12월 31일 전에 찾아볼 회사 메일</span>
+          <span class="pop-meta">쇼츠 24시간 조회 196회 · 평균 조회율 54.3%</span>
+          <span class="pop-go">쇼츠로 보기 →</span>
+        </a>
+        <a class="pop-card" href="https://sesangsa-hanip.tistory.com/10" target="_blank" rel="noopener">
+          <span class="pop-top"><span class="ch ch-tt">티스토리 · 세상사 한입</span><span class="star">★ 인기 1위</span></span>
+          <strong>연차 5일 남았는데 수당이 0원?</strong>
+          <span class="pop-desc">연차사용촉진·미사용연차·통상임금 정리</span>
+          <span class="pop-meta">티스토리 인기글 1위 · 2026-12-20 기준</span>
+          <span class="pop-go">글로 보기 →</span>
+        </a>
+        <a class="pop-card" href="https://value-hanip.tistory.com/5" target="_blank" rel="noopener">
+          <span class="pop-top"><span class="ch ch-tt">티스토리 · 가성비 한입</span><span class="star">★ 인기 1위</span></span>
+          <strong>침대 옆 멀티탭을 치웠다: 65W 충전기 비교</strong>
+          <span class="pop-desc">선 세 개를 하나로 줄인 65W 충전기 3종</span>
+          <span class="pop-meta">티스토리 인기글 1위 · 2026-12-17 기록</span>
+          <span class="pop-go">글로 보기 →</span>
+        </a>
+        <a class="pop-card" href="https://www.threads.com/@sesangsa.hanip/post/Dg6ZSt_gJCW" target="_blank" rel="noopener">
+          <span class="pop-top"><span class="ch ch-th">Threads</span><span class="star">★ 인기 1위</span></span>
+          <strong>카드값의 배신</strong>
+          <span class="pop-desc">카드값 보다가 깜짝 놀란 순간</span>
+          <span class="pop-meta">Threads 글 조회 67회 · 2026-12-19 기준</span>
+          <span class="pop-go">글 보러 가기 →</span>
+        </a>
       </div>
+      <p class="tiny">기준: 각 채널에서 확인된 최신 조회 지표(2026-12-17~22 실측). 지표는 시간이 지나면 바뀔 수 있어요.</p>
+    </section>
 
-      <div class="card tip-card">
-        <h2 class="card-label">한 줄 팁</h2>
-        <p id="r-tip"></p>
+    <section aria-labelledby="sec-follow">
+      <div class="sec-head">
+        <h2 id="sec-follow">매일 한 입씩 더 알아보기</h2>
+        <p>따라와 주시면 새 글이랑 만화를 먼저 보여 드려요</p>
       </div>
-
-      <div class="card product-card">
-        <h2 class="card-label">이 유형에게 맞는 한니비 시트</h2>
-        <h3 id="r-product"></h3>
-        <p class="product-meta" id="r-meta"></p>
-        <p class="product-note" id="r-note"></p>
-        <a class="btn btn-kmong" id="r-cta" target="_blank" rel="noopener"></a>
-        <a class="store-link" id="r-store" href="https://kmong.com/@%ED%95%9C%EB%8B%88%EB%B9%84" target="_blank" rel="noopener">한니비 스토어 전체 보기</a>
+      <div class="follow-list">
+        <div class="follow-row">
+          <div class="follow-info">
+            <span class="ch ch-ig">인스타그램</span>
+            <strong>@sesangsa.hanip</strong>
+            <small>카드뉴스·릴스·스토리</small>
+          </div>
+          <a class="follow-btn" href="https://www.instagram.com/sesangsa.hanip/" target="_blank" rel="noopener">팔로우</a>
+        </div>
+        <div class="follow-row">
+          <div class="follow-info">
+            <span class="ch ch-yt">유튜브 쇼츠</span>
+            <strong>@sesang-hanip-h1c</strong>
+            <small>세로 쇼츠로 다시 보기</small>
+          </div>
+          <a class="follow-btn" href="https://www.youtube.com/@sesang-hanip-h1c?sub_confirmation=1" target="_blank" rel="noopener">구독하기</a>
+        </div>
+        <div class="follow-row">
+          <div class="follow-info">
+            <span class="ch ch-th">Threads</span>
+            <strong>@sesangsa.hanip</strong>
+            <small>짧은 글과 만화</small>
+          </div>
+          <a class="follow-btn" href="https://www.threads.com/@sesangsa.hanip" target="_blank" rel="noopener">팔로우</a>
+        </div>
+        <div class="follow-row">
+          <div class="follow-info">
+            <span class="ch ch-tt">티스토리</span>
+            <strong>세상사 한입</strong>
+            <small>돈과 생활 정보, 4인방 이야기</small>
+          </div>
+          <span class="follow-actions">
+            <a class="follow-btn" href="https://sesangsa-hanip.tistory.com" target="_blank" rel="noopener">블로그</a>
+            <a class="follow-btn follow-btn--ghost" href="https://sesangsa-hanip.tistory.com/rss" target="_blank" rel="noopener">구독 RSS</a>
+          </span>
+        </div>
+        <div class="follow-row">
+          <div class="follow-info">
+            <span class="ch ch-tt">티스토리</span>
+            <strong>오늘의 가성비 한입</strong>
+            <small>사기 전에 재고 고르는 기준</small>
+          </div>
+          <span class="follow-actions">
+            <a class="follow-btn" href="https://value-hanip.tistory.com" target="_blank" rel="noopener">블로그</a>
+            <a class="follow-btn follow-btn--ghost" href="https://value-hanip.tistory.com/rss" target="_blank" rel="noopener">구독 RSS</a>
+          </span>
+        </div>
       </div>
+      <p class="tiny">티스토리 구독은 RSS 주소를 구독기에 넣거나, 블로그 안의 구독 버튼을 누르면 새 글을 받아볼 수 있어요.</p>
+    </section>
 
-      <div class="share-row">
-        <button type="button" class="btn btn-copy" id="copy-btn">결과 공유 텍스트 복사</button>
-        <button type="button" class="btn btn-light" id="retry-btn">다시 하기</button>
+    <section aria-labelledby="sec-store">
+      <div class="sec-head">
+        <h2 id="sec-store">한니비의 실전 생활 시트</h2>
+        <p>엑셀·구글시트로 바로 쓰는 가계부와 정산표</p>
       </div>
-
-      <a class="blog-banner" href="https://sesangsa-hanip.tistory.com" target="_blank" rel="noopener">
-        <span class="blog-text"><small>돈과 생활 정보, 4인방 이야기</small><strong>세상사 한입 블로그</strong></span>
-        <span class="blog-go">보러 가기</span>
+      <a class="store-main" href="https://kmong.com/@%ED%95%9C%EB%8B%88%EB%B9%84" target="_blank" rel="noopener">
+        <span class="store-main-text"><small>크몽 스토어</small><strong>한니비 엑셀 시트 전체 보기</strong></span>
+        <span class="store-main-go">스토어 →</span>
       </a>
-
-      <p class="tiny">재미로 보는 성향 테스트예요. 정답은 없어요.</p>
+      <div class="sheet-list">
+        <a class="sheet-card" href="https://kmong.com/gig/911397" target="_blank" rel="noopener">
+          <span class="sheet-no">1호</span>
+          <span class="sheet-info"><strong>신혼·부부 공유 가계부 + 고정비·자산 시트</strong><small>엑셀·구글시트 · 5,000원부터</small></span>
+          <span class="sheet-state sheet-state--on">판매중</span>
+        </a>
+        <a class="sheet-card" href="https://kmong.com/gig/911445" target="_blank" rel="noopener">
+          <span class="sheet-no">2호</span>
+          <span class="sheet-info"><strong>결혼준비·청모·축의금 정산 통합 시트</strong><small>엑셀·구글시트 · 5,000원부터</small></span>
+          <span class="sheet-state sheet-state--on">판매중</span>
+        </a>
+        <div class="sheet-card sheet-card--soon">
+          <span class="sheet-no">3호</span>
+          <span class="sheet-info"><strong>신혼집 이사 준비와 구독 관리 통합 엑셀</strong><small>이사 일정·구독 목록을 한 장에</small></span>
+          <span class="sheet-state">오픈 예정</span>
+        </div>
+        <div class="sheet-card sheet-card--soon">
+          <span class="sheet-no">4호</span>
+          <span class="sheet-info"><strong>2026 연말정산 환급액 계산 엑셀 시트</strong><small>빠진 공제 찾기부터 환급액 계산까지</small></span>
+          <span class="sheet-state">오픈 예정</span>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="foot">
+    <a class="foot-brand" href="./">세상사 한입 · 한니비</a>
+    <p>돈 이야기, 어렵지 않게 한 입.</p>
+  </footer>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-(function(){
-  "use strict";
-
-  var STORE_URL = "https://kmong.com/@%ED%95%9C%EB%8B%88%EB%B9%84";
-  var BLOG_URL = "https://sesangsa-hanip.tistory.com";
-  var QUIZ_URL = "https://wooppor.github.io/Haninbi/";
-
-  var QUESTIONS = [
-    {
-      q: "월급날 제일 먼저 하는 일은?",
-      options: [
-        { type: 1, text: "지난달 카드값부터 1원까지 맞춰봐요" },
-        { type: 2, text: "이번 달 결혼식·청모·모임 일정부터 정리해요" },
-        { type: 3, text: "자동결제로 빠져나갈 돈부터 훑어봐요" },
-        { type: 4, text: "올해 돌려받을 공제가 뭐 있나 떠올려요" }
-      ]
-    },
-    {
-      q: "거래 영수증, 어떻게 하세요?",
-      options: [
-        { type: 4, text: "의료비·월세·기부금 영수증만 따로 챙겨요" },
-        { type: 1, text: "모아뒀다가 달 끝에 하나씩 맞춰봐요" },
-        { type: 2, text: "거래처·금액을 적는 표가 따로 있어요" },
-        { type: 3, text: "영수증은 잘 안 모아요. 카드값만 보면 되니까요" }
-      ]
-    },
-    {
-      q: "매달 고정으로 나가는 돈, 얼마인지 바로 답하나요?",
-      options: [
-        { type: 3, text: "음... 자동결제라 몇 개인지도 모르겠어요" },
-        { type: 1, text: "바로 답해요. 카드값까지 합쳐 놨거든요" },
-        { type: 2, text: "경조사·청모처럼 한 번씩 나가는 돈도 챙겨요" },
-        { type: 4, text: "월세·보험료처럼 공제되는 것부터 떠올려요" }
-      ]
-    },
-    {
-      q: "친구 결혼식에 축의금 10만 원을 냈어요. 그다음엔?",
-      options: [
-        { type: 2, text: "받은 축의금·낸 축의금을 장부에 적어 둬요" },
-        { type: 1, text: "가계부에 내역 한 줄 적고 다음 달에 반영해요" },
-        { type: 4, text: "10만 원도 공제가 되나 잠깐 찾아봐요" },
-        { type: 3, text: "그냥 나간 돈이죠. 카드값에 찍히겠죠" }
-      ]
-    },
-    {
-      q: "1월이 되면 제일 먼저 하는 일은?",
-      options: [
-        { type: 1, text: "지난해 카드 내역과 경조사 내역을 결산해요" },
-        { type: 3, text: "지난해 결제된 구독 앱을 하나씩 해지해요" },
-        { type: 2, text: "받은 축의금과 낸 청모 정산부터 마감해요" },
-        { type: 4, text: "간소화 서비스 열고 빠진 공제부터 찾아요" }
-      ]
-    },
-    {
-      q: "휴대폰에서 제일 자주 여는 앱은?",
-      options: [
-        { type: 2, text: "결혼·모임 일정과 정산 표" },
-        { type: 1, text: "가계부 시트와 카드사 앱" },
-        { type: 4, text: "손택스와 홈택스 간소화" },
-        { type: 3, text: "결제 알림이 오는 앱과 구독 목록" }
-      ]
-    },
-    {
-      q: "올해 돈을 돌아보면 제일 아까운 건?",
-      options: [
-        { type: 1, text: "어디에 썼는지 모르는 3천 원짜리들" },
-        { type: 3, text: "1년 내내 빠져나간 안 쓰는 구독" },
-        { type: 2, text: "청모·축의금을 시기 놓쳐 돌려주지 못한 것" },
-        { type: 4, text: "챙겼으면 돌려받았을 공제 항목" }
-      ]
-    }
-  ];
-
-  var RESULTS = {
-    1: {
-      name: "영수증 1원 단위 추적러",
-      nameKey: "1원 단위",
-      headline: "결제 알림만 와도 1원까지 맞춰요",
-      traits: [
-        "카드값 빼고 얼마 남았는지 머릿속에 저장돼 있어요",
-        "편의점 영수증도 달 끝에 한 장씩 맞춰보는 편이에요",
-        "'이거 왜 썼지' 싶은 3천 원에 유독 예민해요"
-      ],
-      tip: "지출은 이미 잘 세고 있어요. 고정비를 월 환산으로 한 번만 정리하면 새는 곳이 10분 만에 보여요.",
-      product: "신혼·부부 공유 가계부 + 고정비·자산 시트",
-      meta: "한니비 1호 · 스탠다드 5,000원부터 · 엑셀·구글시트",
-      note: "두 사람 지출을 적으면 부부정산과 고정비 월 환산까지 자동으로 맞춰져요.",
-      cta: "한니비 1호 가계부 보기",
-      url: "https://kmong.com/gig/911397",
-      soon: false
-    },
-    2: {
-      name: "축의금·청모 엑셀 장인",
-      nameKey: "엑셀 장인",
-      headline: "축의금 장부는 이미 엑셀로 돌아가요",
-      traits: [
-        "누가 얼마 냈는지, 내가 얼마 받을지 머릿속에 있어요",
-        "청모 날짜와 인원은 단톡방에서 제일 먼저 정리해요",
-        "받은 축의금은 품앗이 표로 돌려줘야 직성이 풀려요"
-      ],
-      tip: "예식일 하나만 바꾸면 마감일과 결제일정이 같이 움직여요. 단톡방을 뒤질 일이 줄어요.",
-      product: "결혼준비·청모·축의금 정산 통합 시트",
-      meta: "한니비 2호 · 스탠다드 5,000원부터 · 엑셀·구글시트",
-      note: "예식일을 넣으면 체크리스트 70개 마감일과 결제일정, 양가 분담 정산이 한 번에 계산돼요.",
-      cta: "한니비 2호 결혼준비 시트 보기",
-      url: "https://kmong.com/gig/911445",
-      soon: false
-    },
-    3: {
-      name: "자동결제 방치형 프로구독러",
-      nameKey: "프로구독러",
-      headline: "결제 알림은 왔는데, 뭐였는지 모르겠어요",
-      traits: [
-        "넷플릭스, 쿠팡, 클라우드... 구독이 몇 개인지 세다가 포기했어요",
-        "이번 달에 안 쓴 앱이 자동으로 빠져나갔어요",
-        "이사 앞두고 인터넷·정수기·관리비가 어디 있는지 모르겠어요"
-      ],
-      tip: "구독은 끊는 것보다 몇 개인지 한 화면에 놓는 게 먼저예요. 월 환산으로 보면 안 쓰는 3만 원이 금방 보여요.",
-      product: "신혼집 이사 준비와 구독 관리 통합 엑셀",
-      meta: "한니비 3호 · 오픈 예정",
-      note: "곧 오픈해요. 지금은 스토어에서 1호 가계부와 2호 결혼준비 시트를 먼저 볼 수 있어요.",
-      cta: "오픈 예정 · 한니비 스토어 보기",
-      url: STORE_URL,
-      soon: true
-    },
-    4: {
-      name: "13월의 월급 사냥꾼",
-      nameKey: "13월의 월급",
-      headline: "환급액 1원도 놓치기 싫어 간소화부터 열어요",
-      traits: [
-        "국세청 간소화 자료를 하나씩 눌러서 확인해요",
-        "월세, 카드, 의료비, 기부금까지 빠뜨리는 게 없어요",
-        "환급액이 작년보다 늘면 그날 하루가 다 기뻐요"
-      ],
-      tip: "환급액은 항목을 더 챙기는 것보다 빠뜨린 공제를 찾는 게 먼저예요. 계산은 시트에 맡겨 두고 찾는 데만 집중해요.",
-      product: "2026 연말정산 환급액 계산 엑셀 시트",
-      meta: "한니비 4호 · 오픈 예정",
-      note: "곧 오픈해요. 지금은 스토어에서 1호 가계부와 2호 결혼준비 시트를 먼저 볼 수 있어요.",
-      cta: "오픈 예정 · 한니비 스토어 보기",
-      url: STORE_URL,
-      soon: true
-    }
-  };
-
-  var LETTERS = ["A", "B", "C", "D"];
-
-  var screenStart = document.getElementById("screen-start");
-  var screenQuiz = document.getElementById("screen-quiz");
-  var screenResult = document.getElementById("screen-result");
-  var startBtn = document.getElementById("start-btn");
-  var backBtn = document.getElementById("back-btn");
-  var retryBtn = document.getElementById("retry-btn");
-  var copyBtn = document.getElementById("copy-btn");
-  var optionsEl = document.getElementById("options");
-  var qNow = document.getElementById("q-now");
-  var qTag = document.getElementById("q-tag");
-  var qText = document.getElementById("q-text");
-  var progressFill = document.getElementById("progress-fill");
-  var quizBody = document.getElementById("quiz-body");
-  var toast = document.getElementById("toast");
-
-  document.getElementById("q-total").textContent = String(QUESTIONS.length);
-
-  var rName = document.getElementById("r-name");
-  var rHeadline = document.getElementById("r-headline");
-  var rTraits = document.getElementById("r-traits");
-  var rTip = document.getElementById("r-tip");
-  var rProduct = document.getElementById("r-product");
-  var rMeta = document.getElementById("r-meta");
-  var rNote = document.getElementById("r-note");
-  var rCta = document.getElementById("r-cta");
-  var rStore = document.getElementById("r-store");
-
-  var qIndex = 0;
-  var answers = [];
-  var currentType = 1;
-  var locked = false;
-  var toastTimer = null;
-  var copyTimer = null;
-
-  function resetAnswers(){
-    answers = [];
-    for (var i = 0; i < QUESTIONS.length; i++) answers.push(-1);
-  }
-
-  function showScreen(name){
-    screenStart.classList.toggle("is-active", name === "start");
-    screenQuiz.classList.toggle("is-active", name === "quiz");
-    screenResult.classList.toggle("is-active", name === "result");
-    window.scrollTo(0, 0);
-  }
-
-  function startQuiz(){
-    resetAnswers();
-    qIndex = 0;
-    locked = false;
-    renderQuestion(true);
-    showScreen("quiz");
-  }
-
-  function renderQuestion(animate){
-    locked = false;
-    var q = QUESTIONS[qIndex];
-    qNow.textContent = String(qIndex + 1);
-    qTag.textContent = "Q" + String(qIndex + 1);
-    qText.textContent = q.q;
-    progressFill.style.width = Math.round(((qIndex + 1) / QUESTIONS.length) * 100) + "%";
-    backBtn.style.visibility = qIndex === 0 ? "hidden" : "visible";
-
-    optionsEl.innerHTML = "";
-    for (var i = 0; i < q.options.length; i++) {
-      (function(idx){
-        var opt = q.options[idx];
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "opt";
-        if (answers[qIndex] === idx) btn.classList.add("is-picked");
-        var letter = document.createElement("span");
-        letter.className = "opt-letter";
-        letter.textContent = LETTERS[idx];
-        var label = document.createElement("span");
-        label.className = "opt-text";
-        label.textContent = opt.text;
-        btn.appendChild(letter);
-        btn.appendChild(label);
-        btn.addEventListener("click", function(){ pickOption(idx); });
-        optionsEl.appendChild(btn);
-      })(i);
-    }
-
-    if (animate) {
-      quizBody.classList.remove("pop");
-      void quizBody.offsetWidth;
-      quizBody.classList.add("pop");
-    }
-  }
-
-  function pickOption(idx){
-    if (locked) return;
-    locked = true;
-    answers[qIndex] = idx;
-    var btns = optionsEl.querySelectorAll(".opt");
-    for (var i = 0; i < btns.length; i++) btns[i].classList.remove("is-picked");
-    if (btns[idx]) btns[idx].classList.add("is-picked");
-
-    window.setTimeout(function(){
-      if (qIndex < QUESTIONS.length - 1) {
-        qIndex = qIndex + 1;
-        renderQuestion(true);
-        window.scrollTo(0, 0);
-      } else {
-        finishQuiz();
-      }
-    }, 230);
-  }
-
-  function goBack(){
-    if (locked || qIndex === 0) return;
-    qIndex = qIndex - 1;
-    renderQuestion(true);
-    window.scrollTo(0, 0);
-  }
-
-  function computeResult(){
-    var scores = { 1: 0, 2: 0, 3: 0, 4: 0 };
-    var lastAt = { 1: -1, 2: -1, 3: -1, 4: -1 };
-    for (var i = 0; i < QUESTIONS.length; i++) {
-      var optIdx = answers[i];
-      if (optIdx < 0) continue;
-      var t = QUESTIONS[i].options[optIdx].type;
-      scores[t] = scores[t] + 1;
-      lastAt[t] = i;
-    }
-    var best = 1;
-    var order = [2, 3, 4];
-    for (var j = 0; j < order.length; j++) {
-      var c = order[j];
-      if (scores[c] > scores[best] || (scores[c] === scores[best] && lastAt[c] > lastAt[best])) {
-        best = c;
-      }
-    }
-    return best;
-  }
-
-  function finishQuiz(){
-    currentType = computeResult();
-    renderResult(currentType);
-    showScreen("result");
-  }
-
-  function renderHighlighted(el, text, key){
-    el.innerHTML = "";
-    var at = key ? text.indexOf(key) : -1;
-    if (at < 0) {
-      el.textContent = text;
-      return;
-    }
-    if (at > 0) el.appendChild(document.createTextNode(text.slice(0, at)));
-    var span = document.createElement("span");
-    span.className = "hl";
-    span.textContent = key;
-    el.appendChild(span);
-    if (at + key.length < text.length) el.appendChild(document.createTextNode(text.slice(at + key.length)));
-  }
-
-  function renderResult(typeId){
-    var r = RESULTS[typeId];
-    renderHighlighted(rName, r.name, r.nameKey);
-    rHeadline.textContent = r.headline;
-
-    rTraits.innerHTML = "";
-    for (var i = 0; i < r.traits.length; i++) {
-      var li = document.createElement("li");
-      li.textContent = r.traits[i];
-      rTraits.appendChild(li);
-    }
-
-    rTip.textContent = r.tip;
-    rProduct.textContent = r.product;
-    rMeta.textContent = r.meta;
-    rNote.textContent = r.note;
-
-    rCta.textContent = r.cta;
-    rCta.href = r.url;
-    rStore.style.display = r.soon ? "none" : "block";
-
-    copyBtn.textContent = "결과 공유 텍스트 복사";
-  }
-
-  function buildShareText(){
-    var r = RESULTS[currentType];
-    return "나의 소비·결혼 성향은 '" + r.name + "'\n" + r.headline + "\n\n7문항으로 내 유형도 확인해 보기: " + QUIZ_URL;
-  }
-
-  function showToast(message){
-    toast.textContent = message;
-    toast.classList.add("show");
-    if (toastTimer) window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function(){
-      toast.classList.remove("show");
-    }, 2200);
-  }
-
-  function fallbackCopy(text){
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.top = "-1000px";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    ta.setSelectionRange(0, text.length);
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-
-  function copyShareText(){
-    var text = buildShareText();
-    var done = function(ok){
-      if (ok) {
-        copyBtn.textContent = "복사됐어요!";
-        showToast("결과 텍스트를 복사했어요. 친구한테 붙여 넣어 보세요.");
-        if (copyTimer) window.clearTimeout(copyTimer);
-        copyTimer = window.setTimeout(function(){
-          copyBtn.textContent = "결과 공유 텍스트 복사";
-        }, 1900);
-      } else {
-        showToast("복사가 안 됐어요. 한 번 더 눌러 주세요.");
-      }
-    };
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function(){
-        done(true);
-      }).catch(function(){
-        done(fallbackCopy(text));
-      });
-    } else {
-      done(fallbackCopy(text));
-    }
-  }
-
-  startBtn.addEventListener("click", startQuiz);
-  backBtn.addEventListener("click", goBack);
-  retryBtn.addEventListener("click", startQuiz);
-  copyBtn.addEventListener("click", copyShareText);
-})();
-</script>
 </body>
 </html>

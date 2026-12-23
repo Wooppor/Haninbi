@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDFAF2">
+<title>동네 붕어빵 1분 타이쿤 | 세상사 한입 · 한니비</title>
+<meta name="description" content="60초 동안 붕어빵을 굽고 팔아 매출을 올려 보세요. 틀을 넓히고 굽는 속도를 올려 최고점에 도전하는 캐주얼 타이쿤 미니게임.">
+<meta property="og:title" content="동네 붕어빵 1분 타이쿤">
+<meta property="og:description" content="앗, 슈크림 말고 팥이요! 60초 붕어빵 장사로 최고점에 도전해 보세요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --cream:#FDFAF2;
+  --paper:#FFFDF7;
+  --white:#FFFFFF;
+  --ink:#1F1D1A;
+  --yellow:#FFDD5C;
+  --soft-yellow:#FFF4C7;
+  --red:#E84A3A;
+  --soft-red:#FFF1ED;
+  --green:#2F7D4E;
+  --muted:#6E6558;
+  --line:#E7DFCC;
+  --shadow:4px 4px 0 var(--ink);
+  --pat:#E39A5B;
+  --su:#FFE08A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh;
+  background-color:var(--cream);
+  background-image:radial-gradient(rgba(31,29,26,.07) 1.2px, transparent 1.2px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Noto Sans CJK KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+.wrap{width:100%;max-width:430px;margin:0 auto;padding:14px 18px calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 14px;gap:8px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
+.brand svg{display:block;width:30px;height:30px;flex:0 0 auto}
+.top-note{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.screen{display:none}
+.screen.is-active{display:block;animation:rise .22s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hl{background:linear-gradient(transparent 58%, var(--yellow) 58%);padding:0 2px}
+.eyebrow{
+  display:inline-block;margin:0 0 10px;padding:6px 11px;border:2.5px solid var(--ink);border-radius:999px;
+  background:var(--yellow);font-size:12.5px;font-weight:800;box-shadow:2px 2px 0 var(--ink);
+}
+.hero h1{margin:0 0 10px;font-size:31px;line-height:1.26;letter-spacing:-1px;font-weight:900}
+.hero .sub{margin:0 0 14px;font-size:15px;line-height:1.55;font-weight:600;color:var(--muted)}
+.card{margin-top:14px;padding:15px 16px 16px;border:3px solid var(--ink);border-radius:20px;background:var(--white);box-shadow:var(--shadow)}
+.card-label{margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.1px;color:var(--muted)}
+.how-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.how-list li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;line-height:1.5;font-weight:600}
+.how-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2.5px solid var(--ink);border-radius:50%;background:var(--yellow);font-size:12.5px;font-weight:900}
+.btn{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:16px 16px;
+  border:3px solid var(--ink);border-radius:18px;background:var(--white);color:var(--ink);
+  font-family:inherit;font-size:17px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;
+  box-shadow:var(--shadow);transition:transform .08s ease, box-shadow .08s ease;-webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn-primary{background:var(--yellow)}
+.btn-ghost{background:var(--paper);box-shadow:none;font-size:15.5px;min-height:48px}
+.btn-home{margin-top:10px;font-size:15.5px;min-height:48px;background:var(--white)}
+.tiny{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
+.best-line{display:flex;justify-content:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.best-line strong{color:var(--ink)}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}
+.hud-item{padding:8px 6px;border:2.5px solid var(--ink);border-radius:14px;background:var(--white);text-align:center}
+.hud-item small{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.1px}
+.hud-item strong{display:block;font-size:19px;line-height:1.2;font-weight:900;letter-spacing:-.4px}
+.hud-item.is-boost{background:var(--soft-yellow)}
+.timer{height:12px;border:3px solid var(--ink);border-radius:999px;background:var(--white);overflow:hidden;margin-bottom:11px}
+.timer-fill{height:100%;width:100%;border-radius:999px;background:var(--yellow);transition:width .1s linear}
+.customer-card{
+  padding:12px 14px 11px;
+  border:3px solid var(--ink);
+  border-radius:18px;
+  background:var(--white);
+  box-shadow:var(--shadow);
+}
+.customer-card.is-urgent{background:var(--soft-red)}
+.customer-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.customer-who{font-size:12px;font-weight:900;color:var(--muted);white-space:nowrap}
+.customer-order{font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.4px;text-align:right}
+.customer-line{margin:5px 0 0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.patience{height:9px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden;margin-top:8px}
+.patience-fill{height:100%;width:100%;border-radius:999px;background:var(--green);transition:width .1s linear}
+.msg{min-height:24px;margin:9px 0 7px;text-align:center;font-size:14px;font-weight:900}
+.msg.good{color:var(--green)}
+.msg.bad{color:var(--red)}
+.slots{display:flex;gap:10px;justify-content:center}
+.slot{
+  position:relative;
+  flex:1 1 0;
+  max-width:150px;
+  min-height:118px;
+  padding:8px 6px 7px;
+  border:3px solid var(--ink);
+  border-radius:18px;
+  background:var(--white);
+  color:var(--ink);
+  font-family:inherit;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .08s ease;
+}
+.slot:active{transform:translate(2px,2px)}
+.slot.empty{border-style:dashed;border-color:#B9AF9C;background:var(--paper);box-shadow:none;cursor:default}
+.slot.cooking{background:var(--soft-yellow)}
+.slot.done{background:var(--yellow);animation:bounce .5s ease infinite alternate}
+.slot.burnt{background:#D9D2C6;border-color:#6E6558;cursor:default}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.slot-fish{width:82px;height:50px;display:block}
+.slot.empty .slot-fish{opacity:.25}
+.slot-state{font-size:11px;font-weight:900;color:var(--muted);line-height:1.2}
+.slot.done .slot-state{color:var(--ink)}
+.slot-bar{width:82%;height:6px;border:2px solid var(--ink);border-radius:999px;background:var(--white);overflow:hidden}
+.slot-bar i{display:block;height:100%;background:var(--ink);width:0%}
+.fill-row{display:flex;gap:10px;margin-top:13px}
+.fill-btn{
+  flex:1 1 0;
+  min-height:58px;
+  padding:10px 8px;
+  border:3px solid var(--ink);
+  border-radius:18px;
+  background:var(--white);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:16.5px;
+  font-weight:900;
+  box-shadow:3px 3px 0 var(--ink);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.fill-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.fill-btn--pat{background:var(--pat)}
+.fill-btn--su{background:var(--su)}
+.upgrades{display:flex;gap:8px;margin-top:11px}
+.up-btn{
+  flex:1 1 0;
+  min-height:48px;
+  padding:8px 9px;
+  border:2.5px solid var(--ink);
+  border-radius:14px;
+  background:var(--white);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:900;
+  line-height:1.3;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.up-btn:disabled{opacity:.45;cursor:default}
+.result-head{padding:6px 2px 0}
+.pill{display:inline-block;margin:0 0 10px;padding:5px 11px;border:2.5px solid var(--ink);border-radius:999px;background:var(--white);font-size:12px;font-weight:800;color:var(--muted)}
+.result-title{margin:0 0 8px;font-size:29px;line-height:1.25;letter-spacing:-1px;font-weight:900}
+.result-line{margin:0;font-size:16px;line-height:1.5;font-weight:700}
+.stat-list{display:flex;flex-direction:column;gap:10px}
+.stat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border:2.5px solid var(--ink);border-radius:16px;background:var(--white)}
+.stat-row strong{font-size:14px;font-weight:800}
+.stat-row span{font-size:18px;font-weight:900;white-space:nowrap}
+.stat-row--main{background:var(--yellow)}
+.stat-row--main span{font-size:22px}
+.new-record{display:inline-block;margin:8px 0 0;padding:4px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--soft-yellow);font-size:11.5px;font-weight:900}
+.new-record[hidden]{display:none}
+.verdict{margin-top:12px;padding:12px 14px;border:2.5px solid var(--ink);border-radius:16px;background:var(--soft-yellow);font-size:14.5px;line-height:1.45;font-weight:800;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%, 16px);max-width:calc(100% - 36px);padding:11px 17px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13.5px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%, 0)}
+@media (prefers-reduced-motion:reduce){.screen.is-active,.slot.done{animation:none}*{transition:none !important}}
+@media (max-width:359px){
+  .hero h1,.result-title{font-size:26px}
+  .customer-order{font-size:18px}
+  .slot-fish{width:66px;height:42px}
+  .fill-btn{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="세상사 한입 · 한니비 허브로">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <mask id="bite">
+            <rect width="24" height="24" fill="#fff"/>
+            <circle cx="18.2" cy="5.2" r="3.6" fill="#000"/>
+          </mask>
+        </defs>
+        <circle cx="11" cy="11" r="9" fill="#FFDD5C" stroke="#1F1D1A" stroke-width="1.8" mask="url(#bite)"/>
+        <path d="M6.1 17.3 L4 21.6 L10.9 18.5 Z" fill="#FFDD5C"/>
+        <path d="M4 21.6 L6.1 17.3 M4 21.6 L10.9 18.5" fill="none" stroke="#1F1D1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="8.7" cy="10.3" r="1.15" fill="#1F1D1A"/>
+        <circle cx="12.6" cy="10.3" r="1.15" fill="#1F1D1A"/>
+      </svg>
+      <span>세상사 한입 · 한니비</span>
+    </a>
+    <span class="top-note">60초 타이쿤</span>
+  </header>
+  <main>
+    <section class="screen is-active" id="screen-start" aria-label="시작">
+      <div class="hero">
+        <p class="eyebrow">60초 미니게임</p>
+        <h1>동네 붕어빵<br><span class="hl">1분 타이쿤</span></h1>
+        <p class="sub">“앗, 슈크림 말고 팥이요!”<br>겨울 밤 포장마차에서 60초 장사를 시작해 보세요.</p>
+      </div>
+      <div class="card">
+        <h2 class="card-label">이렇게 해요</h2>
+        <ul class="how-list">
+          <li><span class="how-no">1</span><span>팥·슈크림 버튼으로 빈 틀에 반죽을 부어요. 2초 뒤 완성!</span></li>
+          <li><span class="how-no">2</span><span>완성된 붕어빵을 눌러 맨 앞 손님의 주문과 같은 맛을 서빙해요.</span></li>
+          <li><span class="how-no">3</span><span>4초를 넘기면 타요. 3주문 연속 성공하면 콤보 보너스 두 배!</span></li>
+        </ul>
+      </div>
+      <div class="best-line">내 최고점 <strong id="start-best">아직 없음</strong></div>
+      <button type="button" class="btn btn-primary" id="start-btn">장사 시작하기</button>
+      <a class="btn btn-home" href="../">허브로 돌아가기</a>
+    </section>
+
+    <section class="screen" id="screen-game" aria-label="게임">
+      <div class="hud">
+        <div class="hud-item"><small>남은 시간</small><strong id="time-left">60</strong></div>
+        <div class="hud-item"><small>매출</small><strong id="score">0</strong></div>
+        <div class="hud-item" id="hud-combo"><small>콤보</small><strong id="combo">0</strong></div>
+        <div class="hud-item"><small>코인</small><strong id="coins">0</strong></div>
+      </div>
+      <div class="timer" aria-hidden="true"><div class="timer-fill" id="timer-fill"></div></div>
+      <div class="customer-card" id="customer-card">
+        <div class="customer-top">
+          <span class="customer-who" id="customer-who">복동이</span>
+          <span class="customer-order" id="customer-order">팥 1개요!</span>
+        </div>
+        <div class="patience" aria-hidden="true"><div class="patience-fill" id="patience-fill"></div></div>
+        <p class="customer-line" id="customer-line"></p>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <div class="slots" id="slots"></div>
+      <div class="fill-row">
+        <button type="button" class="fill-btn fill-btn--pat" id="btn-pat">팥 넣기</button>
+        <button type="button" class="fill-btn fill-btn--su" id="btn-su">슈크림 넣기</button>
+      </div>
+      <div class="upgrades">
+        <button type="button" class="up-btn" id="up-size">틀 3칸 확장 · 코인 50</button>
+        <button type="button" class="up-btn" id="up-speed">굽기 1.5초 · 코인 100</button>
+      </div>
+      <p class="tiny">완성된 붕어빵을 누르면 손님에게 서빙해요. 손님이 가면 콤보가 끊겨요!</p>
+    </section>
+
+    <section class="screen" id="screen-result" aria-label="결과">
+      <div class="result-head">
+        <span class="pill">60초 끝</span>
+        <h1 class="result-title">오늘 장사<br>잘 됐나요?</h1>
+        <p class="result-line" id="result-line"></p>
+        <span class="new-record" id="new-record" hidden>새 최고 기록!</span>
+      </div>
+
+      <div class="card">
+        <h2 class="card-label">오늘의 장부</h2>
+        <div class="stat-list">
+          <div class="stat-row stat-row--main">
+            <strong>총점</strong>
+            <span id="r-score">0점</span>
+          </div>
+          <div class="stat-row">
+            <strong>판매한 붕어빵</strong>
+            <span id="r-sold">0개</span>
+          </div>
+          <div class="stat-row">
+            <strong>최고 콤보</strong>
+            <span id="r-combo">0</span>
+          </div>
+          <div class="stat-row">
+            <strong>내 최고점</strong>
+            <span id="r-best">0점</span>
+          </div>
+        </div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="share-btn">친구에게 도전장 보내기</button>
+      <button type="button" class="btn btn-ghost" id="retry-btn">한 판 더!</button>
+      <a class="btn btn-home" href="../">허브로 돌아가기</a>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  "use strict";
+
+  var GAME_MS = 60000;
+  var COOK_MS = 2000;
+  var COOK_MS_FAST = 1500;
+  var BURN_MS = 4000;
+  var BEST_KEY = "hanibi_bungeoppang_best_v1";
+  var GAME_URL = "https://wooppor.github.io/Haninbi/game/";
+
+  var CUSTOMERS = [
+    { name: "복동이 🐷", line: "배고파요! 빨리 주세요!" },
+    { name: "꼬미 🐔", line: "슈크림도 있나요?" },
+    { name: "우직 🐮", line: "세 개 포장이요!" },
+    { name: "몽실 🐑", line: "따끈한 거 주세요!" }
+  ];
+
+  var screenStart = document.getElementById("screen-start");
+  var screenGame = document.getElementById("screen-game");
+  var screenResult = document.getElementById("screen-result");
+  var startBtn = document.getElementById("start-btn");
+  var retryBtn = document.getElementById("retry-btn");
+  var shareBtn = document.getElementById("share-btn");
+  var btnPat = document.getElementById("btn-pat");
+  var btnSu = document.getElementById("btn-su");
+  var upSize = document.getElementById("up-size");
+  var upSpeed = document.getElementById("up-speed");
+  var slotsEl = document.getElementById("slots");
+  var timeLeftEl = document.getElementById("time-left");
+  var timerFill = document.getElementById("timer-fill");
+  var scoreEl = document.getElementById("score");
+  var comboEl = document.getElementById("combo");
+  var coinsEl = document.getElementById("coins");
+  var hudCombo = document.getElementById("hud-combo");
+  var customerCard = document.getElementById("customer-card");
+  var customerWho = document.getElementById("customer-who");
+  var customerOrder = document.getElementById("customer-order");
+  var customerLine = document.getElementById("customer-line");
+  var patienceFill = document.getElementById("patience-fill");
+  var msgEl = document.getElementById("msg");
+  var toast = document.getElementById("toast");
+  var startBest = document.getElementById("start-best");
+  var resultLine = document.getElementById("result-line");
+  var newRecordEl = document.getElementById("new-record");
+  var rScore = document.getElementById("r-score");
+  var rSold = document.getElementById("r-sold");
+  var rCombo = document.getElementById("r-combo");
+  var rBest = document.getElementById("r-best");
+  var verdict = document.getElementById("verdict");
+
+  var state = null;
+  var rafId = 0;
+  var toastTimer = 0;
+
+  function formatWon(n){
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+  }
+
+  function readBest(){
+    try {
+      var v = window.localStorage.getItem(BEST_KEY);
+      var n = parseInt(v, 10);
+      return isNaN(n) ? 0 : n;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function writeBest(n){
+    try { window.localStorage.setItem(BEST_KEY, String(n)); } catch (e) {}
+  }
+
+  function showToast(message){
+    toast.textContent = message;
+    toast.classList.add("show");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){
+      toast.classList.remove("show");
+    }, 2200);
+  }
+
+  function showScreen(name){
+    screenStart.classList.toggle("is-active", name === "start");
+    screenGame.classList.toggle("is-active", name === "game");
+    screenResult.classList.toggle("is-active", name === "result");
+    window.scrollTo(0, 0);
+  }
+
+  function orderText(items){
+    var pat = 0, su = 0;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i] === "pat") pat++; else su++;
+    }
+    var parts = [];
+    if (pat > 0) parts.push("팥 " + pat + "개");
+    if (su > 0) parts.push("슈크림 " + su + "개");
+    return parts.join(", ") + "요!";
+  }
+
+  function buildSlotEls(n){
+    slotsEl.innerHTML = "";
+    state.slotEls = [];
+    for (var i = 0; i < n; i++) {
+      (function(index){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "slot empty";
+        b.setAttribute("aria-label", "붕어빵 틀 " + (index + 1));
+        b.innerHTML =
+          '<svg class="slot-fish" viewBox="0 0 64 40" aria-hidden="true">' +
+            '<path class="fish-body" d="M4 20 C14 2 44 2 54 20 C44 38 14 38 4 20 Z" fill="#E39A5B" stroke="#1F1D1A" stroke-width="3"/>' +
+            '<path class="fish-tail" d="M54 20 L62 12 L62 28 Z" fill="#E39A5B" stroke="#1F1D1A" stroke-width="3" stroke-linejoin="round"/>' +
+            '<circle cx="16" cy="17" r="2" fill="#1F1D1A"/>' +
+          '</svg>' +
+          '<span class="slot-state">빈 틀</span>' +
+          '<span class="slot-bar"><i></i></span>';
+        b.addEventListener("click", function(){ onSlotTap(index); });
+        slotsEl.appendChild(b);
+        state.slotEls.push(b);
+      })(i);
+    }
+  }
+
+  function newOrder(now){
+    var elapsed = GAME_MS - (state.deadline - now);
+    var pool;
+    if (elapsed < 15000) {
+      pool = [["pat"], ["su"], ["pat"], ["su"]];
+    } else {
+      pool = [["pat"], ["su"], ["pat", "pat"], ["su", "su"], ["pat", "su"], ["pat", "pat", "su"], ["su", "su", "pat"], ["pat", "su"]];
+    }
+    var pick = pool[Math.floor(Math.random() * pool.length)].slice();
+    var cust = CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)];
+    state.customer = { items: pick, total: pick.length, patienceMs: elapsed < 40000 ? 12000 : 8000, startAt: now };
+    customerWho.textContent = cust.name;
+    customerOrder.textContent = orderText(pick);
+    customerLine.textContent = "“" + cust.line + "”";
+  }
+
+  function setMsg(text, kind){
+    msgEl.textContent = text;
+    msgEl.className = "msg" + (kind ? " " + kind : "");
+  }
+
+  function fillSlot(type){
+    if (!state.running || state.finished) return;
+    var slots = state.slots;
+    var idx = -1;
+    for (var i = 0; i < slots.length; i++) {
+      if (slots[i].state === "empty" || slots[i].state === "burnt") { idx = i; break; }
+    }
+    if (idx < 0) {
+      setMsg("틀이 꽉 찼어요! 먼저 구운 걸 서빙하세요", "bad");
+      return;
+    }
+    var now = performance.now();
+    slots[idx] = { type: type, state: "cooking", startAt: now, readyAt: now + state.cookMs, burnAt: 0 };
+  }
+
+  function onSlotTap(index){
+    if (!state.running || state.finished) return;
+    var slot = state.slots[index];
+    if (!slot || slot.state === "empty") return;
+    if (slot.state === "cooking") return;
+    if (slot.state === "burnt") {
+      state.slots[index] = { type: null, state: "empty", startAt: 0, readyAt: 0, burnAt: 0 };
+      return;
+    }
+    if (slot.state === "done") {
+      var now = performance.now();
+      var need = state.customer.items[0];
+      if (slot.type === need) {
+        state.customer.items.shift();
+        state.slots[index] = { type: null, state: "empty", startAt: 0, readyAt: 0, burnAt: 0 };
+        state.coins += 10;
+        state.score += 10;
+        state.sold += 1;
+        if (state.customer.items.length === 0) {
+          state.combo += 1;
+          if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+          var bonus = state.combo >= 3 ? 20 : 10;
+          state.score += bonus;
+          setMsg(state.combo >= 3 ? "주문 완료! 콤보 보너스 +" + bonus : "주문 완료! +" + bonus, "good");
+          newOrder(now);
+        } else {
+          setMsg("따끈한 붕어빵! +10", "good");
+        }
+      } else {
+        state.slots[index] = { type: null, state: "empty", startAt: 0, readyAt: 0, burnAt: 0 };
+        state.combo = 0;
+        setMsg("앗, 다른 맛이에요! 콤보 끊김", "bad");
+      }
+      updateHud();
+    }
+  }
+
+  function updateHud(){
+    scoreEl.textContent = String(state.score);
+    comboEl.textContent = String(state.combo);
+    coinsEl.textContent = String(state.coins);
+    hudCombo.classList.toggle("is-boost", state.combo >= 3);
+    upSize.disabled = state.sizeUp || state.coins < 50;
+    upSpeed.disabled = state.speedUp || state.coins < 100;
+    upSize.textContent = state.sizeUp ? "틀 3칸 확장 완료" : "틀 3칸 확장 · 코인 50";
+    upSpeed.textContent = state.speedUp ? "굽기 1.5초 완료" : "굽기 1.5초 · 코인 100";
+  }
+
+  function renderSlots(now){
+    var slots = state.slots;
+    for (var i = 0; i < slots.length; i++) {
+      var s = slots[i];
+      var el = state.slotEls[i];
+      if (!el) continue;
+      var cls = "slot " + s.state;
+      el.className = cls;
+      var stateEl = el.querySelector(".slot-state");
+      var bar = el.querySelector(".slot-bar");
+      var barI = el.querySelector(".slot-bar i");
+      var body = el.querySelector(".fish-body");
+      var tail = el.querySelector(".fish-tail");
+      var fill = s.type === "su" ? "#FFE08A" : "#E39A5B";
+      if (s.state === "empty") {
+        stateEl.textContent = "빈 틀";
+        bar.style.visibility = "hidden";
+        body.setAttribute("fill", "#E39A5B");
+        tail.setAttribute("fill", "#E39A5B");
+      } else if (s.state === "cooking") {
+        var p = Math.min(1, (now - s.startAt) / state.cookMs);
+        stateEl.textContent = "굽는 중 " + Math.max(0, Math.ceil((s.readyAt - now) / 1000)) + "초";
+        bar.style.visibility = "visible";
+        barI.style.width = Math.round(p * 100) + "%";
+        body.setAttribute("fill", fill);
+        tail.setAttribute("fill", fill);
+      } else if (s.state === "done") {
+        var left = Math.max(0, s.burnAt - now);
+        stateEl.textContent = "완성! " + Math.ceil(left / 1000) + "초 안에 서빙";
+        bar.style.visibility = "visible";
+        barI.style.width = Math.round(left / BURN_MS * 100) + "%";
+        body.setAttribute("fill", fill);
+        tail.setAttribute("fill", fill);
+      } else {
+        stateEl.textContent = "탄 붕어빵";
+        bar.style.visibility = "hidden";
+        body.setAttribute("fill", "#8C8478");
+        tail.setAttribute("fill", "#8C8478");
+      }
+    }
+  }
+
+  function tick(now){
+    if (!state || !state.running || state.finished) return;
+    state.now = now;
+    var remain = state.deadline - now;
+    if (remain < 0) remain = 0;
+    timeLeftEl.textContent = String(Math.ceil(remain / 1000));
+    timerFill.style.width = (remain / GAME_MS * 100) + "%";
+
+    if (remain <= 0) {
+      endGame();
+      return;
+    }
+
+    var slots = state.slots;
+    for (var i = 0; i < slots.length; i++) {
+      var s = slots[i];
+      if (s.state === "cooking" && now >= s.readyAt) {
+        s.state = "done";
+        s.burnAt = now + BURN_MS;
+      } else if (s.state === "done" && now >= s.burnAt) {
+        s.state = "burnt";
+        s.type = null;
+        state.combo = 0;
+        setMsg("앗, 탔다! 몽실이 화났어요", "bad");
+        updateHud();
+      }
+    }
+
+    var cust = state.customer;
+    var leftP = cust.startAt + cust.patienceMs - now;
+    if (leftP <= 0) {
+      state.combo = 0;
+      setMsg("손님이 가 버렸어요... 콤보 끊김", "bad");
+      newOrder(now);
+      leftP = state.customer.patienceMs;
+    }
+    patienceFill.style.width = Math.max(0, Math.min(100, (leftP / state.customer.patienceMs) * 100)) + "%";
+    customerCard.classList.toggle("is-urgent", leftP < 3000);
+
+    renderSlots(now);
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function startGame(){
+    if (rafId) window.cancelAnimationFrame(rafId);
+    var now = performance.now();
+    state = {
+      running: true,
+      finished: false,
+      deadline: now + GAME_MS,
+      now: now,
+      score: 0,
+      coins: 0,
+      sold: 0,
+      combo: 0,
+      maxCombo: 0,
+      cookMs: COOK_MS,
+      sizeUp: false,
+      speedUp: false,
+      slots: [],
+      slotEls: [],
+      customer: null
+    };
+    buildSlotEls(2);
+    state.slots = [
+      { type: null, state: "empty", startAt: 0, readyAt: 0, burnAt: 0 },
+      { type: null, state: "empty", startAt: 0, readyAt: 0, burnAt: 0 }
+    ];
+    timeLeftEl.textContent = "60";
+    timerFill.style.width = "100%";
+    setMsg("");
+    newOrder(now);
+    updateHud();
+    renderSlots(now);
+    showScreen("game");
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function endGame(){
+    if (!state || state.finished) return;
+    state.finished = true;
+    state.running = false;
+    if (rafId) window.cancelAnimationFrame(rafId);
+    timerFill.style.width = "0%";
+
+    var prevBest = readBest();
+    var isNew = state.score > prevBest;
+    if (isNew) {
+      writeBest(state.score);
+    }
+    var best = readBest();
+
+    rScore.textContent = state.score + "점";
+    rSold.textContent = state.sold + "개";
+    rCombo.textContent = String(state.maxCombo);
+    rBest.textContent = best + "점";
+    newRecordEl.hidden = !isNew;
+
+    var line = "오늘도 따끈하게 잘 구웠어요.";
+    if (state.sold === 0) line = "첫 손님이 그냥 가 버렸어요. 한 판 더 해 볼까요?";
+    else if (state.sold >= 25) line = "동네 소문난 붕어빵 장인 등극!";
+    else if (state.sold >= 15) line = "줄 서는 포장마차가 됐어요!";
+    else if (state.sold >= 8) line = "장사 감각이 살아나고 있어요.";
+    resultLine.textContent = line;
+    verdict.textContent = line + " 최고 콤보 " + state.maxCombo + " · 판매 " + state.sold + "개";
+    shareBtn.textContent = "친구에게 도전장 보내기";
+    refreshBestLabel();
+    showScreen("result");
+  }
+
+  function refreshBestLabel(){
+    var best = readBest();
+    startBest.textContent = best > 0 ? best + "점" : "아직 없음";
+  }
+
+  function buildShareText(){
+    return "60초 붕어빵 장사로 " + state.sold + "개 팔았다! 내 점수 " + state.score + "점, 이길 사람? 🐟\n" + GAME_URL;
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function shareScore(){
+    var text = buildShareText();
+    var done = function(ok){
+      if (ok) {
+        shareBtn.textContent = "도전장 복사됐어요!";
+        showToast("도전장 문구를 복사했어요. 친구한테 붙여 넣어 보세요.");
+        window.setTimeout(function(){
+          shareBtn.textContent = "친구에게 도전장 보내기";
+        }, 1900);
+      } else {
+        showToast("복사가 안 됐어요. 한 번 더 눌러 주세요.");
+      }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  startBtn.addEventListener("click", startGame);
+  retryBtn.addEventListener("click", startGame);
+  shareBtn.addEventListener("click", shareScore);
+  btnPat.addEventListener("click", function(){ fillSlot("pat"); });
+  btnSu.addEventListener("click", function(){ fillSlot("su"); });
+
+  upSize.addEventListener("click", function(){
+    if (!state || !state.running || state.sizeUp || state.coins < 50) return;
+    state.coins -= 50;
+    state.sizeUp = true;
+    var oldLen = state.slots.length;
+    buildSlotEls(oldLen + 1);
+    state.slots.push({ type: null, state: "empty", startAt: 0, readyAt: 0, burnAt: 0 });
+    setMsg("틀이 3칸으로 넓어졌어요!", "good");
+    updateHud();
+  });
+
+  upSpeed.addEventListener("click", function(){
+    if (!state || !state.running || state.speedUp || state.coins < 100) return;
+    state.coins -= 100;
+    state.speedUp = true;
+    state.cookMs = COOK_MS_FAST;
+    setMsg("굽는 속도가 1.5초로 빨라졌어요!", "good");
+    updateHud();
+  });
+
+  refreshBestLabel();
+})();
+</script>
+</body>
+</html>

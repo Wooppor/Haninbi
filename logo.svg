@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="세상사 한입 한니비 로고">
+  <defs>
+    <mask id="bite">
+      <rect width="24" height="24" fill="#fff"/>
+      <circle cx="18.2" cy="5.2" r="3.6" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="11" cy="11" r="9" fill="#FFDD5C" stroke="#1F1D1A" stroke-width="1.8" mask="url(#bite)"/>
+  <path d="M6.1 17.3 L4 21.6 L10.9 18.5 Z" fill="#FFDD5C"/>
+  <path d="M4 21.6 L6.1 17.3 M4 21.6 L10.9 18.5" fill="none" stroke="#1F1D1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="8.7" cy="10.3" r="1.15" fill="#1F1D1A"/>
+  <circle cx="12.6" cy="10.3" r="1.15" fill="#1F1D1A"/>
+</svg>
