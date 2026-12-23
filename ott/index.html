@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FDFAF2">
-<title>OTT·구독료 계산기 | 나… 몇 개 구독하고 있지?</title>
-<meta name="description" content="넷플릭스·유튜브 프리미엄·디즈니+·티빙·웨이브·쿠팡와우·네이버 멤버십·스포티파이·멜론·iCloud·ChatGPT Plus·왓챠 카드를 눌러 고르면 월 구독료와 연 구독료, 치킨·커피 환산까지 바로 계산돼요.">
-<meta property="og:title" content="OTT·구독료 계산기">
-<meta property="og:description" content="구독 중인 카드를 톡톡 눌러 보세요. 월 구독료가 바로 계산돼요.">
+<title>OTT·구독료 + 커피 수혈러 계산기 | 나… 한 달에 얼마 쓸까?</title>
+<meta name="description" content="넷플릭스·유튜브 프리미엄·티빙·쿠팡와우 같은 OTT·구독료와 하루 커피값을 한 번에 계산해요. 커피 수혈러 탭에서 월·연 커피 지출과 2026년 커피 구독 패스도 비교해요.">
+<meta property="og:title" content="OTT·구독료 + 커피 수혈러 계산기">
+<meta property="og:description" content="구독 카드를 톡톡 누르고 커피 잔 수를 맞춰 보세요. 월 지출이 바로 나와요.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
@@ -57,6 +57,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 }
 .hero h1{margin:0 0 10px;font-size:31px;line-height:1.26;letter-spacing:-1px;font-weight:900}
 .hero .sub{margin:0 0 14px;font-size:15px;line-height:1.55;font-weight:600;color:var(--muted)}
+/* ---- 탭 ---- */
+.tabs{display:flex;gap:8px;margin:0 0 12px}
+.tab{
+  flex:1 1 0;min-height:50px;padding:10px 8px;
+  border:3px solid var(--ink);border-radius:16px;background:var(--white);color:var(--ink);
+  font-family:inherit;font-size:14.5px;font-weight:900;line-height:1.2;cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink);-webkit-tap-highlight-color:transparent;
+}
+.tab.is-on{background:var(--yellow)}
+.tab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tab:not(.is-on){color:var(--muted)}
+/* ---- 합산 요약 ---- */
 .summary{
   position:sticky;
   top:8px;
@@ -72,6 +84,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .sum-label{font-size:12.5px;font-weight:800}
 .sum-total{font-size:30px;line-height:1.15;font-weight:900;letter-spacing:-1px}
 .sum-year{margin:2px 0 0;font-size:13px;font-weight:800}
+.sum-break{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;font-size:12px;font-weight:900}
+.sum-break span{padding:4px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--white)}
 .sum-conv{
   margin-top:8px;
   display:flex;
@@ -107,7 +121,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   -webkit-tap-highlight-color:transparent;
 }
 .copy-btn:active{transform:translate(2px,2px);box-shadow:none}
+.panel[hidden]{display:none}
 .list-title{margin:16px 2px 9px;font-size:15px;font-weight:900;letter-spacing:-.2px}
+.list-note{margin:-3px 2px 10px;font-size:12px;line-height:1.5;color:var(--muted);font-weight:600}
 .svc-list{display:flex;flex-direction:column;gap:10px}
 .svc{
   border:2.5px solid var(--ink);
@@ -195,6 +211,71 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   font-weight:600;
   color:var(--muted);
 }
+/* ---- 커피 계산기 ---- */
+.coffee-card{margin-top:0;padding:15px 15px 14px;border:3px solid var(--ink);border-radius:20px;background:var(--white);box-shadow:var(--shadow)}
+.ctrl + .ctrl{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.ctrl-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
+.ctrl-head label,.ctrl-head span:first-child{font-size:14px;font-weight:900}
+.ctrl-head strong{font-size:17px;font-weight:900;white-space:nowrap}
+.range{
+  -webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:transparent;cursor:pointer;
+}
+.range::-webkit-slider-runnable-track{height:14px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper)}
+.range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;
+  border:2.5px solid var(--ink);border-radius:50%;background:var(--yellow);box-shadow:2px 2px 0 var(--ink);
+}
+.range::-moz-range-track{height:14px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper)}
+.range::-moz-range-thumb{width:26px;height:26px;border:2.5px solid var(--ink);border-radius:50%;background:var(--yellow)}
+.range:focus-visible{outline:none}
+.range:focus-visible::-webkit-slider-thumb{outline:3px solid var(--red);outline-offset:2px}
+.range-scale{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);margin-top:-2px}
+.price-chips{display:flex;flex-wrap:wrap;gap:7px}
+.price-chip{
+  min-height:46px;padding:7px 11px;
+  border:2.5px solid var(--ink);border-radius:14px;background:var(--white);color:var(--ink);
+  font-family:inherit;font-size:13px;font-weight:900;line-height:1.15;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
+}
+.price-chip small{font-size:10px;font-weight:700;color:var(--muted)}
+.price-chip.is-on{background:var(--yellow)}
+.price-chip.is-on small{color:var(--ink)}
+.custom-row{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:13px;font-weight:800}
+.custom-row[hidden]{display:none}
+.custom-input{
+  width:120px;min-height:46px;padding:8px 10px;border:2.5px solid var(--ink);border-radius:12px;
+  background:var(--white);color:var(--ink);font-family:inherit;font-size:16px;font-weight:900;text-align:right;
+}
+.coffee-result{margin-top:13px;padding:15px 15px 13px;border:3px solid var(--ink);border-radius:20px;background:var(--yellow);box-shadow:var(--shadow)}
+.result-big small{display:block;font-size:12.5px;font-weight:800}
+.result-big strong{display:block;font-size:30px;line-height:1.2;font-weight:900;letter-spacing:-1px}
+.result-grid{display:flex;gap:8px;margin-top:10px}
+.stat{
+  flex:1 1 0;min-width:0;padding:9px 10px;border:2.5px solid var(--ink);border-radius:14px;background:var(--white);
+}
+.stat small{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+.stat strong{display:block;font-size:17px;font-weight:900;letter-spacing:-.3px;white-space:nowrap}
+.result-note{margin:10px 0 0;font-size:12px;line-height:1.5;font-weight:700}
+.taste-list{display:flex;flex-direction:column;gap:10px}
+.taste-card{padding:13px 14px;border:2.5px solid var(--ink);border-radius:16px;background:var(--white);box-shadow:3px 3px 0 var(--ink)}
+.taste-card.is-match{background:var(--soft-yellow);border-width:3px}
+.taste-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.taste-head strong{font-size:14.5px;font-weight:900}
+.taste-badge{display:inline-block;padding:3px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);font-size:10.5px;font-weight:900;white-space:nowrap}
+.taste-badge[hidden]{display:none}
+.taste-brands{margin:0 0 4px;font-size:13.5px;font-weight:900}
+.taste-desc{margin:0;font-size:12.5px;line-height:1.5;font-weight:600;color:var(--muted)}
+.taste-card.is-match .taste-desc{color:var(--ink)}
+.sub-list{display:flex;flex-direction:column;gap:10px}
+.sub-card{padding:13px 14px 12px;border:2.5px solid var(--ink);border-radius:16px;background:var(--white);box-shadow:3px 3px 0 var(--ink)}
+.sub-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sub-top strong{font-size:14.5px;font-weight:900;letter-spacing:-.2px}
+.sub-price{font-size:12.5px;font-weight:900;white-space:nowrap;padding:2px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--soft-yellow)}
+.sub-benefit{margin:0 0 6px;font-size:13px;line-height:1.5;font-weight:700}
+.sub-fit{margin:0 0 7px;font-size:12px;line-height:1.5;font-weight:700;color:var(--ink)}
+.sub-fit b{font-weight:900}
+.sub-src{margin:0;font-size:11px;line-height:1.45;font-weight:600;color:var(--muted)}
+.sub-src a{font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .link-row{display:flex;flex-direction:column;gap:9px;margin-top:14px}
 .big-link{
   display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:2.5px solid var(--ink);border-radius:16px;
@@ -219,6 +300,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .hero h1{font-size:27px}
   .sum-total{font-size:26px}
   .amount-input{width:96px}
+  .result-big strong{font-size:26px}
+  .stat strong{font-size:15px}
 }
 </style>
 </head>
@@ -241,42 +324,195 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       </svg>
       <span>세상사 한입 · 한니비</span>
     </a>
-    <span class="top-note">OTT·구독 계산기</span>
+    <span class="top-note">구독·커피 계산기</span>
   </header>
   <main>
     <section class="hero" aria-label="소개">
-      <p class="eyebrow">OTT·구독 카드 계산기</p>
-      <h1>나… OTT<br><span class="hl">몇 개</span> 구독하고 있지?</h1>
-      <p class="sub">아래 카드를 톡톡 눌러 구독 중인 서비스를 골라 보세요.<br>요금제를 고르거나 실제 결제액으로 고치면 더 정확해요.</p>
+      <p class="eyebrow">OTT·구독 + 커피 수혈러</p>
+      <h1>나… 한 달에<br><span class="hl">얼마나</span> 쓰고 있지?</h1>
+      <p class="sub">OTT·구독 카드를 톡톡 눌러 고르고, 커피 수혈러 탭에서 하루 커피값까지 계산해 보세요. 둘을 더한 전체 합산 월 지출이 위에 바로 나와요.</p>
     </section>
 
-    <section class="summary" id="summary" aria-live="polite" aria-label="구독료 합계">
+    <div class="tabs" role="tablist" aria-label="계산기 선택">
+      <button type="button" class="tab is-on" id="tab-ott" role="tab" aria-selected="true" aria-controls="panel-ott">🍿 OTT·구독</button>
+      <button type="button" class="tab" id="tab-coffee" role="tab" aria-selected="false" aria-controls="panel-coffee">☕ 커피 수혈러</button>
+    </div>
+
+    <section class="summary" id="summary" aria-live="polite" aria-label="전체 합산 월 지출">
       <div class="sum-top">
-        <span class="sum-label">한 달 구독료</span>
+        <span class="sum-label">전체 합산 월 지출</span>
         <span class="sum-total" id="total-month">0원</span>
       </div>
       <p class="sum-year" id="total-year">1년이면 0원</p>
+      <div class="sum-break">
+        <span id="sum-ott">OTT 0원</span>
+        <span id="sum-coffee">커피 0원</span>
+      </div>
       <div class="sum-conv">
         <span id="conv-chicken">🍗 치킨 0.0마리</span>
         <span id="conv-coffee">☕ 커피 0잔</span>
       </div>
       <div class="sum-bottom">
-        <span class="sum-count" id="sum-count">고른 구독 0개</span>
+        <span class="sum-count" id="sum-count">고른 구독 0개 · 커피 월 0잔</span>
         <button type="button" class="copy-btn" id="copy-btn">결과 복사</button>
       </div>
     </section>
 
-    <h2 class="list-title">구독 중인 카드를 골라 보세요</h2>
-    <div class="svc-list" id="svc-list"></div>
+    <section class="panel" id="panel-ott" role="tabpanel" aria-labelledby="tab-ott">
+      <h2 class="list-title">구독 중인 카드를 골라 보세요</h2>
+      <div class="svc-list" id="svc-list"></div>
 
-    <p class="note">
-      요금은 2026년 12월 기준 국내 월간 결제 대표 예시예요. 할인·인앱 결제·결합 요금에 따라 달라질 수 있으니 카드 명세서 금액으로 고쳐 보세요.
-      티빙·웨이브 일부 요금제는 공개 비교 자료 기준 예시예요. 환산은 치킨 25,000원, 커피 4,500원 기준이에요.
-    </p>
+      <p class="note">
+        요금은 2026년 12월 기준 국내 월간 결제 대표 예시예요. 할인·인앱 결제·결합 요금에 따라 달라질 수 있으니 카드 명세서 금액으로 고쳐 보세요.
+        티빙·웨이브 일부 요금제는 공개 비교 자료 기준 예시예요. 환산은 치킨 25,000원, 커피 4,500원 기준이에요.
+      </p>
+    </section>
+
+    <section class="panel" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee" hidden>
+      <h2 class="list-title">☕ 커피 수혈러 계산기</h2>
+      <div class="coffee-card">
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="coffee-cups">하루 잔 수</label>
+            <strong id="cups-val">2잔</strong>
+          </div>
+          <input class="range" type="range" id="coffee-cups" min="0" max="5" step="1" value="2" aria-label="하루 커피 잔 수">
+          <div class="range-scale"><span>0잔</span><span>5잔</span></div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <label for="coffee-days">일주일에 마시는 날</label>
+            <strong id="days-val">5일</strong>
+          </div>
+          <input class="range" type="range" id="coffee-days" min="1" max="7" step="1" value="5" aria-label="일주일에 커피 마시는 날 수">
+          <div class="range-scale"><span>1일</span><span>7일</span></div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head">
+            <span>주력 가격대</span>
+            <strong id="price-val">4,700원</strong>
+          </div>
+          <div class="price-chips" id="price-chips">
+            <button type="button" class="price-chip" data-price="2000"><span>2,000원</span><small>저가</small></button>
+            <button type="button" class="price-chip" data-price="3500"><span>3,500원</span><small>중저가</small></button>
+            <button type="button" class="price-chip is-on" data-price="4700"><span>4,700원</span><small>프랜차이즈</small></button>
+            <button type="button" class="price-chip" data-price="6000"><span>6,000원</span><small>스페셜티</small></button>
+            <button type="button" class="price-chip" data-price="custom"><span>직접 입력</span><small>내 결제액</small></button>
+          </div>
+          <div class="custom-row" id="custom-row" hidden>
+            <label for="coffee-custom">한 잔 가격</label>
+            <input class="custom-input" type="number" id="coffee-custom" min="0" max="50000" step="100" inputmode="numeric" value="4700">
+            <span>원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="coffee-result" aria-live="polite">
+        <div class="result-big">
+          <small>월 예상 비용</small>
+          <strong id="coffee-month-cost">0원</strong>
+        </div>
+        <div class="result-grid">
+          <div class="stat"><small>월 예상 잔 수</small><strong id="coffee-month-cups">0잔</strong></div>
+          <div class="stat"><small>연 예상 비용</small><strong id="coffee-year-cost">0원</strong></div>
+        </div>
+        <p class="result-note" id="coffee-note"></p>
+      </div>
+
+      <h2 class="list-title">취향별 브랜드 추천</h2>
+      <div class="taste-list">
+        <div class="taste-card" data-taste="value">
+          <div class="taste-head"><strong>💸 가성비파</strong><span class="taste-badge" hidden>지금 가격대에 맞아요</span></div>
+          <p class="taste-brands">메가MGC커피 · 컴포즈커피 · 빽다방</p>
+          <p class="taste-desc">2,000원대 아메리카노로 횟수를 채우는 쪽. 하루 두 잔을 마셔도 한 달 10만 원 아래라 커피를 자주 마시는 날에 잘 맞아요.</p>
+        </div>
+        <div class="taste-card" data-taste="balance">
+          <div class="taste-head"><strong>⚖️ 밸런스파</strong><span class="taste-badge" hidden>지금 가격대에 맞아요</span></div>
+          <p class="taste-brands">스타벅스 · 투썸플레이스 · 폴바셋</p>
+          <p class="taste-desc">4,000~6,000원대. 자주 가는 매장이 정해져 있다면 리워드와 구독 패스를 같이 쓰는 게 유리해요.</p>
+        </div>
+        <div class="taste-card" data-taste="specialty">
+          <div class="taste-head"><strong>🌱 스페셜티·집커피파</strong><span class="taste-badge" hidden>지금 가격대에 맞아요</span></div>
+          <p class="taste-brands">블루보틀 · 로스터리 드립 · 집커피(원두·캡슐)</p>
+          <p class="taste-desc">6,000원 이상. 하루 한두 잔 천천히 즐긴다면 원두 정기구독이나 캡슐머신이 한 달 지출을 더 줄여 줘요.</p>
+        </div>
+      </div>
+
+      <h2 class="list-title">커피 구독 서비스 추천</h2>
+      <p class="list-note">2026년 12월 현재 운영 중이면서 가격·혜택이 공개 자료로 확인된 국내 커피 구독·패스만 모았어요. 각 카드의 기준일과 출처를 확인하고, 가입 전 앱에서 한 번 더 확인하세요.</p>
+      <div class="sub-list" id="sub-list">
+
+        <article class="sub-card">
+          <div class="sub-top"><strong>스타벅스 버디패스</strong><span class="sub-price">30일 7,900원</span></div>
+          <p class="sub-benefit">매일 오후 2시 이후 제조 음료 30% 할인 쿠폰 30장(1일 1회). 추가 혜택은 커피매니아팩(카페 아메리카노 Tall 무료 2장)과 버라이어티팩(푸드 30% 할인, 딜리버스 배달비, 온라인스토어 배송비 쿠폰) 중 하나를 골라요.</p>
+          <p class="sub-fit"><b>이런 분께:</b> 오후에 스타벅스 4,700원 음료를 주 2회 넘게 마시는 분. 무료 아메리카노 2잔만 써도 구독료를 거의 채워요.</p>
+          <p class="sub-src">기준일 2026.11.06 앱 화면 · 출처: <a href="https://chamchamstudio.com/buddy-pass-starbucks-2026/" target="_blank" rel="noopener">채채스토리</a>, <a href="https://www.businesspost.co.kr/BP?command=article_view&amp;num=434328" target="_blank" rel="noopener">비즈니스포스트 2026.03.28</a></p>
+        </article>
+
+        <article class="sub-card">
+          <div class="sub-top"><strong>할리스 HOLLYS PASS</strong><span class="sub-price">30일 9,900원</span></div>
+          <p class="sub-benefit">제조 음료 30% 할인 쿠폰 20장 + 베이커리 30% 할인 쿠폰 10장 + 아메리카노 무료 2장. 운영 매장에서만 살 수 있고 스마트오더는 안 돼요.</p>
+          <p class="sub-fit"><b>이런 분께:</b> 집이나 회사 근처 할리스가 HOLLYS PASS 운영 매장이고, 커피와 빵을 같이 자주 사는 분.</p>
+          <p class="sub-src">기준일 2026.12.22 · 출처: <a href="https://order.hollys.co.kr/news/eventView.do?idx=546" target="_blank" rel="noopener">할리스 공식 공지(2026.07.16~12.31)</a>, <a href="https://webcafe.eond.com/coffee/hollys/" target="_blank" rel="noopener">쿠폰 구성 2026.11.09 확인</a></p>
+        </article>
+
+        <article class="sub-card">
+          <div class="sub-top"><strong>이디야 블루패스 (어디서나·단골매장)</strong><span class="sub-price">12월 한정 3,400원~</span></div>
+          <p class="sub-benefit">어디서나 블루패스는 12월 한정판매로 베이커리 할인 쿠폰 30장 3,400원, 신메뉴 할인 쿠폰 30장 4,900원, 논커피 메뉴 할인 쿠폰 30장 4,900원이에요. 하루 1장, 30일 사용. 단골매장 블루패스는 자주 가는 매장을 지정하면 매일 할인 쿠폰이 나오고, 상품과 가격은 매장마다 달라 앱에서 확인해요.</p>
+          <p class="sub-fit"><b>이런 분께:</b> 이디야를 전국 어디서든 종종 마시면 어디서나, 한 매장만 꾸준히 가면 단골매장. 12월 이벤트가 끝나면 구성이 바뀔 수 있어요.</p>
+          <p class="sub-src">기준일 2026.12.03 이디야 앱 12월 블루패스 화면 · 출처: <a href="https://wellgoinfo.com/124" target="_blank" rel="noopener">웰고인포 2026.12.07</a>, <a href="https://www.mk.co.kr/news/business/11987410" target="_blank" rel="noopener">매일경제 2026.03.13</a></p>
+        </article>
+
+        <article class="sub-card">
+          <div class="sub-top"><strong>GS25 우리동네GS클럽 카페25</strong><span class="sub-price">월 2,500원</span></div>
+          <p class="sub-benefit">30일간 최대 60회(1일 최대 10잔) CAFE25 원두커피 전 종류 25% 할인. 2027년 1월 1일부터는 동의 점포에 한해 카페25 아이스 아메리카노 L이 1,800원에서 1,500원으로 내려가요.</p>
+          <p class="sub-fit"><b>이런 분께:</b> 출근길에 GS25에서 1,000원 커피를 자주 사 마시는 분. 한 달 12잔만 마셔도 구독료를 넘겨요.</p>
+          <p class="sub-src">기준일 2026.11 확인 · 출처: <a href="https://www.ddolmang.com/1491/" target="_blank" rel="noopener">트래블 앤 테이스트 2026.11.03</a>, <a href="https://www.fnnews.com/news/202612210605321331" target="_blank" rel="noopener">파이낸셜뉴스 2026.12.21</a></p>
+        </article>
+
+        <article class="sub-card">
+          <div class="sub-top"><strong>CU 포켓CU get 아메리카노 구독</strong><span class="sub-price">월 2,000원</span></div>
+          <p class="sub-benefit">get 아메리카노를 30% 할인(하루 1회, 30일간 30회). 예컨대 1,500원 get 아메리카노 L이 1,050원이 돼요.</p>
+          <p class="sub-fit"><b>이런 분께:</b> CU get 커피를 거의 매일 한 잔씩 마시는 분. 2025년 8월 구독 개편이 있었으니 가입 전 포켓CU 앱에서 현재 가격을 확인하세요.</p>
+          <p class="sub-src">기준일 2026.04.26 보도 · 출처: <a href="https://www.fnnews.com/news/202604260510204953" target="_blank" rel="noopener">파이낸셜뉴스 2026.04.26</a></p>
+        </article>
+
+        <article class="sub-card">
+          <div class="sub-top"><strong>SKT T 우주패스 편의점&amp;카페</strong><span class="sub-price">월 9,900원</span></div>
+          <p class="sub-benefit">투썸플레이스 30% 할인(1일 1회, 월 3만 원 한도) + 세븐일레븐 1,000원당 300원 할인 + 추가 상품 1개 무료 선택(메가MGC커피 30%, 폴바셋 30% 등). 통신사 상관없이 가입할 수 있어요. T 우주에서 '투썸플레이스 20% 할인' 단품도 월 1,900원에 팔아요.</p>
+          <p class="sub-fit"><b>이런 분께:</b> 투썸이나 메가MGC커피, 폴바셋을 하루 한 번 이상 결제하는 분. 1만 원어치를 한 번에 결제할수록 할인액이 커져요.</p>
+          <p class="sub-src">기준일 2026.11.21 T우주 공식 상품 페이지 · 출처: <a href="https://m.sktuniverse.co.kr/product/detail?prdId=PR00000508" target="_blank" rel="noopener">T우주 편의점&amp;카페</a>, <a href="https://chamchamstudio.com/skt-t-universe-cafe-discount-2026/" target="_blank" rel="noopener">비교 정리 2026.11.23</a></p>
+        </article>
+
+        <article class="sub-card">
+          <div class="sub-top"><strong>BC·하나·우리 카드사 커피패스</strong><span class="sub-price">월 9,900원</span></div>
+          <p class="sub-benefit">하루 1장, 한 달 20장의 1,000원 커피 할인 쿠폰(총 2만 원). 메가커피·빽다방·컴포즈커피·이디야커피·매머드커피에서 골라 써요. 쿠폰은 그날 자정에 사라지고 이월되지 않아요. BC 바로카드 결제 프로모션은 2026.12.31까지 월 7,900원.</p>
+          <p class="sub-fit"><b>이런 분께:</b> 주 5일 출근하며 저가 커피를 거의 매일 마시는 분. 한 달 10장 넘게 써야 본전이에요. 쿠폰을 한 장이라도 쓰면 무료 철회가 안 되는 점을 확인하세요.</p>
+          <p class="sub-src">기준일 2026.11.21 · 출처: <a href="https://chamchamstudio.com/card-coffee-subscription-compare-2026/" target="_blank" rel="noopener">카드사 커피 구독 비교 2026.11.23</a>, <a href="https://www.getggulggeok.com/event/2026100022" target="_blank" rel="noopener">꿀꺽 프로모션 2026.12.23 확인</a></p>
+        </article>
+
+        <article class="sub-card">
+          <div class="sub-top"><strong>더벤티 스마트 PASS</strong><span class="sub-price">19,900원 (15회)</span></div>
+          <p class="sub-benefit">아메리카노 정기구독 월 15회 제공. 정가 30,000원을 19,900원으로 파는 행사가 2026.12.31까지 진행 중이에요(회당 약 1,327원).</p>
+          <p class="sub-fit"><b>이런 분께:</b> 더벤티 매장이 집이나 회사 근처에 있고, 하루 한 잔씩은 아니지만 한 달 15잔 가까이 아메리카노를 마시는 분.</p>
+          <p class="sub-src">기준일 2026.12.31 행사 안내 확인 · 출처: <a href="https://www.coffeetalktalk.com/events/official/12" target="_blank" rel="noopener">커피톡톡 더벤티 스마트 PASS</a></p>
+        </article>
+
+        <article class="sub-card">
+          <div class="sub-top"><strong>커피빈 오로라 멤버스 (기수제)</strong><span class="sub-price">5기 연회비 무료</span></div>
+          <p class="sub-benefit">5기 혜택 기간 2026.12.03~2027.12.02. 음료·푸드·MD 상시 10% 할인(횟수·금액 제한 없음) + 아메리카노 R 무료 2장(2027.01.31까지). 5기는 연회비가 무료(정가 4만 원)였고 모집은 2026.11.19~12.02로 마감했어요. 다음 기수 일정은 앱 공지 확인이 필요해요.</p>
+          <p class="sub-fit"><b>이런 분께:</b> 커피빈을 금액과 횟수 상관없이 자주 사는 분. 굿모닝 세트·매장 행사와는 중복 할인이 안 돼요.</p>
+          <p class="sub-src">기준일 2026.11.13 보도 · 출처: <a href="https://www.edaily.co.kr/News/Read?newsId=02738806645645392" target="_blank" rel="noopener">이데일리 2026.11.13</a>, <a href="https://npolaboratory.com/%ec%bb%a4%ed%94%bc%eb%b9%88-%ed%95%a0%ec%9d%b8/" target="_blank" rel="noopener">모집 안내 정리 2026.11.19</a></p>
+        </article>
+
+      </div>
+    </section>
 
     <div class="link-row">
       <a class="big-link" href="../quiz/">
-        <span>내 주말 취향도 궁금하면?<small>에겐·테토 지수 + 예민함 점수 1분 테스트</small></span>
+        <span>내 주말 취향도 궁금하면?<small>18문항 · 에겐·테토 지수 + 예민함 점수</small></span>
         <span class="big-link-go">테스트 →</span>
       </a>
       <a class="big-link" href="../game/">
@@ -319,18 +555,47 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   var listEl = document.getElementById("svc-list");
   var totalMonthEl = document.getElementById("total-month");
   var totalYearEl = document.getElementById("total-year");
+  var sumOttEl = document.getElementById("sum-ott");
+  var sumCoffeeEl = document.getElementById("sum-coffee");
   var convChickenEl = document.getElementById("conv-chicken");
   var convCoffeeEl = document.getElementById("conv-coffee");
   var sumCountEl = document.getElementById("sum-count");
   var copyBtn = document.getElementById("copy-btn");
   var toast = document.getElementById("toast");
 
+  var tabOtt = document.getElementById("tab-ott");
+  var tabCoffee = document.getElementById("tab-coffee");
+  var panelOtt = document.getElementById("panel-ott");
+  var panelCoffee = document.getElementById("panel-coffee");
+
+  var cupsInput = document.getElementById("coffee-cups");
+  var daysInput = document.getElementById("coffee-days");
+  var cupsVal = document.getElementById("cups-val");
+  var daysVal = document.getElementById("days-val");
+  var priceVal = document.getElementById("price-val");
+  var priceChips = document.getElementById("price-chips");
+  var customRow = document.getElementById("custom-row");
+  var customInput = document.getElementById("coffee-custom");
+  var coffeeMonthCost = document.getElementById("coffee-month-cost");
+  var coffeeMonthCups = document.getElementById("coffee-month-cups");
+  var coffeeYearCost = document.getElementById("coffee-year-cost");
+  var coffeeNote = document.getElementById("coffee-note");
+  var tasteCards = document.querySelectorAll(".taste-card");
+
   var state = {};
+  var coffee = { perDay: 2, days: 5, price: 4700, tier: 4700 };
   var toastTimer = null;
 
   function formatWon(n){
     return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
   }
+
+  function cupsText(raw){
+    if (raw <= 0) return "0잔";
+    return (Math.round(raw * 10) / 10).toFixed(1) + "잔";
+  }
+
+  /* ---------- OTT·구독 카드 ---------- */
 
   function build(){
     for (let i = 0; i < SERVICES.length; i++) {
@@ -345,7 +610,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       head.type = "button";
       head.className = "svc-head";
       head.setAttribute("aria-expanded", "false");
-      head.innerHTML = "";
       var emoji = document.createElement("span");
       emoji.className = "svc-emoji";
       emoji.textContent = s.emoji;
@@ -379,7 +643,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
           pb.addEventListener("click", function(){
             state[s.id].planIndex = pi;
             state[s.id].amount = plan.price;
-            sync();
+            syncServices();
+            updateAll();
           });
           planRow.appendChild(pb);
         })(p, s.plans[p]);
@@ -403,7 +668,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         if (isNaN(v) || v < 0) v = 0;
         state[s.id].amount = v;
         state[s.id].planIndex = -1;
-        sync();
+        syncServices();
+        updateAll();
       });
       var unit = document.createElement("span");
       unit.textContent = "원";
@@ -432,9 +698,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
           st.planIndex = 0;
           st.amount = s.plans[0].price;
         }
-        sync();
-        if (st.on) this.setAttribute("aria-expanded", "true");
-        else this.setAttribute("aria-expanded", "false");
+        syncServices();
+        updateAll();
+        this.setAttribute("aria-expanded", st.on ? "true" : "false");
       });
 
       state[s.id].el = card;
@@ -445,19 +711,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       state[s.id].input = input;
       state[s.id].planRow = planRow;
     }
-    sync();
+    syncServices();
+    updateAll();
   }
 
-  function sync(){
+  function ottTotals(){
     var month = 0;
     var count = 0;
     for (var i = 0; i < SERVICES.length; i++) {
+      var st = state[SERVICES[i].id];
+      if (st && st.on) { month += st.amount; count += 1; }
+    }
+    return { month: month, count: count };
+  }
+
+  function syncServices(){
+    for (var i = 0; i < SERVICES.length; i++) {
       var s = SERVICES[i];
       var st = state[s.id];
-      if (st.on) {
-        month += st.amount;
-        count += 1;
-      }
       st.el.classList.toggle("is-on", st.on);
       st.body.hidden = !st.on;
       st.head.setAttribute("aria-expanded", st.on ? "true" : "false");
@@ -469,21 +740,98 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         plans[p].classList.toggle("is-on", p === st.planIndex);
       }
     }
-    totalMonthEl.textContent = formatWon(month);
-    totalYearEl.textContent = "1년이면 " + formatWon(month * 12);
-    convChickenEl.textContent = "🍗 치킨 " + (month / CHICKEN).toFixed(1) + "마리";
-    convCoffeeEl.textContent = "☕ 커피 " + Math.round(month / COFFEE) + "잔";
-    sumCountEl.textContent = "고른 구독 " + count + "개";
   }
 
-  function buildShareText(){
-    var month = 0;
-    var count = 0;
-    for (var i = 0; i < SERVICES.length; i++) {
-      var st = state[SERVICES[i].id];
-      if (st.on) { month += st.amount; count += 1; }
+  /* ---------- 커피 수혈러 ---------- */
+
+  function coffeeCalc(){
+    var raw = coffee.perDay * coffee.days * 52 / 12;
+    var monthCost = Math.round(raw * coffee.price);
+    var yearCost = Math.round(coffee.perDay * coffee.days * 52 * coffee.price);
+    return { cups: raw, monthCost: monthCost, yearCost: yearCost };
+  }
+
+  function syncCoffeeUI(){
+    var c = coffeeCalc();
+    cupsVal.textContent = coffee.perDay + "잔";
+    daysVal.textContent = coffee.days + "일";
+    priceVal.textContent = formatWon(coffee.price);
+    coffeeMonthCost.textContent = formatWon(c.monthCost);
+    coffeeMonthCups.textContent = cupsText(c.cups);
+    coffeeYearCost.textContent = formatWon(c.yearCost);
+
+    if (coffee.perDay === 0) {
+      coffeeNote.textContent = "하루 잔 수가 0잔이라 커피 지출이 0원이에요. 잔 수를 올리면 월·연 비용이 바로 계산돼요.";
+    } else {
+      coffeeNote.textContent = "하루 " + coffee.perDay + "잔 × 주 " + coffee.days + "일이면 한 달 " + cupsText(c.cups) + ", 1년이면 " + (coffee.perDay * coffee.days * 52) + "잔이에요. 한 잔 값을 바꾸면 비용이 바로 따라 바뀌어요.";
     }
-    return "내 구독료는 한 달 " + formatWon(month) + "! (" + count + "개 구독 중)\n1년이면 " + formatWon(month * 12) + "\n너는 몇 개 구독 중이야?\n" + OTT_URL;
+
+    var taste = coffee.price <= 2500 ? "value" : (coffee.price <= 5200 ? "balance" : "specialty");
+    for (var i = 0; i < tasteCards.length; i++) {
+      var card = tasteCards[i];
+      var match = card.getAttribute("data-taste") === taste;
+      card.classList.toggle("is-match", match);
+      var badge = card.querySelector(".taste-badge");
+      if (badge) badge.hidden = !match;
+    }
+  }
+
+  function updateAll(){
+    var ott = ottTotals();
+    var c = coffeeCalc();
+    var total = ott.month + c.monthCost;
+    var totalYear = ott.month * 12 + c.yearCost;
+
+    totalMonthEl.textContent = formatWon(total);
+    totalYearEl.textContent = "1년이면 " + formatWon(totalYear);
+    sumOttEl.textContent = "OTT " + formatWon(ott.month);
+    sumCoffeeEl.textContent = "커피 " + formatWon(c.monthCost);
+    convChickenEl.textContent = "🍗 치킨 " + (total / CHICKEN).toFixed(1) + "마리";
+    convCoffeeEl.textContent = "☕ 커피 " + Math.round(total / COFFEE) + "잔";
+    sumCountEl.textContent = "고른 구독 " + ott.count + "개 · 커피 월 " + cupsText(c.cups);
+  }
+
+  function selectPriceTier(price){
+    coffee.tier = price;
+    var chips = priceChips.querySelectorAll(".price-chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle("is-on", chips[i].getAttribute("data-price") === String(price));
+    }
+    if (price === "custom") {
+      customRow.hidden = false;
+      var v = parseInt(customInput.value, 10);
+      coffee.price = (!isNaN(v) && v >= 0) ? v : 0;
+    } else {
+      customRow.hidden = true;
+      coffee.price = parseInt(price, 10) || 0;
+    }
+    syncCoffeeUI();
+    updateAll();
+  }
+
+  /* ---------- 탭 전환 ---------- */
+
+  function switchTab(name){
+    var isOtt = name === "ott";
+    tabOtt.classList.toggle("is-on", isOtt);
+    tabCoffee.classList.toggle("is-on", !isOtt);
+    tabOtt.setAttribute("aria-selected", isOtt ? "true" : "false");
+    tabCoffee.setAttribute("aria-selected", isOtt ? "false" : "true");
+    panelOtt.hidden = !isOtt;
+    panelCoffee.hidden = isOtt;
+  }
+
+  /* ---------- 공유 텍스트 ---------- */
+
+  function buildShareText(){
+    var ott = ottTotals();
+    var c = coffeeCalc();
+    var total = ott.month + c.monthCost;
+    var totalYear = ott.month * 12 + c.yearCost;
+    return "내 구독·커피 지출은 한 달 " + formatWon(total) + "! (OTT " + formatWon(ott.month) + " + 커피 " + formatWon(c.monthCost) + ")\n" +
+      "1년이면 " + formatWon(totalYear) + "이래.\n" +
+      "커피는 하루 " + coffee.perDay + "잔, 주 " + coffee.days + "일 마셔요.\n" +
+      "너는 얼마 나와?\n" + OTT_URL;
   }
 
   function showToast(message){
@@ -517,7 +865,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     var done = function(ok){
       if (ok) {
         copyBtn.textContent = "복사됐어요!";
-        showToast("구독료 결과를 복사했어요. 친구한테 붙여 넣어 보세요.");
+        showToast("구독·커피 지출 결과를 복사했어요. 친구한테 붙여 넣어 보세요.");
         window.setTimeout(function(){
           copyBtn.textContent = "결과 복사";
         }, 1900);
@@ -532,8 +880,35 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     }
   }
 
+  tabOtt.addEventListener("click", function(){ switchTab("ott"); });
+  tabCoffee.addEventListener("click", function(){ switchTab("coffee"); });
+  cupsInput.addEventListener("input", function(){
+    coffee.perDay = parseInt(cupsInput.value, 10) || 0;
+    syncCoffeeUI();
+    updateAll();
+  });
+  daysInput.addEventListener("input", function(){
+    coffee.days = Math.max(1, Math.min(7, parseInt(daysInput.value, 10) || 1));
+    syncCoffeeUI();
+    updateAll();
+  });
+  priceChips.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest(".price-chip") : null;
+    if (!btn) return;
+    selectPriceTier(btn.getAttribute("data-price"));
+  });
+  customInput.addEventListener("input", function(){
+    if (coffee.tier !== "custom") return;
+    var v = parseInt(customInput.value, 10);
+    coffee.price = (!isNaN(v) && v >= 0) ? v : 0;
+    syncCoffeeUI();
+    updateAll();
+  });
   copyBtn.addEventListener("click", copyResult);
+
   build();
+  syncCoffeeUI();
+  updateAll();
 })();
 </script>
 </body>
