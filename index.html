@@ -282,6 +282,8 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
   color:var(--muted);
 }
 .sheet-state--on{background:var(--yellow);color:var(--ink)}
+.sheet-cta{margin-top:3px;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.store-main--mid{margin-top:11px}
 .foot{
   margin-top:30px;
   padding:18px 2px 4px;
@@ -331,20 +333,14 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
     <section aria-labelledby="sec-play">
       <div class="sec-head">
         <h2 id="sec-play">퇴근하고 뭐 할까?</h2>
-        <p>18문항 심리테스트, OTT·커피 계산기, 60초 타이쿤</p>
+        <p>18문항 주말 취향 테스트, 60초 타이쿤, OTT·커피 계산기</p>
       </div>
       <div class="quiz-list">
         <a class="quiz-card quiz-card--main" href="./quiz/">
           <span class="tag-row"><span class="pill">2분 테스트 · 18문항</span><span class="pill pill-light">에겐·테토 + 예민함</span></span>
           <strong class="quiz-title">☕ 나는 주말에 어떤 사람일까?</strong>
           <span class="quiz-desc">18문항으로 더 정교해진 에겐·테토 지수와 예민함 점수, 유형별 궁합과 주의 포인트</span>
-          <span class="quiz-go">내 주말 유형 알아보기 →</span>
-        </a>
-        <a class="quiz-card" href="./ott/">
-          <span class="tag-row"><span class="pill">구독·커피 체크</span><span class="pill pill-light">OTT + 커피 수혈러</span></span>
-          <strong class="quiz-title">🍿 내가 구독료로 이만큼 쓴다고?</strong>
-          <span class="quiz-desc">OTT·구독료와 커피 지출을 계산해 전체 합산 월 지출까지 한 번에</span>
-          <span class="quiz-go">내 구독료 확인하기 →</span>
+          <span class="quiz-go">내 주말 취향 알아보기 →</span>
         </a>
         <a class="quiz-card" href="./game/">
           <span class="tag-row"><span class="pill">60초</span><span class="pill pill-light">타이쿤 미니게임 · TOP 10</span></span>
@@ -352,11 +348,12 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
           <span class="quiz-desc">대기줄 손님, 변덕 주문, 골드 손님과 Fever까지. 60초 최고점으로 TOP 10 순위표 도전</span>
           <span class="quiz-go">붕어빵 장사 시작하기 →</span>
         </a>
-        <div class="quiz-card quiz-card--soon">
-          <span class="tag-row"><span class="pill pill-light">다음 테스트 예고</span></span>
-          <strong class="quiz-title">카톡 답장 공감 지수 · 너 T야?</strong>
-          <span class="quiz-desc">일상 톡 10개에 답장 고르고 감정 vs 사실 점수 보기. 곧 공개돼요.</span>
-        </div>
+        <a class="quiz-card" href="./ott/">
+          <span class="tag-row"><span class="pill">구독·커피 체크</span><span class="pill pill-light">OTT + 커피 수혈러</span></span>
+          <strong class="quiz-title">🍿 내가 구독료로 이만큼 쓴다고?</strong>
+          <span class="quiz-desc">OTT·구독료와 커피 지출을 계산해 전체 합산 월 지출까지 한 번에</span>
+          <span class="quiz-go">한 달에 얼마 쓰는지 계산하기 →</span>
+        </a>
       </div>
     </section>
 
@@ -366,12 +363,19 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
         <p>각 채널에서 실제 지표 1위였던 글만 골랐어요</p>
       </div>
       <div class="pop-list">
-        <a class="pop-card" href="https://www.instagram.com/p/Dg6N3N0GFCA/" target="_blank" rel="noopener">
-          <span class="pop-top"><span class="ch ch-ig">인스타그램</span><span class="star">★ 인기 1위</span></span>
-          <strong>집주인 눈치 보다가 날린 돈</strong>
-          <span class="pop-desc">월세 세액공제·전입신고, 12월 31일 전에 확인할 것</span>
-          <span class="pop-meta">인스타 카드 조회 68회 · 2026-12-19 기준</span>
-          <span class="pop-go">만화로 보기 →</span>
+        <a class="pop-card" href="https://sesangsa-hanip.tistory.com/10" target="_blank" rel="noopener">
+          <span class="pop-top"><span class="ch ch-tt">티스토리 · 세상사 한입</span><span class="star">★ 인기 1위</span></span>
+          <strong>연차 5일 남았는데 수당이 0원?</strong>
+          <span class="pop-desc">연차사용촉진·미사용연차·통상임금 정리</span>
+          <span class="pop-meta">티스토리 인기글 1위 · 2026-12-20 기준</span>
+          <span class="pop-go">연차수당 받을 조건 확인하기 →</span>
+        </a>
+        <a class="pop-card" href="https://value-hanip.tistory.com/5" target="_blank" rel="noopener">
+          <span class="pop-top"><span class="ch ch-tt">티스토리 · 가성비 한입</span><span class="star">★ 인기 1위</span></span>
+          <strong>침대 옆 멀티탭을 치웠다: 65W 충전기 비교</strong>
+          <span class="pop-desc">선 세 개를 하나로 줄인 65W 충전기 3종</span>
+          <span class="pop-meta">티스토리 인기글 1위 · 2026-12-17 기록</span>
+          <span class="pop-go">충전기 3종 비교 보기 →</span>
         </a>
         <a class="pop-card" href="https://youtube.com/shorts/JOuHkVrEsFo" target="_blank" rel="noopener">
           <span class="pop-top"><span class="ch ch-yt">유튜브 쇼츠</span><span class="star">★ 인기 1위</span></span>
@@ -380,19 +384,12 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
           <span class="pop-meta">쇼츠 24시간 조회 196회 · 평균 조회율 54.3%</span>
           <span class="pop-go">쇼츠로 보기 →</span>
         </a>
-        <a class="pop-card" href="https://sesangsa-hanip.tistory.com/10" target="_blank" rel="noopener">
-          <span class="pop-top"><span class="ch ch-tt">티스토리 · 세상사 한입</span><span class="star">★ 인기 1위</span></span>
-          <strong>연차 5일 남았는데 수당이 0원?</strong>
-          <span class="pop-desc">연차사용촉진·미사용연차·통상임금 정리</span>
-          <span class="pop-meta">티스토리 인기글 1위 · 2026-12-20 기준</span>
-          <span class="pop-go">글로 보기 →</span>
-        </a>
-        <a class="pop-card" href="https://value-hanip.tistory.com/5" target="_blank" rel="noopener">
-          <span class="pop-top"><span class="ch ch-tt">티스토리 · 가성비 한입</span><span class="star">★ 인기 1위</span></span>
-          <strong>침대 옆 멀티탭을 치웠다: 65W 충전기 비교</strong>
-          <span class="pop-desc">선 세 개를 하나로 줄인 65W 충전기 3종</span>
-          <span class="pop-meta">티스토리 인기글 1위 · 2026-12-17 기록</span>
-          <span class="pop-go">글로 보기 →</span>
+        <a class="pop-card" href="https://www.instagram.com/p/Dg6N3N0GFCA/" target="_blank" rel="noopener">
+          <span class="pop-top"><span class="ch ch-ig">인스타그램</span><span class="star">★ 인기 1위</span></span>
+          <strong>집주인 눈치 보다가 날린 돈</strong>
+          <span class="pop-desc">월세 세액공제·전입신고, 12월 31일 전에 확인할 것</span>
+          <span class="pop-meta">인스타 카드 조회 68회 · 2026-12-19 기준</span>
+          <span class="pop-go">만화로 보기 →</span>
         </a>
         <a class="pop-card" href="https://www.threads.com/@sesangsa.hanip/post/Dg6ZSt_gJCW" target="_blank" rel="noopener">
           <span class="pop-top"><span class="ch ch-th">Threads</span><span class="star">★ 인기 1위</span></span>
@@ -405,9 +402,44 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
       <p class="tiny">기준: 각 채널에서 확인된 최신 조회 지표(2026-12-17~22 실측). 지표는 시간이 지나면 바뀔 수 있어요.</p>
     </section>
 
+    <section aria-labelledby="sec-store">
+      <div class="sec-head">
+        <h2 id="sec-store">한니비의 실전 생활 시트</h2>
+        <p>엑셀·구글시트로 바로 쓰는 가계부와 정산표</p>
+      </div>
+      <div class="sheet-list">
+        <a class="sheet-card" href="https://kmong.com/gig/911397" target="_blank" rel="noopener">
+          <span class="sheet-no">1호</span>
+          <span class="sheet-info"><strong>신혼·부부 공유 가계부 + 고정비·자산 시트</strong><small>엑셀·구글시트 · 5,000원부터</small><span class="sheet-cta">부부 생활비를 한눈에 보기 →</span></span>
+          <span class="sheet-state sheet-state--on">판매중</span>
+        </a>
+        <a class="sheet-card" href="https://kmong.com/gig/911445" target="_blank" rel="noopener">
+          <span class="sheet-no">2호</span>
+          <span class="sheet-info"><strong>결혼준비·청모·축의금 정산 통합 시트</strong><small>엑셀·구글시트 · 5,000원부터</small><span class="sheet-cta">결혼 준비 비용 정리하기 →</span></span>
+          <span class="sheet-state sheet-state--on">판매중</span>
+        </a>
+      </div>
+      <a class="store-main store-main--mid" href="https://kmong.com/@%ED%95%9C%EB%8B%88%EB%B9%84" target="_blank" rel="noopener">
+        <span class="store-main-text"><small>크몽 스토어</small><strong>한니비 엑셀 시트 전체 보기</strong></span>
+        <span class="store-main-go">스토어 →</span>
+      </a>
+      <div class="sheet-list">
+        <div class="sheet-card sheet-card--soon">
+          <span class="sheet-no">3호</span>
+          <span class="sheet-info"><strong>신혼집 이사 준비와 구독 관리 통합 엑셀</strong><small>이사 일정·구독 목록을 한 장에</small></span>
+          <span class="sheet-state">오픈 예정</span>
+        </div>
+        <div class="sheet-card sheet-card--soon">
+          <span class="sheet-no">4호</span>
+          <span class="sheet-info"><strong>2026 연말정산 환급액 계산 엑셀 시트</strong><small>빠진 공제 찾기부터 환급액 계산까지</small></span>
+          <span class="sheet-state">오픈 예정</span>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="sec-follow">
       <div class="sec-head">
-        <h2 id="sec-follow">매일 한 입씩 더 알아보기</h2>
+        <h2 id="sec-follow">다음 한입도 받아보기</h2>
         <p>따라와 주시면 새 글이랑 만화를 먼저 보여 드려요</p>
       </div>
       <div class="follow-list">
@@ -455,35 +487,16 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
       <p class="tiny">티스토리 블로그에 들어가 상단·하단 구독 버튼을 누르면 새 글을 받아볼 수 있어요.</p>
     </section>
 
-    <section aria-labelledby="sec-store">
+    <section aria-labelledby="sec-next">
       <div class="sec-head">
-        <h2 id="sec-store">한니비의 실전 생활 시트</h2>
-        <p>엑셀·구글시트로 바로 쓰는 가계부와 정산표</p>
+        <h2 id="sec-next">다음 테스트 예고</h2>
+        <p>내 카톡 답장, 공감은 몇 점일까요?</p>
       </div>
-      <a class="store-main" href="https://kmong.com/@%ED%95%9C%EB%8B%88%EB%B9%84" target="_blank" rel="noopener">
-        <span class="store-main-text"><small>크몽 스토어</small><strong>한니비 엑셀 시트 전체 보기</strong></span>
-        <span class="store-main-go">스토어 →</span>
-      </a>
-      <div class="sheet-list">
-        <a class="sheet-card" href="https://kmong.com/gig/911397" target="_blank" rel="noopener">
-          <span class="sheet-no">1호</span>
-          <span class="sheet-info"><strong>신혼·부부 공유 가계부 + 고정비·자산 시트</strong><small>엑셀·구글시트 · 5,000원부터</small></span>
-          <span class="sheet-state sheet-state--on">판매중</span>
-        </a>
-        <a class="sheet-card" href="https://kmong.com/gig/911445" target="_blank" rel="noopener">
-          <span class="sheet-no">2호</span>
-          <span class="sheet-info"><strong>결혼준비·청모·축의금 정산 통합 시트</strong><small>엑셀·구글시트 · 5,000원부터</small></span>
-          <span class="sheet-state sheet-state--on">판매중</span>
-        </a>
-        <div class="sheet-card sheet-card--soon">
-          <span class="sheet-no">3호</span>
-          <span class="sheet-info"><strong>신혼집 이사 준비와 구독 관리 통합 엑셀</strong><small>이사 일정·구독 목록을 한 장에</small></span>
-          <span class="sheet-state">오픈 예정</span>
-        </div>
-        <div class="sheet-card sheet-card--soon">
-          <span class="sheet-no">4호</span>
-          <span class="sheet-info"><strong>2026 연말정산 환급액 계산 엑셀 시트</strong><small>빠진 공제 찾기부터 환급액 계산까지</small></span>
-          <span class="sheet-state">오픈 예정</span>
+      <div class="quiz-list">
+        <div class="quiz-card quiz-card--soon">
+          <span class="tag-row"><span class="pill pill-light">2탄 예고</span></span>
+          <strong class="quiz-title">카톡 답장 공감 지수 · 너 T야?</strong>
+          <span class="quiz-desc">일상 톡 10개에 답장 고르고 감정 vs 사실 점수 보기. 곧 공개돼요.</span>
         </div>
       </div>
     </section>
