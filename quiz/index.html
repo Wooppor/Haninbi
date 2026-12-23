@@ -773,9 +773,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     var res = currentResult;
     var eLabel = eggenLabel(res.eggenPct);
     var sLabel = sensLabel(res.sensScore);
-    return "나는 " + r.code + " " + r.emoji + " " + r.name + "!\n" +
-      "에겐 " + res.eggenPct + "% · 테토 " + (100 - res.eggenPct) + "% (" + eLabel + "), 예민함 " + res.sensScore + "점 (" + sLabel + ")\n" +
-      "너랑 내 주말은 잘 맞을까?\n" +
+    return "나 주말엔 " + r.name + "(" + r.code + ")래.\n" +
+      eLabel + " " + res.eggenPct + "%에 예민함 " + res.sensScore + "%라는데, 너는?\n" +
       "테스트: " + QUIZ_URL + "\n" +
       "다른 거: " + HUB_URL;
   }

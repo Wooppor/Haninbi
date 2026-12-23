@@ -220,7 +220,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
       <div class="hero">
         <p class="eyebrow">60초 미니게임</p>
         <h1>동네 붕어빵<br><span class="hl">1분 타이쿤</span></h1>
-        <p class="sub">“앗, 슈크림 말고 팥이요!”<br>겨울 밤 포장마차에서 60초 장사를 시작해 보세요.</p>
+        <p class="sub">“앗, 슈크림 말고 팥이요!”<br>퇴근하고 붕어빵 장사 시작했어요. 1분 동안 몇 개나 팔 수 있을까요?</p>
       </div>
       <div class="card">
         <h2 class="card-label">이렇게 해요</h2>
@@ -650,11 +650,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     rBest.textContent = best + "점";
     newRecordEl.hidden = !isNew;
 
-    var line = "오늘도 따끈하게 잘 구웠어요.";
-    if (state.sold === 0) line = "첫 손님이 그냥 가 버렸어요. 한 판 더 해 볼까요?";
-    else if (state.sold >= 25) line = "동네 소문난 붕어빵 장인 등극!";
-    else if (state.sold >= 15) line = "줄 서는 포장마차가 됐어요!";
-    else if (state.sold >= 8) line = "장사 감각이 살아나고 있어요.";
+    var line;
+    if (state.sold < 8) {
+      line = "사장님, 불은 켜셨죠?";
+    } else if (state.sold < 15) {
+      line = "슬슬 단골이 생기기 시작했어요.";
+    } else if (state.sold < 25) {
+      line = "동네 단톡방에 맛집으로 올라갔어요!";
+    } else {
+      line = "사장님, 2호점 자리 알아볼까요?";
+    }
     resultLine.textContent = line;
     verdict.textContent = line + " 최고 콤보 " + state.maxCombo + " · 판매 " + state.sold + "개";
     shareBtn.textContent = "친구에게 도전장 보내기";
