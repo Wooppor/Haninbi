@@ -17,6 +17,19 @@
 <meta property="og:title" content="세상사 한입 · 한니비">
 <meta property="og:description" content="월급은 소중하고, 세상사는 궁금하니까.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://wooppor.github.io/Haninbi/">
+<meta property="og:site_name" content="세상사 한입 · 한니비">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://wooppor.github.io/Haninbi/assets/og-home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="세상사 한입 · 한니비 — 월급은 소중하고, 세상사는 궁금하니까.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="세상사 한입 · 한니비">
+<meta name="twitter:description" content="월급은 소중하고, 세상사는 궁금하니까.">
+<meta name="twitter:image" content="https://wooppor.github.io/Haninbi/assets/og-home.png">
+<link rel="canonical" href="https://wooppor.github.io/Haninbi/">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <style>
 :root{
@@ -63,6 +76,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
   display:inline-flex;
   align-items:center;
   gap:9px;
+  min-height:44px;
+  padding:2px 0;
   text-decoration:none;
 }
 .brand svg{display:block;width:40px;height:40px;flex:0 0 auto}
@@ -298,7 +313,7 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
   border-top:2px dashed var(--line);
   text-align:center;
 }
-.foot-brand{font-size:13px;font-weight:900;text-decoration:none}
+.foot-brand{display:inline-flex;align-items:center;min-height:44px;padding:2px 8px;font-size:13px;font-weight:900;text-decoration:none}
 .foot p{margin:5px 0 0;font-size:11.5px;font-weight:600;color:var(--muted)}
 @media (max-width:359px){
   .hero h1{font-size:29px}
@@ -338,7 +353,7 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
       <p class="sub">신혼 직장인이 직접 챙겨보는 돈 이야기와 생활 꿀팁.</p>
     </section>
 
-    <section aria-labelledby="sec-play">
+    <section aria-labelledby="sec-play" data-ga-section="play">
       <div class="sec-head">
         <h2 id="sec-play">퇴근하고 뭐 할까?</h2>
         <p>18문항 주말 취향 테스트, 60초 타이쿤, OTT·커피 계산기</p>
@@ -353,7 +368,7 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
         <a class="quiz-card" href="./game/" data-ga="game">
           <span class="tag-row"><span class="pill">60초</span><span class="pill pill-light">타이쿤 미니게임 · TOP 10</span></span>
           <strong class="quiz-title">🐟 동네 붕어빵 1분 타이쿤</strong>
-          <span class="quiz-desc">대기줄 손님, 변덕 주문, 골드 손님과 Fever까지. 60초 최고점으로 TOP 10 순위표 도전</span>
+          <span class="quiz-desc">대기줄 손님, 변덕 주문, 골드 손님과 Fever까지. 60초 최고점으로 내 기록 TOP 10 도전</span>
           <span class="quiz-go">붕어빵 장사 시작하기 →</span>
         </a>
         <a class="quiz-card" href="./ott/" data-ga="ott">
@@ -365,7 +380,7 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
       </div>
     </section>
 
-    <section aria-labelledby="sec-pop">
+    <section aria-labelledby="sec-pop" data-ga-section="popular">
       <div class="sec-head">
         <h2 id="sec-pop">채널별 인기 1위 모아보기</h2>
         <p>각 채널에서 실제 지표 1위였던 글만 골랐어요</p>
@@ -410,7 +425,7 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
       <p class="tiny">기준: 각 채널에서 확인된 최신 조회 지표(2026-12-17~22 실측). 지표는 시간이 지나면 바뀔 수 있어요.</p>
     </section>
 
-    <section aria-labelledby="sec-store">
+    <section aria-labelledby="sec-store" data-ga-section="store">
       <div class="sec-head">
         <h2 id="sec-store">한니비의 실전 생활 시트</h2>
         <p>엑셀·구글시트로 바로 쓰는 가계부와 정산표</p>
@@ -445,7 +460,7 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
       </div>
     </section>
 
-    <section aria-labelledby="sec-follow">
+    <section aria-labelledby="sec-follow" data-ga-section="follow">
       <div class="sec-head">
         <h2 id="sec-follow">다음 한입도 받아보기</h2>
         <p>따라와 주시면 새 글이랑 만화를 먼저 보여 드려요</p>
@@ -521,10 +536,26 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
   document.addEventListener("click", function(ev){
     var link = ev.target && ev.target.closest ? ev.target.closest("a[data-ga]") : null;
     if (!link || typeof window.gtag !== "function") return;
+    var name = link.getAttribute("data-ga") || "";
+    var sec = link.closest ? link.closest("section[data-ga-section]") : null;
+    var section = sec ? sec.getAttribute("data-ga-section") : "hub";
+    var links = sec ? sec.querySelectorAll("a[data-ga]") : [link];
+    var position = Array.prototype.indexOf.call(links, link) + 1;
+    if (position < 1) position = 1;
     window.gtag("event", "hub_click", {
-      link_name: link.getAttribute("data-ga"),
+      link_name: name,
+      section: section,
+      position: position,
       target_url: link.href
     });
+    if (name.indexOf("kmong") === 0) {
+      window.gtag("event", "kmong_click", {
+        link_name: name,
+        section: section,
+        position: position,
+        target_url: link.href
+      });
+    }
   }, true);
 })();
 </script>

@@ -9,6 +9,19 @@
 <meta property="og:title" content="주말의 나는 어떤 인간일까?">
 <meta property="og:description" content="18가지 선택으로 보는 에겐·테토 지수와 예민함 점수. 2분이면 끝나요.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://wooppor.github.io/Haninbi/quiz/">
+<meta property="og:site_name" content="세상사 한입 · 한니비">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://wooppor.github.io/Haninbi/assets/og-quiz.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="주말의 나는 어떤 인간일까? — 18문항 심리테스트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="주말의 나는 어떤 인간일까?">
+<meta name="twitter:description" content="18가지 선택으로 보는 에겐·테토 지수와 예민함 점수. 2분이면 끝나요.">
+<meta name="twitter:image" content="https://wooppor.github.io/Haninbi/assets/og-quiz.png">
+<link rel="canonical" href="https://wooppor.github.io/Haninbi/quiz/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FN8F9675YV"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -60,7 +73,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
   padding:2px 2px 14px;
   gap:8px;
 }
-.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 6px;margin:-7px -6px;text-decoration:none;font-size:13px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
 .brand svg{display:block;width:30px;height:30px;flex:0 0 auto}
 .top-note{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
 .screen{display:none}
@@ -97,8 +110,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 .btn-home{margin-top:10px;font-size:15.5px;min-height:48px;background:var(--white)}
 .quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .back-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:56px;
   border:2.5px solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);
-  font-family:inherit;font-size:13px;font-weight:800;padding:6px 13px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  font-family:inherit;font-size:13px;font-weight:800;padding:8px 15px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
 .counter{font-size:13.5px;font-weight:800;color:var(--muted);letter-spacing:.3px}
 .progress{height:14px;border:3px solid var(--ink);border-radius:999px;background:var(--white);overflow:hidden}
@@ -134,17 +148,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 .pill{display:inline-block;margin:0 0 10px;padding:5px 11px;border:2.5px solid var(--ink);border-radius:999px;background:var(--white);font-size:12px;font-weight:800;color:var(--muted)}
 .type-name{margin:0 0 8px;font-size:30px;line-height:1.24;letter-spacing:-1px;font-weight:900}
 .type-headline{margin:0;font-size:16px;line-height:1.5;font-weight:700}
-.type-summary{
-  margin:12px 0 0;
-  padding:11px 13px;
-  border:2.5px solid var(--ink);
-  border-radius:16px;
-  background:var(--soft-yellow);
-  font-size:14.5px;
-  line-height:1.45;
-  font-weight:800;
-}
-.type-summary::before{content:"한 줄 요약 · ";font-size:12px;font-weight:800;color:var(--muted)}
 .nickname{
   display:inline-block;
   margin-top:10px;
@@ -159,18 +162,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 .card-label{margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.1px;color:var(--muted)}
 .share-card{
   margin-top:14px;
-  padding:18px 18px 16px;
+  padding:16px 16px 16px;
   border:3px solid var(--ink);
   border-radius:22px;
-  background:linear-gradient(160deg, var(--yellow) 0%, var(--soft-yellow) 62%, var(--white) 62%);
+  background:linear-gradient(170deg, var(--yellow) 0%, var(--soft-yellow) 34%, var(--white) 34%);
   box-shadow:var(--shadow);
 }
 .share-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .share-brand{font-size:11.5px;font-weight:900;letter-spacing:-.2px}
-.share-tag{font-size:11px;font-weight:800;color:var(--muted)}
-.share-code{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--muted)}
-.share-name{margin:2px 0 4px;font-size:26px;line-height:1.2;letter-spacing:-.8px;font-weight:900}
-.share-line{margin:0 0 12px;font-size:14px;line-height:1.45;font-weight:700}
+.share-tag{font-size:11px;font-weight:800;color:var(--ink)}
+.share-summary{margin:0 0 14px;padding:11px 12px;border:2.5px solid var(--ink);border-radius:14px;background:var(--white);font-size:14.5px;line-height:1.45;font-weight:800}
+.share-summary::before{content:"한 줄 요약 · ";font-size:12px;font-weight:800;color:var(--muted)}
+.share-card .gauge-note{margin:9px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink);font-weight:700}
 .gauge{display:flex;flex-direction:column;gap:7px}
 .gauge-row{display:flex;flex-direction:column;gap:4px}
 .gauge-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -188,17 +191,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 .compat-label{flex:0 0 auto;display:inline-block;padding:3px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);font-size:11.5px;font-weight:900;white-space:nowrap}
 .compat-label--bad{background:var(--soft-red)}
 .compat-label--caution{background:var(--soft-yellow)}
-.share-row{display:flex;gap:10px;margin-top:14px}
-.share-img-btn{margin-top:14px;font-size:16px;padding:15px 12px;min-height:54px}
-.share-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(31,29,26,.74);z-index:60}
-.share-modal.show{display:flex}
-.share-modal-box{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.share-modal-img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.32);-webkit-touch-callout:default}
-.share-modal-note{margin:0;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-size:12.5px;font-weight:800;line-height:1.4;text-align:center}
-.share-modal-actions{display:flex;gap:8px;width:100%}
-.share-modal-actions .btn{min-height:46px;padding:11px 10px;font-size:14.5px;box-shadow:none}
-.btn-copy{flex:1.7;font-size:15px;padding:15px 10px;min-height:52px}
-.btn-light{flex:1;font-size:15px;padding:15px 10px;min-height:52px}
+.share-box{margin-top:14px}
+.share-main-btn{min-height:56px;font-size:17px}
+.share-sub{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:3px}
+.mini-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;
+  border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:800;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.mini-btn:active{color:var(--ink)}
+.mini-dot{color:var(--muted);font-weight:900}
+.retry-btn{margin-top:8px;font-size:15.5px;min-height:48px}
 .series{margin-top:20px}
 .series-title{margin:0 0 9px;font-size:15px;font-weight:900;letter-spacing:-.2px}
 .series-list{display:flex;flex-direction:column;gap:9px}
@@ -227,8 +230,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
   .hero h1{font-size:27px}
   .type-name{font-size:26px}
   .q-text{font-size:20px}
-  .btn-copy{flex:1.5}
-  .share-row{flex-direction:column}
 }
 </style>
 </head>
@@ -317,18 +318,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
         <span class="pill">나의 주말 성향은?</span>
         <h1 class="type-name" id="r-name"></h1>
         <p class="type-headline" id="r-headline"></p>
-        <p class="type-summary" id="r-summary"></p>
         <span class="nickname" id="r-nick"></span>
       </div>
 
-      <div class="share-card" id="share-card" aria-label="결과 캡처 카드">
+      <div class="share-box">
+        <button type="button" class="btn btn-primary share-main-btn" id="share-btn">결과 카드 공유하기</button>
+        <div class="share-sub">
+          <button type="button" class="mini-btn" id="copy-btn">텍스트만 복사</button>
+          <span class="mini-dot" aria-hidden="true">·</span>
+          <button type="button" class="mini-btn" id="save-img-btn">이미지만 저장</button>
+        </div>
+      </div>
+
+      <div class="share-card" id="share-card" aria-label="결과 요약 카드">
         <div class="share-card-top">
           <span class="share-brand">세상사 한입 · 한니비</span>
           <span class="share-tag">주말 취향 테스트 · 18문항</span>
         </div>
-        <div class="share-code" id="r-code"></div>
-        <p class="share-name" id="share-name"></p>
-        <p class="share-line" id="share-line"></p>
+        <p class="share-summary" id="r-summary"></p>
         <div class="gauge">
           <div class="gauge-row">
             <div class="gauge-top"><span class="gauge-name">에겐 · 테토 지수</span><span class="gauge-pct" id="share-etacle-pct"></span></div>
@@ -339,31 +346,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
             <div class="gauge-track"><div class="gauge-fill" id="share-sens-fill"></div></div>
           </div>
         </div>
-      </div>
-
-      <div class="card">
-        <h2 class="card-label">에겐·테토 지수</h2>
-        <div class="gauge">
-          <div class="gauge-row">
-            <div class="gauge-top"><span class="gauge-name">에겐 (섬세·감성)</span><span class="gauge-pct" id="eggen-pct"></span></div>
-            <div class="gauge-track"><div class="gauge-fill" id="eggen-fill"></div></div>
-          </div>
-          <div class="gauge-row gauge-row--alt">
-            <div class="gauge-top"><span class="gauge-name">테토 (직진·담백)</span><span class="gauge-pct" id="teto-pct"></span></div>
-            <div class="gauge-track"><div class="gauge-fill" id="teto-fill"></div></div>
-          </div>
-        </div>
         <p class="gauge-note" id="etacle-note"></p>
-      </div>
-
-      <div class="card">
-        <h2 class="card-label">예민함 지수</h2>
-        <div class="gauge">
-          <div class="gauge-row">
-            <div class="gauge-top"><span class="gauge-name" id="sens-level">예민함</span><span class="gauge-pct" id="sens-pct"></span></div>
-            <div class="gauge-track"><div class="gauge-fill" id="sens-fill"></div></div>
-          </div>
-        </div>
         <p class="gauge-note" id="sens-note"></p>
       </div>
 
@@ -381,11 +364,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
         </div>
       </div>
 
-      <button type="button" class="btn btn-primary share-img-btn" id="share-img-btn">결과 카드 이미지로 공유하기</button>
-      <div class="share-row">
-        <button type="button" class="btn btn-copy" id="copy-btn">결과 공유 텍스트 복사</button>
-        <button type="button" class="btn btn-light" id="retry-btn">다시 하기</button>
-      </div>
+      <button type="button" class="btn btn-light retry-btn" id="retry-btn">다시 하기</button>
 
       <div class="link-row">
         <a class="big-link" href="../ott/">
@@ -426,23 +405,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     </section>
   </main>
 </div>
-<div class="share-modal" id="share-modal" role="dialog" aria-modal="true" aria-label="결과 카드 이미지 저장" aria-hidden="true">
-  <div class="share-modal-box">
-    <img class="share-modal-img" id="share-modal-img" alt="주말 취향 테스트 결과 카드 이미지">
-    <p class="share-modal-note">이미지를 길게 눌러 저장하거나 아래 버튼을 눌러요!</p>
-    <div class="share-modal-actions">
-      <a class="btn btn-primary" id="share-modal-save" href="#" download="hanibi-quiz-result.png">이미지 저장</a>
-      <button type="button" class="btn btn-light" id="share-modal-close">닫기</button>
-    </div>
-  </div>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
   "use strict";
 
   var HUB_URL = "https://wooppor.github.io/Haninbi/";
+  var HUB_SHARE_URL = HUB_URL + "?utm_source=share";
   var QUIZ_URL = "https://wooppor.github.io/Haninbi/quiz/";
+  var QUIZ_SHARE_URL = QUIZ_URL + "?utm_source=share";
+  var COPY_LABEL = "텍스트만 복사";
 
   var TYPES = {
     CAFE: {
@@ -696,11 +668,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
   var backBtn = document.getElementById("back-btn");
   var retryBtn = document.getElementById("retry-btn");
   var copyBtn = document.getElementById("copy-btn");
-  var shareImgBtn = document.getElementById("share-img-btn");
-  var shareModal = document.getElementById("share-modal");
-  var shareModalImg = document.getElementById("share-modal-img");
-  var shareModalSave = document.getElementById("share-modal-save");
-  var shareModalClose = document.getElementById("share-modal-close");
+  var shareBtn = document.getElementById("share-btn");
+  var saveImgBtn = document.getElementById("save-img-btn");
   var optionsEl = document.getElementById("options");
   var qNow = document.getElementById("q-now");
   var qTag = document.getElementById("q-tag");
@@ -716,21 +685,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
   var rHeadline = document.getElementById("r-headline");
   var rSummary = document.getElementById("r-summary");
   var rNick = document.getElementById("r-nick");
-  var rCode = document.getElementById("r-code");
-  var shareName = document.getElementById("share-name");
-  var shareLine = document.getElementById("share-line");
   var shareEtaclePct = document.getElementById("share-etacle-pct");
   var shareEtacleFill = document.getElementById("share-etacle-fill");
   var shareSensPct = document.getElementById("share-sens-pct");
   var shareSensFill = document.getElementById("share-sens-fill");
-  var eggenPctEl = document.getElementById("eggen-pct");
-  var eggenFill = document.getElementById("eggen-fill");
-  var tetoPctEl = document.getElementById("teto-pct");
-  var tetoFill = document.getElementById("teto-fill");
   var etacleNote = document.getElementById("etacle-note");
-  var sensLevelEl = document.getElementById("sens-level");
-  var sensPctEl = document.getElementById("sens-pct");
-  var sensFill = document.getElementById("sens-fill");
   var sensNote = document.getElementById("sens-note");
   var rTraits = document.getElementById("r-traits");
   var rMatch = document.getElementById("r-match");
@@ -892,11 +851,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     showScreen("result");
   }
 
-  function setBar(fillEl, pctEl, pct){
-    fillEl.style.width = pct + "%";
-    if (pctEl) pctEl.textContent = pct + "%";
-  }
-
   function renderResult(res){
     var r = TYPES[res.best];
     var eLabel = eggenLabel(res.eggenPct);
@@ -908,19 +862,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     rSummary.textContent = r.summary;
     rNick.textContent = nick + " · " + r.code;
 
-    rCode.textContent = r.code + " · " + nick;
-    shareName.textContent = r.emoji + " " + r.name;
-    shareLine.textContent = r.summary;
-
     shareEtaclePct.textContent = "에겐 " + res.eggenPct + "% · 테토 " + (100 - res.eggenPct) + "%";
     shareEtacleFill.style.width = res.eggenPct + "%";
     shareSensPct.textContent = res.sensScore + "점 · " + sLabel;
     shareSensFill.style.width = res.sensScore + "%";
-
-    eggenPctEl.textContent = "에겐 " + res.eggenPct + "%";
-    setBar(eggenFill, null, res.eggenPct);
-    tetoPctEl.textContent = "테토 " + (100 - res.eggenPct) + "%";
-    setBar(tetoFill, null, 100 - res.eggenPct);
 
     if (res.eggenPct >= 60) {
       etacleNote.textContent = "에겐 쪽이에요. 표정·분위기·말투 같은 섬세한 신호를 잘 읽고, 마음이 움직이는 쪽을 먼저 챙겨요.";
@@ -929,10 +874,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     } else {
       etacleNote.textContent = res.eggenPct + " 대 " + (100 - res.eggenPct) + " 반반형이에요. 상황에 따라 감성 모드와 직진 모드를 오가요.";
     }
-
-    sensLevelEl.textContent = "예민함 " + res.sensScore + "점 · " + sLabel;
-    sensPctEl.textContent = res.sensScore + "점";
-    setBar(sensFill, null, res.sensScore);
 
     if (res.sensScore >= 70) {
       sensNote.textContent = "주변 기분·소음·분위기 변화에 빠르게 반응하는 고예민 타입이에요. 쉬는 시간에 혼자 충전하는 게 잘 맞아요.";
@@ -952,7 +893,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     rMatch.textContent = r.match;
     rRival.textContent = r.rival;
     rCaution.textContent = r.caution;
-    copyBtn.textContent = "결과 공유 텍스트 복사";
+    copyBtn.textContent = COPY_LABEL;
   }
 
   function buildShareText(){
@@ -962,8 +903,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     var sLabel = sensLabel(res.sensScore);
     return "나 주말엔 " + r.name + "(" + r.code + ")래. " + r.summary + "\n" +
       "에겐 " + res.eggenPct + "% · 테토 " + (100 - res.eggenPct) + "% (" + eLabel + "), 예민함 " + res.sensScore + "점 (" + sLabel + ")\n" +
-      "18문항 테스트: " + QUIZ_URL + "\n" +
-      "다른 거: " + HUB_URL;
+      "👉 18문항 테스트: " + QUIZ_SHARE_URL + "\n" +
+      "다른 거: " + HUB_SHARE_URL;
   }
 
   function showToast(message){
@@ -998,10 +939,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     var done = function(ok){
       if (ok) {
         copyBtn.textContent = "복사됐어요!";
-        showToast("결과 텍스트를 복사했어요. 친구한테 붙여 넣어 보세요.");
+        showToast("결과 문구와 링크를 복사했어요. 친구한테 붙여 넣어 보세요.");
         if (copyTimer) window.clearTimeout(copyTimer);
         copyTimer = window.setTimeout(function(){
-          copyBtn.textContent = "결과 공유 텍스트 복사";
+          copyBtn.textContent = COPY_LABEL;
         }, 1900);
       } else {
         showToast("복사가 안 됐어요. 한 번 더 눌러 주세요.");
@@ -1213,7 +1154,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     ctx.fillText(wm, W / 2, webY + 34);
     ctx.textBaseline = "alphabetic";
     ctx.font = "800 28px " + F; ctx.fillStyle = INK;
-    ctx.fillText("나도 해보기 → " + HUB_URL.replace("https://", ""), W / 2, webY + 104);
+    ctx.fillText("나도 해보기 → " + QUIZ_URL.replace("https://", ""), W / 2, webY + 104);
 
     return canvas;
   }
@@ -1234,92 +1175,98 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
     }
   }
 
-  function openShareModal(url, filename){
-    shareModalImg.src = url;
-    shareModalSave.href = url;
-    shareModalSave.setAttribute("download", filename);
-    shareModal.classList.add("show");
-    shareModal.setAttribute("aria-hidden", "false");
+  function copyTextToClipboard(text, done){
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){
+        done(true);
+      }).catch(function(){
+        done(fallbackCopy(text));
+      });
+    } else {
+      done(fallbackCopy(text));
+    }
   }
 
-  function closeShareModal(){
-    shareModal.classList.remove("show");
-    shareModal.setAttribute("aria-hidden", "true");
-  }
-
-  function copyHubLink(){
-    try {
-      if (navigator.clipboard && window.isSecureContext){
-        navigator.clipboard.writeText(HUB_URL).catch(function(){});
-        return;
-      }
-    } catch (e) {}
-    fallbackCopy(HUB_URL);
-  }
-
-  function downloadResultImage(blob){
-    var r = TYPES[currentType];
-    var filename = "hanibi-quiz-result-" + r.code + ".png";
-    if (typeof gtag === "function") gtag("event", "quiz_share", { result_type: currentType, share_mode: "image_download" });
+  function downloadBlob(blob, filename){
     var url = null;
     try { url = URL.createObjectURL(blob); } catch (e) { url = null; }
-    if (url){
-      try {
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      } catch (e) {}
-      openShareModal(url, filename);
-      window.setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-    }
-    copyHubLink();
-    showToast("이미지를 저장하고 허브 링크를 복사했어요!");
+    if (!url) return false;
+    try {
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (e) {}
+    window.setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    return true;
   }
 
-  var shareImgBusy = false;
-  function shareResultImage(){
-    if (shareImgBusy || !currentResult) return;
-    shareImgBusy = true;
-    shareImgBtn.disabled = true;
+  function resultFileName(){
+    return "hanibi-quiz-result-" + TYPES[currentType].code + ".png";
+  }
+
+  var shareBusy = false;
+
+  function shareFallback(blob, shareText){
+    if (typeof gtag === "function") gtag("event", "quiz_share", { result_type: currentType, share_mode: "fallback_download_copy" });
+    downloadBlob(blob, resultFileName());
+    copyTextToClipboard(shareText, function(){});
+    showToast("결과 카드 저장 완료! 링크+문구가 복사됐으니 함께 붙여넣어 주세요");
+  }
+
+  /* 결과 카드 이미지 + 요약 문구 + 딥링크를 한 번에 공유 */
+  function shareResultCard(){
+    if (shareBusy || !currentResult) return;
+    shareBusy = true;
+    shareBtn.disabled = true;
     buildResultCardBlob(function(blob){
-      shareImgBusy = false;
-      shareImgBtn.disabled = false;
+      shareBusy = false;
+      shareBtn.disabled = false;
       if (!blob){
         showToast("이미지를 만들지 못했어요. 한 번 더 눌러 주세요.");
         return;
       }
-      var r = TYPES[currentType];
       var file = null;
-      try { file = new File([blob], "hanibi-quiz-result-" + r.code + ".png", { type: "image/png" }); } catch (e) { file = null; }
-      var shareText = "나도 해보기 👇\n" + HUB_URL + "\n\n나 주말엔 " + r.name + "(" + r.code + ")래. " + r.summary;
+      try { file = new File([blob], resultFileName(), { type: "image/png" }); } catch (e) { file = null; }
+      var shareText = buildShareText();
       var canShareFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
       if (canShareFiles){
-        if (typeof gtag === "function") gtag("event", "quiz_share", { result_type: currentType, share_mode: "image_share" });
+        if (typeof gtag === "function") gtag("event", "quiz_share", { result_type: currentType, share_mode: "web_share" });
         try {
-          navigator.share({ files: [file], title: "주말 취향 테스트 결과 · 한니비", text: shareText, url: HUB_URL }).catch(function(err){
+          navigator.share({ files: [file], title: "주말 취향 테스트 결과 · 한니비", text: shareText, url: QUIZ_SHARE_URL }).catch(function(err){
             if (err && err.name === "AbortError") return;
-            downloadResultImage(blob);
+            shareFallback(blob, shareText);
           });
         } catch (e) {
-          downloadResultImage(blob);
+          shareFallback(blob, shareText);
         }
         return;
       }
-      downloadResultImage(blob);
+      shareFallback(blob, shareText);
+    });
+  }
+
+  function saveResultImageOnly(){
+    if (!currentResult) return;
+    buildResultCardBlob(function(blob){
+      if (!blob){
+        showToast("이미지를 만들지 못했어요. 한 번 더 눌러 주세요.");
+        return;
+      }
+      if (typeof gtag === "function") gtag("event", "quiz_share", { result_type: currentType, share_mode: "image_download" });
+      downloadBlob(blob, resultFileName());
+      showToast("결과 카드 이미지를 저장했어요.");
     });
   }
 
   startBtn.addEventListener("click", startQuiz);
   backBtn.addEventListener("click", goBack);
   retryBtn.addEventListener("click", startQuiz);
+  shareBtn.addEventListener("click", shareResultCard);
   copyBtn.addEventListener("click", copyShareText);
-  shareImgBtn.addEventListener("click", shareResultImage);
-  shareModalClose.addEventListener("click", closeShareModal);
-  shareModal.addEventListener("click", function(ev){ if (ev.target === shareModal) closeShareModal(); });
-  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeShareModal(); });
+  saveImgBtn.addEventListener("click", saveResultImageOnly);
 })();
 </script>
 </body>

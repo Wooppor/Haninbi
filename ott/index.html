@@ -9,6 +9,19 @@
 <meta property="og:title" content="OTT·구독료 + 커피 수혈러 계산기">
 <meta property="og:description" content="구독 카드를 톡톡 누르고 커피 잔 수를 맞춰 보세요. 월 지출이 바로 나와요.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://wooppor.github.io/Haninbi/ott/">
+<meta property="og:site_name" content="세상사 한입 · 한니비">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://wooppor.github.io/Haninbi/assets/og-ott.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OTT·구독료 + 커피 수혈러 계산기 — 나… 한 달에 얼마나 쓰고 있지?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OTT·구독료 + 커피 수혈러 계산기">
+<meta name="twitter:description" content="구독 카드를 톡톡 누르고 커피 잔 수를 맞춰 보세요. 월 지출이 바로 나와요.">
+<meta name="twitter:image" content="https://wooppor.github.io/Haninbi/assets/og-ott.png">
+<link rel="canonical" href="https://wooppor.github.io/Haninbi/ott/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FN8F9675YV"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -55,7 +68,7 @@ body{
 a{color:inherit;-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 14px;gap:8px}
-.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 6px;margin:-7px -6px;text-decoration:none;font-size:13px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
 .brand svg{display:block;width:30px;height:30px;flex:0 0 auto}
 .top-note{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
 .hl{background:linear-gradient(transparent 58%, var(--yellow) 58%);padding:0 2px}
@@ -77,59 +90,63 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .tab.is-on{background:var(--yellow)}
 .tab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .tab:not(.is-on){color:var(--muted)}
-/* ---- 합산 요약 ---- */
+/* ---- 합산 요약 (스티키 · 슬림) ---- */
 .summary{
   position:sticky;
   top:8px;
   z-index:20;
   margin:0 0 14px;
-  padding:14px 15px 13px;
+  padding:8px 12px 8px 14px;
   border:3px solid var(--ink);
-  border-radius:20px;
+  border-radius:18px;
   background:var(--yellow);
   box-shadow:var(--shadow);
 }
-.sum-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.sum-label{font-size:12.5px;font-weight:800}
-.sum-total{font-size:30px;line-height:1.15;font-weight:900;letter-spacing:-1px}
-.sum-year{margin:2px 0 0;font-size:13px;font-weight:800}
-.sum-break{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;font-size:12px;font-weight:900}
+.sum-main{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sum-fig{min-width:0}
+.sum-label{display:block;font-size:11.5px;line-height:1.25;font-weight:800}
+.sum-total{font-size:25px;line-height:1.12;font-weight:900;letter-spacing:-.8px;white-space:nowrap}
+.sum-year{margin:1px 0 0;font-size:11.5px;line-height:1.3;font-weight:800;white-space:nowrap}
+.sum-acts{flex:0 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:2px}
+.sum-share-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 11px;
+  border:2.5px solid var(--ink);border-radius:12px;background:var(--white);
+  font-family:inherit;font-size:12.5px;font-weight:900;line-height:1.15;color:var(--ink);
+  box-shadow:2px 2px 0 var(--ink);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+}
+.sum-share-btn:active{transform:translate(2px,2px);box-shadow:none}
+.sum-more-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:2px 4px;
+  border:0;background:transparent;font-family:inherit;font-size:12px;font-weight:800;color:var(--ink);
+  text-decoration:underline;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.sum-detail{margin-top:9px;padding-top:9px;border-top:2px dashed var(--ink)}
+.sum-detail[hidden]{display:none}
+.sum-break{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:900}
 .sum-break span{padding:4px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--white)}
+.sum-count{display:block;margin:7px 0 0;font-size:12px;font-weight:800;color:var(--ink)}
 .sum-conv{
-  margin-top:8px;
+  margin-top:7px;
   display:flex;
   flex-wrap:wrap;
   gap:6px;
-  font-size:12.5px;
+  font-size:12px;
   font-weight:800;
 }
+.sum-conv[hidden]{display:none}
 .sum-conv span{
   padding:4px 9px;
   border:2px solid var(--ink);
   border-radius:999px;
   background:var(--white);
 }
-.sum-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-.sum-count{font-size:12px;font-weight:800;color:var(--ink)}
-.copy-btn{
-  flex:0 0 auto;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:44px;
-  padding:8px 13px;
-  border:2.5px solid var(--ink);
-  border-radius:12px;
-  background:var(--white);
-  font-family:inherit;
-  font-size:13px;
-  font-weight:900;
-  color:var(--ink);
-  box-shadow:2px 2px 0 var(--ink);
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
+.sum-sub-acts{display:flex;align-items:center;gap:4px;margin-top:4px}
+.mini-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;
+  border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:800;
+  text-decoration:underline;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
-.copy-btn:active{transform:translate(2px,2px);box-shadow:none}
+.mini-dot{font-weight:900}
 .panel[hidden]{display:none}
 .list-title{margin:16px 2px 9px;font-size:15px;font-weight:900;letter-spacing:-.2px}
 .list-note{margin:-3px 2px 10px;font-size:12px;line-height:1.5;color:var(--muted);font-weight:600}
@@ -279,6 +296,26 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   -webkit-tap-highlight-color:transparent;
 }
 .reset-btn:active{transform:translate(2px,2px);box-shadow:none}
+.coffee-toggle{
+  display:flex;align-items:center;gap:11px;width:100%;min-height:56px;padding:10px 12px;margin:0 0 13px;
+  border:2.5px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink);
+  font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.coffee-toggle.is-on{background:var(--soft-yellow);box-shadow:2px 2px 0 var(--ink)}
+.coffee-toggle-track{
+  flex:0 0 auto;position:relative;width:48px;height:28px;border:2.5px solid var(--ink);border-radius:999px;background:var(--white);
+}
+.coffee-toggle-knob{
+  position:absolute;top:2px;left:2px;width:13px;height:13px;border:2.5px solid var(--ink);border-radius:50%;background:var(--ink);
+  transition:left .16s ease;
+}
+.coffee-toggle.is-on .coffee-toggle-track{background:var(--yellow)}
+.coffee-toggle.is-on .coffee-toggle-knob{left:23px}
+.coffee-toggle-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.coffee-toggle-text strong{font-size:14px;font-weight:900}
+.coffee-toggle-text small{font-size:11.5px;font-weight:700;line-height:1.4;color:var(--muted)}
+.coffee-toggle.is-on .coffee-toggle-text small{color:var(--ink)}
+.coffee-result.is-off{background:var(--paper)}
 .coffee-result{margin-top:13px;padding:15px 15px 13px;border:3px solid var(--ink);border-radius:20px;background:var(--yellow);box-shadow:var(--shadow)}
 .result-big small{display:block;font-size:12.5px;font-weight:800}
 .result-big strong{display:block;font-size:30px;line-height:1.2;font-weight:900;letter-spacing:-1px}
@@ -332,7 +369,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 @media (max-width:359px){
   .hero h1{font-size:27px}
-  .sum-total{font-size:26px}
+  .sum-total{font-size:22px}
+  .sum-share-btn{font-size:12px;padding:6px 8px}
   .amount-input{width:96px}
   .result-big strong{font-size:26px}
   .stat strong{font-size:15px}
@@ -368,27 +406,36 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     </section>
 
     <div class="tabs" role="tablist" aria-label="계산기 선택">
-      <button type="button" class="tab is-on" id="tab-ott" role="tab" aria-selected="true" aria-controls="panel-ott">🍿 OTT·구독</button>
-      <button type="button" class="tab" id="tab-coffee" role="tab" aria-selected="false" aria-controls="panel-coffee">☕ 커피 수혈러</button>
+      <button type="button" class="tab is-on" id="tab-ott" role="tab" aria-selected="true" aria-controls="panel-ott" tabindex="0">🍿 OTT·구독</button>
+      <button type="button" class="tab" id="tab-coffee" role="tab" aria-selected="false" aria-controls="panel-coffee" tabindex="-1">☕ 커피 수혈러</button>
     </div>
 
     <section class="summary" id="summary" aria-live="polite" aria-label="전체 합산 월 지출">
-      <div class="sum-top">
-        <span class="sum-label">전체 합산 월 지출</span>
-        <span class="sum-total" id="total-month">0원</span>
+      <div class="sum-main">
+        <div class="sum-fig">
+          <span class="sum-label">전체 합산 월 지출</span>
+          <div class="sum-total" id="total-month">0원</div>
+          <p class="sum-year" id="total-year">1년이면 0원</p>
+        </div>
+        <div class="sum-acts">
+          <button type="button" class="sum-share-btn" id="share-btn">결과 카드 공유하기</button>
+          <button type="button" class="sum-more-btn" id="sum-more-btn" aria-expanded="false" aria-controls="sum-detail">내역 보기 ▾</button>
+        </div>
       </div>
-      <p class="sum-year" id="total-year">1년이면 0원</p>
-      <div class="sum-break">
-        <span id="sum-ott">OTT 0원</span>
-        <span id="sum-coffee">커피 0원</span>
-      </div>
-      <div class="sum-conv">
-        <span id="conv-chicken">🍗 치킨 0.0마리</span>
-        <span id="conv-coffee">☕ 커피 0잔</span>
-      </div>
-      <div class="sum-bottom">
-        <span class="sum-count" id="sum-count">고른 구독 0개 · 커피 월 0잔</span>
-        <button type="button" class="copy-btn" id="copy-btn">결과 복사</button>
+      <div class="sum-detail" id="sum-detail" hidden>
+        <div class="sum-break">
+          <span id="sum-ott">OTT 0원</span>
+          <span id="sum-coffee">커피 0원</span>
+        </div>
+        <p class="sum-count" id="sum-count">고른 구독 0개 · 커피 월 0잔</p>
+        <div class="sum-conv" id="sum-conv" hidden>
+          <span id="conv-chicken">🍗 치킨 환산 0.0마리</span>
+        </div>
+        <div class="sum-sub-acts">
+          <button type="button" class="mini-btn" id="copy-btn">텍스트만 복사</button>
+          <span class="mini-dot" aria-hidden="true">·</span>
+          <button type="button" class="mini-btn" id="save-img-btn">이미지만 저장</button>
+        </div>
       </div>
     </section>
 
@@ -398,13 +445,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
       <p class="note">
         요금은 2026년 12월 23일 국내 공식 요금 안내와 비교 자료를 대조해 확인한 월간 결제 정가예요. 앱 인앱 결제·통신사 결합·카드 할인에 따라 실제 결제액이 다를 수 있으니 카드 명세서 금액으로 고쳐 보세요.
-        환산은 치킨 25,000원, 커피 4,500원 기준이에요.
+        환산은 치킨 25,000원 기준이에요.
       </p>
     </section>
 
     <section class="panel" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee" hidden>
       <h2 class="list-title">☕ 커피 수혈러 계산기</h2>
       <div class="coffee-card">
+        <button type="button" class="coffee-toggle" id="coffee-toggle" role="switch" aria-checked="false">
+          <span class="coffee-toggle-track" aria-hidden="true"><span class="coffee-toggle-knob"></span></span>
+          <span class="coffee-toggle-text"><strong>커피 지출 합산하기</strong><small>켜면 아래 잔 수·금액으로 계산한 커피 지출이 위 전체 합산 월 지출에 더해져요</small></span>
+        </button>
         <div class="mode-row" role="group" aria-label="커피 비용 계산 방식">
           <button type="button" class="mode-btn is-on" id="coffee-mode-auto" aria-pressed="true">잔 수로 자동 계산</button>
           <button type="button" class="mode-btn" id="coffee-mode-direct" aria-pressed="false">월 총액 직접 입력</button>
@@ -462,9 +513,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         </div>
       </div>
 
-      <div class="coffee-result" aria-live="polite">
+      <div class="coffee-result is-off" id="coffee-result" aria-live="polite">
         <div class="result-big">
-          <small>월 예상 비용</small>
+          <small id="coffee-cost-label">월 예상 비용 · 아직 합산 전</small>
           <strong id="coffee-month-cost">0원</strong>
         </div>
         <div class="result-grid">
@@ -588,8 +639,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   "use strict";
 
   var OTT_URL = "https://wooppor.github.io/Haninbi/ott/";
+  var OTT_SHARE_URL = OTT_URL + "?utm_source=share";
   var CHICKEN = 25000;
-  var COFFEE = 4500;
+  var COPY_LABEL = "텍스트만 복사";
 
   var RATE_DATE = "2026년 12월 확인";
 
@@ -614,9 +666,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   var sumOttEl = document.getElementById("sum-ott");
   var sumCoffeeEl = document.getElementById("sum-coffee");
   var convChickenEl = document.getElementById("conv-chicken");
-  var convCoffeeEl = document.getElementById("conv-coffee");
+  var sumConv = document.getElementById("sum-conv");
   var sumCountEl = document.getElementById("sum-count");
   var copyBtn = document.getElementById("copy-btn");
+  var shareBtn = document.getElementById("share-btn");
+  var saveImgBtn = document.getElementById("save-img-btn");
+  var sumMoreBtn = document.getElementById("sum-more-btn");
+  var sumDetail = document.getElementById("sum-detail");
+  var coffeeToggle = document.getElementById("coffee-toggle");
+  var coffeeResult = document.getElementById("coffee-result");
+  var coffeeCostLabel = document.getElementById("coffee-cost-label");
   var toast = document.getElementById("toast");
 
   var tabOtt = document.getElementById("tab-ott");
@@ -645,7 +704,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   var tasteCards = document.querySelectorAll(".taste-card");
 
   var state = {};
-  var coffee = { perDay: 2, days: 5, price: 4700, mode: "auto", direct: 0, directTouched: false };
+  var coffee = { on: false, perDay: 2, days: 5, price: 4700, mode: "auto", direct: 0, directTouched: false };
   var toastTimer = null;
 
   function formatWon(n){
@@ -866,7 +925,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     coffeeMonthCups.textContent = cupsText(c.cups);
     coffeeYearCost.textContent = formatWon(c.yearCost);
 
-    if (coffee.mode === "direct") {
+    coffeeToggle.classList.toggle("is-on", coffee.on);
+    coffeeToggle.setAttribute("aria-checked", coffee.on ? "true" : "false");
+    coffeeResult.classList.toggle("is-off", !coffee.on);
+    coffeeCostLabel.textContent = coffee.on ? "월 예상 비용" : "월 예상 비용 · 아직 합산 전";
+
+    if (!coffee.on) {
+      coffeeNote.textContent = "아직 전체 합산에 넣지 않았어요. ‘커피 지출 합산하기’를 켜거나 잔 수·금액을 바꾸면 위 전체 합산 월 지출에 더해져요.";
+    } else if (coffee.mode === "direct") {
       coffeeNote.textContent = "월 커피 총액 " + formatWon(c.monthCost) + "을 직접 넣었어요. 한 잔 " + formatWon(coffee.price) + " 기준이면 한 달 " + cupsText(c.cups) + "이에요. 자동 계산으로 되돌리면 잔 수와 날짜로 다시 계산해요.";
     } else if (coffee.perDay === 0) {
       coffeeNote.textContent = "하루 잔 수가 0잔이라 커피 지출이 0원이에요. 잔 수를 올리면 월·연 비용이 바로 계산돼요.";
@@ -888,21 +954,33 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   function updateAll(){
     var ott = ottTotals();
     var c = coffeeCalc();
-    var total = ott.month + c.monthCost;
-    var totalYear = ott.month * 12 + c.yearCost;
+    var coffeeMonth = coffee.on ? c.monthCost : 0;
+    var coffeeYear = coffee.on ? c.yearCost : 0;
+    var total = ott.month + coffeeMonth;
+    var totalYear = ott.month * 12 + coffeeYear;
 
     totalMonthEl.textContent = formatWon(total);
     totalYearEl.textContent = "1년이면 " + formatWon(totalYear);
     sumOttEl.textContent = "OTT " + formatWon(ott.month);
-    sumCoffeeEl.textContent = "커피 " + formatWon(c.monthCost);
-    convChickenEl.textContent = "🍗 치킨 " + (total / CHICKEN).toFixed(1) + "마리";
-    convCoffeeEl.textContent = "☕ 커피 " + Math.round(total / COFFEE) + "잔";
-    sumCountEl.textContent = "고른 구독 " + ott.count + "개 · 커피 월 " + coffeeCountText(c);
+    sumCoffeeEl.textContent = "커피 " + formatWon(coffeeMonth);
+    convChickenEl.textContent = "🍗 치킨 환산 " + (total / CHICKEN).toFixed(1) + "마리";
+    sumConv.hidden = total <= 0;
+    sumCountEl.textContent = "고른 구독 " + ott.count + "개 · 커피 월 " + (coffee.on ? coffeeCountText(c) : "0잔");
+  }
+
+  function setCoffeeOn(on){
+    var next = !!on;
+    if (coffee.on === next) return;
+    coffee.on = next;
+    if (typeof gtag === "function") gtag("event", "coffee_toggle", { action: next ? "on" : "off" });
+    syncCoffeeUI();
+    updateAll();
   }
 
   function setPriceFromChip(price){
     coffee.price = price;
     priceInput.value = String(price);
+    setCoffeeOn(true);
     syncCoffeeUI();
     updateAll();
   }
@@ -933,16 +1011,238 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     setCoffeeMode("auto");
   }
 
-  /* ---------- 탭 전환 ---------- */
+  /* ---------- 탭 전환 (좌우 화살표 키 이동) ---------- */
 
-  function switchTab(name){
+  function switchTab(name, focus){
     var isOtt = name === "ott";
     tabOtt.classList.toggle("is-on", isOtt);
     tabCoffee.classList.toggle("is-on", !isOtt);
     tabOtt.setAttribute("aria-selected", isOtt ? "true" : "false");
     tabCoffee.setAttribute("aria-selected", isOtt ? "false" : "true");
+    tabOtt.tabIndex = isOtt ? 0 : -1;
+    tabCoffee.tabIndex = isOtt ? -1 : 0;
     panelOtt.hidden = !isOtt;
     panelCoffee.hidden = isOtt;
+    if (focus) (isOtt ? tabOtt : tabCoffee).focus();
+  }
+
+  function onTabKey(ev){
+    var key = ev.key;
+    if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "Home" && key !== "End") return;
+    ev.preventDefault();
+    var isOtt = ev.currentTarget === tabOtt;
+    var next;
+    if (key === "Home") next = "ott";
+    else if (key === "End") next = "coffee";
+    else next = isOtt ? "coffee" : "ott";
+    if (typeof gtag === "function") gtag("event", "calculator_tab", { tab: next, via: "keyboard" });
+    switchTab(next, true);
+  }
+
+  /* ---------- 결과 카드 이미지(Canvas 2D · 1080×1350) + 통합 공유 ---------- */
+
+  var CARD_W = 1080;
+  var CARD_H = 1350;
+  var CARD_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif';
+
+  function roundRectPath(ctx, x, y, w, h, r){
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth){
+    var lines = [];
+    var src = String(text || "");
+    var cur = "";
+    for (var i = 0; i < src.length; i++){
+      var ch = src.charAt(i);
+      if (ch === "\n"){ lines.push(cur); cur = ""; continue; }
+      var test = cur + ch;
+      if (ctx.measureText(test).width > maxWidth && cur){
+        lines.push(cur);
+        cur = ch === " " ? "" : ch;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function fitCanvasText(ctx, text, maxWidth){
+    var t = String(text || "");
+    if (ctx.measureText(t).width <= maxWidth) return t;
+    while (t.length > 1 && ctx.measureText(t + "…").width > maxWidth) t = t.slice(0, -1);
+    return t + "…";
+  }
+
+  function selectedServiceNames(){
+    var out = [];
+    for (var i = 0; i < SERVICES.length; i++) {
+      var st = state[SERVICES[i].id];
+      if (st && st.on) out.push(SERVICES[i].name);
+    }
+    return out;
+  }
+
+  function drawResultCard(){
+    var ott = ottTotals();
+    var c = coffeeCalc();
+    var coffeeMonth = coffee.on ? c.monthCost : 0;
+    var coffeeYear = coffee.on ? c.yearCost : 0;
+    var total = ott.month + coffeeMonth;
+    var totalYear = ott.month * 12 + coffeeYear;
+    var W = CARD_W, H = CARD_H;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var INK = "#1F1D1A", CREAM = "#FDFAF2", PAPER = "#FFFDF7", WHITE = "#FFFFFF";
+    var YELLOW = "#FFDD5C", SOFT = "#FFF4C7", MUTED = "#6E6558";
+    var F = CARD_FONT;
+
+    // 크림 배경 + 도트
+    ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(31,29,26,.07)";
+    for (var gy = 22; gy < H; gy += 44){
+      for (var gx = 22; gx < W; gx += 44){
+        ctx.beginPath(); ctx.arc(gx, gy, 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // 흰 카드 + 굵은 잉크 테두리 + 오프셋 그림자
+    var cx = 54, cy = 54, cw = W - 108, ch = H - 108;
+    ctx.fillStyle = INK; roundRectPath(ctx, cx + 16, cy + 16, cw, ch, 56); ctx.fill();
+    ctx.fillStyle = WHITE; roundRectPath(ctx, cx, cy, cw, ch, 56); ctx.fill();
+    ctx.lineWidth = 12; ctx.strokeStyle = INK; roundRectPath(ctx, cx, cy, cw, ch, 56); ctx.stroke();
+
+    var X = 120, RIGHT = W - 120, CW = RIGHT - X;
+
+    // 상단 노란 띠
+    ctx.save();
+    roundRectPath(ctx, cx + 12, cy + 12, cw - 24, 120, 44); ctx.clip();
+    ctx.fillStyle = YELLOW; ctx.fillRect(cx + 12, cy + 12, cw - 24, 120);
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(cx + 14, cy + 132); ctx.lineTo(cx + cw - 14, cy + 132);
+    ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+
+    // 미니 로고 + 라벨 + 월 지출
+    ctx.beginPath(); ctx.arc(X + 26, 126, 24, 0, Math.PI * 2);
+    ctx.fillStyle = WHITE; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.beginPath(); ctx.arc(X + 18, 122, 3.5, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill();
+    ctx.beginPath(); ctx.arc(X + 34, 122, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "900 36px " + F; ctx.fillStyle = INK; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("한니비 · 구독·커피 계산기", X + 66, 128);
+    ctx.font = "900 28px " + F;
+    var tagW = ctx.measureText("월 지출").width + 44;
+    var tagX = RIGHT - tagW;
+    ctx.fillStyle = WHITE; roundRectPath(ctx, tagX, 100, tagW, 52, 26); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = INK; roundRectPath(ctx, tagX, 100, tagW, 52, 26); ctx.stroke();
+    ctx.fillStyle = INK; ctx.textAlign = "center";
+    ctx.fillText("월 지출", tagX + tagW / 2, 128);
+
+    // pill
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.font = "900 30px " + F;
+    var pillText = "전체 합산 월 지출";
+    var pillW = ctx.measureText(pillText).width + 48;
+    ctx.fillStyle = SOFT; roundRectPath(ctx, X, 214, pillW, 54, 27); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = INK; roundRectPath(ctx, X, 214, pillW, 54, 27); ctx.stroke();
+    ctx.fillStyle = INK; ctx.fillText(pillText, X + 24, 243);
+
+    // 월 총액 · 연 지출
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.font = "900 118px " + F; ctx.fillStyle = INK;
+    ctx.fillText(fitCanvasText(ctx, formatWon(total), CW), X, 406);
+    ctx.font = "800 46px " + F; ctx.fillStyle = MUTED;
+    ctx.fillText(fitCanvasText(ctx, "1년이면 " + formatWon(totalYear), CW), X, 480);
+
+    // 내역 박스
+    var boxX = X, boxW = CW, boxY = 546, boxH = 330;
+    ctx.fillStyle = PAPER; roundRectPath(ctx, boxX, boxY, boxW, boxH, 34); ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = INK; roundRectPath(ctx, boxX, boxY, boxW, boxH, 34); ctx.stroke();
+    var ix = boxX + 40, iRight = boxX + boxW - 40;
+
+    ctx.textBaseline = "middle"; ctx.fillStyle = INK; ctx.textAlign = "left";
+    ctx.font = "900 38px " + F; ctx.fillText("OTT·구독", ix, boxY + 78);
+    ctx.textAlign = "right";
+    ctx.font = "900 52px " + F; ctx.fillText(fitCanvasText(ctx, formatWon(ott.month), boxW - 80), iRight, boxY + 74);
+    ctx.font = "700 28px " + F; ctx.fillStyle = MUTED;
+    ctx.fillText("고른 구독 " + ott.count + "개", iRight, boxY + 126);
+
+    ctx.beginPath(); ctx.setLineDash([10, 10]);
+    ctx.moveTo(ix, boxY + 165); ctx.lineTo(iRight, boxY + 165);
+    ctx.lineWidth = 3; ctx.strokeStyle = "#D9D2C6"; ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.textAlign = "left"; ctx.fillStyle = INK;
+    ctx.font = "900 38px " + F; ctx.fillText("커피 수혈러", ix, boxY + 236);
+    ctx.textAlign = "right";
+    if (coffee.on) {
+      ctx.font = "900 52px " + F; ctx.fillStyle = INK;
+      ctx.fillText(fitCanvasText(ctx, formatWon(coffeeMonth), boxW - 80), iRight, boxY + 232);
+      ctx.font = "700 28px " + F; ctx.fillStyle = MUTED;
+      ctx.fillText("월 " + cupsText(c.cups), iRight, boxY + 284);
+    } else {
+      ctx.font = "900 44px " + F; ctx.fillStyle = MUTED;
+      ctx.fillText("합산 안 함", iRight, boxY + 234);
+      ctx.font = "700 28px " + F; ctx.fillStyle = MUTED;
+      ctx.fillText("커피 탭에서 켜면 더해져요", iRight, boxY + 284);
+    }
+
+    // 치킨 환산
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "900 32px " + F;
+    var convText = "치킨 환산 " + (total / CHICKEN).toFixed(1) + "마리 · 25,000원 기준";
+    var convW = ctx.measureText(convText).width + 60;
+    var convY = boxY + boxH + 34;
+    ctx.fillStyle = SOFT; roundRectPath(ctx, X, convY, convW, 60, 30); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = INK; roundRectPath(ctx, X, convY, convW, 60, 30); ctx.stroke();
+    ctx.fillStyle = INK; ctx.fillText(convText, X + convW / 2, convY + 32);
+
+    // 고른 구독
+    var names = selectedServiceNames();
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.font = "700 28px " + F; ctx.fillStyle = MUTED;
+    ctx.fillText(fitCanvasText(ctx, names.length ? "OTT: " + names.join(" · ") : "아직 고른 구독이 없어요", CW), X, convY + 104);
+
+    // 하단 워터마크
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var webY = convY + 150;
+    ctx.font = "900 34px " + F;
+    var wm = "wooppor.github.io/Haninbi/ott/";
+    var wmW = ctx.measureText(wm).width + 64;
+    var wmX = (W - wmW) / 2;
+    ctx.fillStyle = SOFT; roundRectPath(ctx, wmX, webY, wmW, 64, 32); ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = INK; roundRectPath(ctx, wmX, webY, wmW, 64, 32); ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.fillText(wm, W / 2, webY + 34);
+    ctx.textBaseline = "alphabetic";
+    ctx.font = "800 28px " + F; ctx.fillStyle = INK;
+    ctx.fillText("나도 계산해 보기 → " + OTT_URL.replace("https://", ""), W / 2, webY + 104);
+
+    return canvas;
+  }
+
+  function buildResultCardBlob(callback){
+    var canvas = drawResultCard();
+    if (!canvas){ callback(null); return; }
+    if (canvas.toBlob){
+      canvas.toBlob(function(blob){ callback(blob); }, "image/png");
+    } else {
+      try {
+        var data = canvas.toDataURL("image/png");
+        var bin = atob(data.split(",")[1]);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        callback(new Blob([arr], { type: "image/png" }));
+      } catch (e) { callback(null); }
+    }
   }
 
   /* ---------- 공유 텍스트 ---------- */
@@ -950,15 +1250,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   function buildShareText(){
     var ott = ottTotals();
     var c = coffeeCalc();
-    var total = ott.month + c.monthCost;
-    var totalYear = ott.month * 12 + c.yearCost;
-    var coffeeLine = coffee.mode === "direct"
-      ? "커피는 한 달 " + formatWon(c.monthCost) + " 직접 입력."
-      : "커피는 하루 " + coffee.perDay + "잔, 주 " + coffee.days + "일, 한 잔 " + formatWon(coffee.price) + ".";
-    return "내 구독·커피 지출은 한 달 " + formatWon(total) + "! (OTT " + formatWon(ott.month) + " + 커피 " + formatWon(c.monthCost) + ")\n" +
-      "1년이면 " + formatWon(totalYear) + "이래.\n" +
-      coffeeLine + "\n" +
-      "너는 얼마 나와?\n" + OTT_URL;
+    var coffeeMonth = coffee.on ? c.monthCost : 0;
+    var coffeeYear = coffee.on ? c.yearCost : 0;
+    var total = ott.month + coffeeMonth;
+    var totalYear = ott.month * 12 + coffeeYear;
+    var lines = [];
+    lines.push("내 구독·커피 지출은 한 달 " + formatWon(total) + "! (OTT " + formatWon(ott.month) + " + 커피 " + formatWon(coffeeMonth) + ")");
+    lines.push("1년이면 " + formatWon(totalYear) + "이래.");
+    var names = selectedServiceNames();
+    if (names.length) lines.push("OTT: " + names.join(", "));
+    if (coffee.on) {
+      lines.push(coffee.mode === "direct"
+        ? "커피는 한 달 " + formatWon(c.monthCost) + " 직접 입력."
+        : "커피는 하루 " + coffee.perDay + "잔, 주 " + coffee.days + "일, 한 잔 " + formatWon(coffee.price) + ".");
+    } else {
+      lines.push("커피 지출은 아직 합산 전이야.");
+    }
+    lines.push("너는 얼마 나와?");
+    lines.push(OTT_SHARE_URL);
+    return lines.join("\n");
   }
 
   function showToast(message){
@@ -987,20 +1297,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     return ok;
   }
 
-  function copyResult(){
-    if (typeof gtag === "function") gtag("event", "calc_share");
-    var text = buildShareText();
-    var done = function(ok){
-      if (ok) {
-        copyBtn.textContent = "복사됐어요!";
-        showToast("구독·커피 지출 결과를 복사했어요. 친구한테 붙여 넣어 보세요.");
-        window.setTimeout(function(){
-          copyBtn.textContent = "결과 복사";
-        }, 1900);
-      } else {
-        showToast("복사가 안 됐어요. 한 번 더 눌러 주세요.");
-      }
-    };
+  function copyTextToClipboard(text, done){
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(fallbackCopy(text)); });
     } else {
@@ -1008,15 +1305,112 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     }
   }
 
+  function downloadBlob(blob, filename){
+    var url = null;
+    try { url = URL.createObjectURL(blob); } catch (e) { url = null; }
+    if (!url) return false;
+    try {
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (e) {}
+    window.setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    return true;
+  }
+
+  var RESULT_FILENAME = "hanibi-ott-result.png";
+  var shareBusy = false;
+
+  function shareFallback(blob, shareText){
+    if (typeof gtag === "function") gtag("event", "calc_share", { share_mode: "fallback_download_copy" });
+    downloadBlob(blob, RESULT_FILENAME);
+    copyTextToClipboard(shareText, function(){});
+    showToast("결과 카드 저장 완료! 링크+문구가 복사됐으니 함께 붙여넣어 주세요");
+  }
+
+  function shareResultCard(){
+    if (shareBusy) return;
+    shareBusy = true;
+    shareBtn.disabled = true;
+    buildResultCardBlob(function(blob){
+      shareBusy = false;
+      shareBtn.disabled = false;
+      if (!blob){
+        showToast("이미지를 만들지 못했어요. 한 번 더 눌러 주세요.");
+        return;
+      }
+      var file = null;
+      try { file = new File([blob], RESULT_FILENAME, { type: "image/png" }); } catch (e) { file = null; }
+      var shareText = buildShareText();
+      var canShareFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+      if (canShareFiles){
+        if (typeof gtag === "function") gtag("event", "calc_share", { share_mode: "web_share" });
+        try {
+          navigator.share({ files: [file], title: "구독·커피 지출 결과 · 한니비", text: shareText, url: OTT_SHARE_URL }).catch(function(err){
+            if (err && err.name === "AbortError") return;
+            shareFallback(blob, shareText);
+          });
+        } catch (e) {
+          shareFallback(blob, shareText);
+        }
+        return;
+      }
+      shareFallback(blob, shareText);
+    });
+  }
+
+  function saveImageOnly(){
+    buildResultCardBlob(function(blob){
+      if (!blob){
+        showToast("이미지를 만들지 못했어요. 한 번 더 눌러 주세요.");
+        return;
+      }
+      if (typeof gtag === "function") gtag("event", "calc_share", { share_mode: "image_download" });
+      downloadBlob(blob, RESULT_FILENAME);
+      showToast("결과 카드 이미지를 저장했어요.");
+    });
+  }
+
+  function copyShareText(){
+    if (typeof gtag === "function") gtag("event", "calc_share", { share_mode: "text_copy" });
+    var text = buildShareText();
+    var done = function(ok){
+      if (ok) {
+        copyBtn.textContent = "복사됐어요!";
+        showToast("결과 문구와 링크를 복사했어요. 친구한테 붙여 넣어 보세요.");
+        window.setTimeout(function(){
+          copyBtn.textContent = COPY_LABEL;
+        }, 1900);
+      } else {
+        showToast("복사가 안 됐어요. 한 번 더 눌러 주세요.");
+      }
+    };
+    copyTextToClipboard(text, done);
+  }
+
   tabOtt.addEventListener("click", function(){ switchTab("ott"); });
   tabCoffee.addEventListener("click", function(){ switchTab("coffee"); });
+  tabOtt.addEventListener("keydown", onTabKey);
+  tabCoffee.addEventListener("keydown", onTabKey);
+  sumMoreBtn.addEventListener("click", function(){
+    var open = sumMoreBtn.getAttribute("aria-expanded") === "true";
+    sumMoreBtn.setAttribute("aria-expanded", open ? "false" : "true");
+    sumDetail.hidden = open;
+    sumMoreBtn.textContent = open ? "내역 보기 ▾" : "내역 접기 ▴";
+  });
+  coffeeToggle.addEventListener("click", function(){ setCoffeeOn(!coffee.on); });
   cupsInput.addEventListener("input", function(){
     coffee.perDay = parseInt(cupsInput.value, 10) || 0;
+    setCoffeeOn(true);
     syncCoffeeUI();
     updateAll();
   });
   daysInput.addEventListener("input", function(){
     coffee.days = Math.max(1, Math.min(7, parseInt(daysInput.value, 10) || 1));
+    setCoffeeOn(true);
     syncCoffeeUI();
     updateAll();
   });
@@ -1028,6 +1422,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   priceInput.addEventListener("input", function(){
     var v = parseInt(priceInput.value, 10);
     coffee.price = (!isNaN(v) && v >= 0) ? Math.min(v, 100000) : 0;
+    setCoffeeOn(true);
     syncCoffeeUI();
     updateAll();
   });
@@ -1037,11 +1432,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     var v = parseInt(directInput.value, 10);
     coffee.direct = (!isNaN(v) && v >= 0) ? Math.min(v, 10000000) : 0;
     coffee.directTouched = true;
+    setCoffeeOn(true);
     syncCoffeeUI();
     updateAll();
   });
   directResetBtn.addEventListener("click", resetDirect);
-  copyBtn.addEventListener("click", copyResult);
+  shareBtn.addEventListener("click", shareResultCard);
+  copyBtn.addEventListener("click", copyShareText);
+  saveImgBtn.addEventListener("click", saveImageOnly);
 
   build();
   syncCoffeeUI();
