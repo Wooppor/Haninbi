@@ -335,7 +335,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     </section>
 
     <a class="btn-home" href="../">한니비 허브로 돌아가기</a>
-    <p class="tiny">2026년 12월 27일 기준 · 국세청 2026년 귀속 연말정산 안내와 조세특례제한법·소득세법을 바탕으로 정리했어요.<br>체크한 내용은 이 브라우저에만 저장되고 서버로 보내지 않아요.<br>방문·클릭 통계는 Google 애널리틱스로 익명 집계해요.</p>
+    <p class="tiny">2026년 12월 27일 기준 · 국세청 2026년 귀속 연말정산 안내와 조세특례제한법·소득세법을 바탕으로 정리했어요.<br>체크 항목과 선택 상태는 이 브라우저에만 저장하며, 방문과 일반 링크 클릭 통계는 GA4로 집계해요.</p>
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -398,13 +398,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       state[key] = inp.checked;
       writeStore();
       syncUI();
-      track("yearend_check", {
-        item: key,
-        item_name: inp.getAttribute("data-name") || key,
-        checked: inp.checked ? "true" : "false",
-        done: countDone(),
-        total: TOTAL
-      });
     });
   });
   syncUI();
@@ -459,11 +452,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   var copyBtn = document.getElementById("copy-btn");
   copyBtn.addEventListener("click", function(){
     var text = buildShareText();
-    var done = countDone();
     function doneCopy(ok){
       if (ok) showToast("복사했어요. 카톡이나 메모에 붙여넣어 보세요.");
       else showToast("복사가 안 됐어요. 한 번 더 눌러 주세요.");
-      track("yearend_copy", {share_mode: "text_copy", done: done, total: TOTAL, result: ok ? "ok" : "fail"});
     }
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function(){ doneCopy(true); }, function(){ doneCopy(legacyCopy(text)); });
