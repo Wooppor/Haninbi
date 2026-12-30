@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-30",
+  "how_to_add": "새 항목은 items 배열 끝에 { no, id, title, hook, url, badge, date } 로 이어 붙이면 됩니다. 화면에는 no가 큰 순서(최신순)로 자동 정렬돼요. id는 GA4 hub_click의 link_name(예: p023_usbc_hub), url은 value-hanip.tistory.com 글 주소 + utm_source=haninbi_hub&utm_medium=web&utm_campaign=p0NN&utm_content=buycheck_list 입니다.",
+  "items": [
+    {
+      "no": 1,
+      "id": "p023_usbc_hub",
+      "title": "USB-C 멀티허브 3종",
+      "hook": "SD카드·10Gbps·기가랜, 단자 확인 안 하면 포트 낭비! (2026-12-30 기준)",
+      "url": "https://value-hanip.tistory.com/22?utm_source=haninbi_hub&utm_medium=web&utm_campaign=p023&utm_content=buycheck_list",
+      "badge": "【제휴 광고】",
+      "date": "2026-12-30"
+    }
+  ]
+}
