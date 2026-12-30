@@ -561,6 +561,28 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 }
 .weekly-dday-badge[hidden]{display:none}
 .weekly-dday-text{font-size:14px;line-height:1.35;font-weight:900;letter-spacing:-.2px}
+.value-index{margin:10px 0 0}
+.value-index-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:8px 14px;
+  border:2px solid var(--ink);
+  border-radius:999px;
+  background:var(--white);
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.3;
+  font-weight:900;
+  letter-spacing:-.2px;
+  text-align:center;
+  text-decoration:none;
+  box-shadow:2px 2px 0 var(--ink);
+  transition:transform .08s ease, box-shadow .08s ease, background .12s ease;
+}
+.value-index-link:hover{background:var(--soft-yellow)}
+.value-index-link:active{transform:translate(1px,1px);box-shadow:none}
 @media (max-width:359px){
   .hero h1{font-size:29px}
   .weekly-q{font-size:17.5px}
@@ -630,6 +652,10 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
         <span class="weekly-dday-badge">D-3</span>
         <span class="weekly-dday-text">12/31(목) 올해 공제 항목별 마감 확인 →</span>
       </a>
+    </section>
+
+    <section class="value-index" aria-label="가성비 한입 비교 글" data-ga-section="home_read_value">
+      <a class="value-index-link" href="https://value-hanip.tistory.com/" target="_blank" rel="noopener" data-ga="value_blog_index">가성비 한입 비교 글 모아보기 →</a>
     </section>
 
     <a class="hero-cta" href="#sec-store" data-ga="hero_sheets">
