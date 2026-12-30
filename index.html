@@ -588,8 +588,9 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 .buy-item{margin:0;padding:0}
 .buy-card{
   display:flex;
-  flex-direction:column;
-  gap:4px;
+  flex-direction:row;
+  align-items:center;
+  gap:12px;
   padding:13px 15px 13px;
   border:2.5px solid var(--ink);
   border-radius:18px;
@@ -601,6 +602,17 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 }
 .buy-card:hover{background:var(--paper)}
 .buy-card:active{transform:translate(2px,2px);box-shadow:none}
+.buy-thumb{
+  flex:0 0 auto;
+  width:92px;
+  height:92px;
+  border:2px solid var(--ink);
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--paper);
+}
+.buy-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.buy-body{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-width:0}
 .buy-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .buy-no{
   display:inline-block;
@@ -637,6 +649,9 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
   .follow-row{flex-wrap:wrap}
   .follow-actions{width:100%}
   .follow-btn{flex:1 1 auto}
+  .buy-card{gap:10px;padding:12px}
+  .buy-thumb{width:76px;height:76px;border-radius:12px}
+  .buy-title{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important}
@@ -713,10 +728,13 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
       <ol class="buy-list" id="buycheck-list">
         <li class="buy-item">
           <a class="buy-card" href="https://value-hanip.tistory.com/22?utm_source=haninbi_hub&amp;utm_medium=web&amp;utm_campaign=p023&amp;utm_content=buycheck_list" target="_blank" rel="noopener sponsored" data-ga="p023_usbc_hub">
-            <span class="buy-top"><span class="buy-no">#1</span><span class="buy-badge">【제휴 광고】</span></span>
-            <strong class="buy-title">USB-C 멀티허브 3종</strong>
-            <span class="buy-hook">SD카드·10Gbps·기가랜, 단자 확인 안 하면 포트 낭비! (2026-12-30 기준)</span>
-            <span class="buy-go">사기 전 확인 3줄 보기 →</span>
+            <span class="buy-thumb"><img src="./assets/buycheck/p023_thumb.jpg" alt="노트북·모니터·외장 SSD가 USB-C 멀티허브에 연결된 책상" width="92" height="92" loading="lazy" decoding="async"></span>
+            <span class="buy-body">
+              <span class="buy-top"><span class="buy-no">#1</span><span class="buy-badge">【제휴 광고】</span></span>
+              <strong class="buy-title">USB-C 멀티허브 3종</strong>
+              <span class="buy-hook">SD카드·10Gbps·기가랜, 단자 확인 안 하면 포트 낭비! (2026-12-30 기준)</span>
+              <span class="buy-go">사기 전 확인 3줄 보기 →</span>
+            </span>
           </a>
         </li>
       </ol>
@@ -1112,21 +1130,39 @@ a.quiz-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
         badge.textContent = it.badge || "【제휴 광고】";
         top.appendChild(no);
         top.appendChild(badge);
+        var body = document.createElement("span");
+        body.className = "buy-body";
         var title = document.createElement("strong");
         title.className = "buy-title";
         title.textContent = it.title;
-        a.appendChild(top);
-        a.appendChild(title);
+        body.appendChild(top);
+        body.appendChild(title);
         if (it.hook) {
           var hook = document.createElement("span");
           hook.className = "buy-hook";
           hook.textContent = it.hook;
-          a.appendChild(hook);
+          body.appendChild(hook);
         }
         var go = document.createElement("span");
         go.className = "buy-go";
         go.textContent = "사기 전 확인 3줄 보기 →";
-        a.appendChild(go);
+        body.appendChild(go);
+        var thumbSrc = (typeof it.thumb === "string" && /^\.\/assets\/[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*$/.test(it.thumb)) ? it.thumb : "";
+        if (thumbSrc) {
+          var thumb = document.createElement("span");
+          thumb.className = "buy-thumb";
+          var img = document.createElement("img");
+          img.src = thumbSrc;
+          img.alt = (typeof it.thumbAlt === "string" && it.thumbAlt) ? it.thumbAlt : (it.title + " 대표 이미지");
+          img.width = 92;
+          img.height = 92;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.addEventListener("error", function(){ if (thumb.parentNode) thumb.parentNode.removeChild(thumb); });
+          thumb.appendChild(img);
+          a.appendChild(thumb);
+        }
+        a.appendChild(body);
         li.appendChild(a);
         frag.appendChild(li);
       });
