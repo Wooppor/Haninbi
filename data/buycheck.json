@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "how_to_add": "새 항목은 items 배열 끝에 { no, id, title, hook, url, badge, date, thumb, thumbAlt } 로 이어 붙이면 됩니다. 화면에는 no가 큰 순서(최신순)로 자동 정렬돼요. id는 GA4 hub_click의 link_name(예: p023_usbc_hub), url은 value-hanip.tistory.com 글 주소 + utm_source=haninbi_hub&utm_medium=web&utm_campaign=p0NN&utm_content=buycheck_list 입니다. thumb(선택)는 허브 기준 상대경로(./assets/buycheck/p023_thumb.jpg, 480px 안팎 정사각 JPEG·WebP)이고 thumbAlt는 대체 텍스트예요. thumb가 없거나 이미지를 못 불러오면 예전처럼 글자만 있는 카드로 보여요.",
   "items": [
     {
@@ -23,6 +23,17 @@
       "date": "2026-12-31",
       "thumb": "./assets/buycheck/p024_thumb.jpg",
       "thumbAlt": "겨울 아침 사무실 책상 위 스테인리스 보온 도시락통 3개와 김이 오르는 죽"
+    },
+    {
+      "no": 3,
+      "id": "p025_vacuum_hub",
+      "title": "무선 핸디 청소기 3종",
+      "hook": "15만 원 더 주고 샤크 DX 살까? 가격·무게·흡입력 표기부터 (2027-01-01 기준)",
+      "url": "https://value-hanip.tistory.com/24?utm_source=hub&utm_medium=referral&utm_campaign=buycheck_p025",
+      "badge": "【제휴 광고】",
+      "date": "2027-01-01",
+      "thumb": "./assets/buycheck/p025_thumb.jpg",
+      "thumbAlt": "소파 위 무선 핸디 청소기로 과자 부스러기를 빨아들이는 장면"
     }
   ]
 }
